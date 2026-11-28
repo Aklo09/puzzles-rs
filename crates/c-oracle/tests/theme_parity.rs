@@ -75,7 +75,7 @@ fn ported() -> Vec<Ported> {
             CGame::guess(),
         ),
         Ported {
-            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 3, 4],
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 3, 3, 4, 5],
             // Mosaic's clue text colours (also in mosaic_parity.rs).
             ..game(
                 puzzles_games::mosaic::Mosaic::NAME,

@@ -35,5 +35,6 @@ accent = "#2563eb"
 # Mosaic: clue text in the colour of the opposite square, black
 # (`filled`) on white and undecided squares, white on black ones.
 [game.mosaic]
-text_dark = "#27272a"
-text_light = "#ececec"
+text_on_unmarked = "#27272a"
+text_on_blank = "#27272a"
+text_on_marked = "#ececec"

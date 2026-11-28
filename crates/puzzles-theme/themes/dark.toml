@@ -52,5 +52,6 @@ correct_colour = "#ffffff"
 # here light (`filled`) on dark white and undecided squares, dark on
 # light black ones.
 [game.mosaic]
-text_dark = "#d4d4d8"
-text_light = "#212121"
+text_on_unmarked = "#d4d4d8"
+text_on_blank = "#d4d4d8"
+text_on_marked = "#212121"
