@@ -27,11 +27,13 @@
 //!   reads the same way.
 //!
 //! Differences (UI only): the Custom dialog lists Width before Height
-//! (C lists Height first; custom dialog field order decision). The clue
-//! text colours, which C draws with the indices of the black and white
-//! square colours, are palette entries of their own (`TextDark`,
-//! `TextLight`), so themes can colour them apart; the C comparison tests
-//! map them back to C's indices.
+//! (C lists Height first; custom dialog field order decision). Clue text
+//! has a colour per square colour it is drawn on, so a theme can make it
+//! stand out on each: plain clues on undecided, white and black squares,
+//! satisfied ones on white and black squares (C draws plain text on black
+//! squares in the white square colour, on the others in the black square
+//! colour, and satisfied text in one colour). The C comparison tests map
+//! them back to C's indices.
 //!
 //! Numbers in move strings are read with C's `atoi`, so a field of more
 //! than nine digits wraps as with a 64-bit `long` (Linux, macOS; see
@@ -95,16 +97,23 @@ puzzles_core::palette! {
         Marked => Role(Filled),
         /// A white square.
         Blank => Specific("blank"),
-        /// A satisfied clue.
-        TextSolved => Role(Done),
+        /// A satisfied clue on a white square (C's `COL_TEXT_SOLVED`).
+        SolvedOnBlank => Role(Done),
+        /// An impossible clue, on any square.
         Error => Role(Error),
         Cursor => Role(Cursor),
-        /// Clue text on white and undecided squares. In C an alias of
-        /// `COL_MARKED` (`COL_TEXT_DARK`), drawn with its index.
-        TextDark => Specific("text_dark"),
-        /// Clue text on black squares. In C an alias of `COL_BLANK`
-        /// (`COL_TEXT_LIGHT`), drawn with its index.
-        TextLight => Specific("text_light"),
+        /// Clue text on an undecided square. C draws it in `COL_MARKED`
+        /// (its alias `COL_TEXT_DARK`).
+        TextOnUnmarked => Specific("text_on_unmarked"),
+        /// Clue text on a white square. C draws it in `COL_MARKED` (its
+        /// alias `COL_TEXT_DARK`).
+        TextOnBlank => Specific("text_on_blank"),
+        /// Clue text on a black square. C draws it in `COL_BLANK` (its
+        /// alias `COL_TEXT_LIGHT`).
+        TextOnMarked => Specific("text_on_marked"),
+        /// A satisfied clue on a black square. C draws it in
+        /// `COL_TEXT_SOLVED`.
+        SolvedOnMarked => Role(Done),
     }
 }
 
@@ -1205,17 +1214,20 @@ fn draw_tile(dr: &mut Drawing<'_>, tile: i32, ts: i32, clue: Option<u8>, x: i32,
     }
 
     if tile & (DRAW_MARGIN_R | DRAW_MARGIN_D) == 0 {
-        let (fill, mut text) = if has(MARKED) {
-            (Col::Marked, Col::TextLight)
+        // A satisfied clue's own square is always marked, except in a
+        // square holding an odd value from a file, which shows the white
+        // square's colour for it.
+        let (fill, mut text, solved) = if has(MARKED) {
+            (Col::Marked, Col::TextOnMarked, Col::SolvedOnMarked)
         } else if has(BLANK) {
-            (Col::Blank, Col::TextDark)
+            (Col::Blank, Col::TextOnBlank, Col::SolvedOnBlank)
         } else {
-            (Col::Unmarked, Col::TextDark)
+            (Col::Unmarked, Col::TextOnUnmarked, Col::SolvedOnBlank)
         };
         if has(ERROR) {
             text = Col::Error;
         } else if has(SOLVED) {
-            text = Col::TextSolved;
+            text = solved;
         }
         dr.rect(sx, sy, ts - 1, ts - 1, fill);
         if let Some(clue) = clue {

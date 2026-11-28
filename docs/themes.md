@@ -32,8 +32,11 @@ dark = true            # offered as a dark theme under "Follow system"
 [roles]
 done = "#d9de4a"       # satisfied clues, in every game that has them
 
+[game.mosaic]
+text_on_unmarked = "#e4e4e7"  # Mosaic's clues on undecided squares
+
 [game.mosaic.overrides]
-text_solved = "#d9de4a"  # the same, in Mosaic only
+solved_on_blank = "#5b6000"   # satisfied clues on white squares only
 ```
 
 * `name` must not be a built-in theme's (names compare without case).
@@ -57,11 +60,13 @@ not transparent) or three numbers from 0 to 1 (`[0.85, 0.87, 0.29]`).
   white and black squares) and `chains`.
 - **`[game.<game>]`** sets a game's own colours: the ones marked "its
   own" in the tables below. For Mosaic these are `unmarked`, `blank`,
-  `text_dark` and `text_light`. Themes that extend yours inherit them.
+  `text_on_unmarked`, `text_on_blank` and `text_on_marked`. Themes that
+  extend yours inherit them.
 - **`[game.<game>.overrides]`** replaces any of a game's colours, by its
   name in the tables below. Mosaic's are `background`, `unmarked`,
-  `grid`, `marked`, `blank`, `text_solved`, `error`, `cursor`,
-  `text_dark` and `text_light`. Overrides apply only in this theme;
+  `grid`, `marked`, `blank`, `solved_on_blank`, `error`, `cursor`,
+  `text_on_unmarked`, `text_on_blank`, `text_on_marked` and
+  `solved_on_marked`. Overrides apply only in this theme;
   themes that extend it don't inherit them.
 - **`[ui]`** sets the app's own colours: `panel` (panels, toolbar and
   dialogs; by default the `background` role), `text` (by default `ink`)
@@ -73,7 +78,8 @@ Game names are the game's name in lower case without spaces
 
 An override names a game's **colour**, not the role it comes from: in
 Mosaic, `[game.mosaic.overrides] done = ...` colours nothing, because
-Mosaic's colour that uses the `done` role is called `text_solved`.
+Mosaic's colours that use the `done` role are called `solved_on_blank`
+and `solved_on_marked`.
 
 ## Dark themes built on light ones
 
@@ -139,6 +145,7 @@ from a colour. A role or series colour changed in `[roles]` or
 | `correct_place` | its own, under `[game.guess]` |
 | `correct_colour` | its own, under `[game.guess]` |
 
+
 ### Mosaic
 
 | Colour | Default |
@@ -148,11 +155,13 @@ from a colour. A role or series colour changed in `[roles]` or
 | `grid` | role `grid` |
 | `marked` | role `filled` |
 | `blank` | its own, under `[game.mosaic]` |
-| `text_solved` | role `done` |
+| `solved_on_blank` | role `done` |
 | `error` | role `error` |
 | `cursor` | role `cursor` |
-| `text_dark` | its own, under `[game.mosaic]` |
-| `text_light` | its own, under `[game.mosaic]` |
+| `text_on_unmarked` | its own, under `[game.mosaic]` |
+| `text_on_blank` | its own, under `[game.mosaic]` |
+| `text_on_marked` | its own, under `[game.mosaic]` |
+| `solved_on_marked` | role `done` |
 
 ### Unruly
 

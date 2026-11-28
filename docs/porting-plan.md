@@ -1329,11 +1329,17 @@ at the top.
     whose squares hold odd values drawn from scratch. Palette: unmarked
     and blank squares are `Specific`, black squares `Filled`, satisfied
     clues `Done` (C's grey is a Classic override; Light and Dark show
-    their green). The clue text colours, C aliases of the black and white
-    square colours (`COL_TEXT_DARK = COL_MARKED`), are `Specific` entries
-    of their own (`text_dark`, `text_light`), set in every built-in
-    theme; the shared driver (`Pair::with_c_colours`, `CColours`) and
-    the theme parity test map them back to C's indices. Canvas snapshots
+    their green). Clue text has a colour per square colour it is drawn
+    on, so a theme can make it stand out on each (decided 2026-11-28,
+    after a user theme with very different squares couldn't): plain text
+    on undecided, white and black squares (`Specific`:
+    `text_on_unmarked`, `text_on_blank`, `text_on_marked`), satisfied
+    text on white and black squares (`Done`: `solved_on_blank`,
+    `solved_on_marked`); errors stay one `Error` colour. In C plain text
+    uses aliases of the square colours (`COL_TEXT_DARK = COL_MARKED`) and
+    satisfied text one colour; the shared driver
+    (`Pair::with_c_colours`, `CColours`) and the theme parity test map
+    the port's entries back to C's indices. Canvas snapshots
     in Classic, Light and Dark.
     Played in the desktop app on macOS and Windows (by hand).
 

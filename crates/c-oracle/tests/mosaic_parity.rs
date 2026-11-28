@@ -29,10 +29,11 @@ use puzzles_core::midend::{ConfigKind, Midend, MidendOptions};
 use puzzles_core::random::RandomState;
 use puzzles_games::mosaic::{Mosaic, Move, Params};
 
-/// C's palette index for each of the port's colours: the clue text
-/// colours are entries of their own in the port, aliases of the black
-/// and white square colours in C (also in `theme_parity.rs`).
-const C_COLOURS: &[usize] = &[0, 1, 2, 3, 4, 5, 6, 7, 3, 4];
+/// C's palette index for each of the port's colours: the port has a
+/// clue text colour per square colour, C uses the black square colour
+/// (`COL_TEXT_DARK`), the white one (`COL_TEXT_LIGHT`) or
+/// `COL_TEXT_SOLVED` (also in `theme_parity.rs`).
+const C_COLOURS: &[usize] = &[0, 1, 2, 3, 4, 5, 6, 7, 3, 3, 4, 5];
 
 fn rust_desc(p: &Params, seed: &[u8], interactive: bool) -> String {
     let new = Mosaic::new_desc(p, &mut RandomState::new(seed), interactive);
