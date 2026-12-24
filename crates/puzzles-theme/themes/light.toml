@@ -38,3 +38,8 @@ accent = "#2563eb"
 text_on_unmarked = "#27272a"
 text_on_blank = "#27272a"
 text_on_marked = "#ececec"
+
+# Sixteen: the number on the tile under the cursor, which is filled with
+# `cursor`.
+[game.sixteen]
+text_on_cursor = "#ffffff"

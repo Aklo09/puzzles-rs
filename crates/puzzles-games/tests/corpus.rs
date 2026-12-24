@@ -82,6 +82,12 @@ fn mosaic() {
     insta::assert_snapshot!("mosaic", corpus::<puzzles_games::mosaic::Mosaic>());
 }
 
+#[cfg(feature = "sixteen")]
+#[test]
+fn sixteen() {
+    insta::assert_snapshot!("sixteen", corpus::<puzzles_games::sixteen::Sixteen>());
+}
+
 #[cfg(feature = "unruly")]
 #[test]
 fn unruly() {

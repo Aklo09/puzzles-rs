@@ -113,6 +113,9 @@ pub struct Pair<G: Game> {
     pub rust: RustSession<G>,
     pub c: CSession,
     pub tilesize: i32,
+    /// Whether to compare a move's animation frames: always, unless a
+    /// test narrows it because C asserts while drawing some of them.
+    pub animates: fn(&G::Move) -> bool,
 }
 
 impl<G: Game> Pair<G> {
@@ -144,6 +147,7 @@ impl<G: Game> Pair<G> {
             rust,
             c: CSession::new(game, &encoded, desc, tilesize),
             tilesize,
+            animates: |_| true,
         };
         prop_assert_eq!(
             G::compute_size(params, tilesize, &pair.rust.ui),
@@ -234,22 +238,23 @@ impl<G: Game> Pair<G> {
         prop_assert_eq!(decoded.as_ref(), Ok(mv), "decode_move({})", text);
         prop_assert!(self.rust.execute(mv), "Rust rejected its own move {}", text);
         prop_assert!(self.c.execute(&text), "C rejected {}", text);
-        self.after_move()
+        self.after_move((self.animates)(mv))
     }
 
     /// A move string from outside (a save file): accepted by both or by
     /// neither.
     fn execute_text(&mut self, text: &str) -> Result<(), TestCaseError> {
-        let rust_ok = G::decode_move(&self.rust.cur, text).is_ok_and(|mv| self.rust.execute(&mv));
+        let mv = G::decode_move(&self.rust.cur, text).ok();
+        let mv = mv.filter(|mv| self.rust.execute(mv));
         let c_ok = self.c.execute(text);
-        prop_assert_eq!(rust_ok, c_ok, "execute_move({:?})", text);
-        if rust_ok {
-            self.after_move()?;
+        prop_assert_eq!(mv.is_some(), c_ok, "execute_move({:?})", text);
+        if let Some(mv) = mv {
+            self.after_move((self.animates)(&mv))?;
         }
         Ok(())
     }
 
-    fn after_move(&mut self) -> Result<(), TestCaseError> {
+    fn after_move(&mut self, animates: bool) -> Result<(), TestCaseError> {
         self.compare_state()?;
         let prev = self.rust.prev.as_ref().expect("a move was made");
         let anim = G::anim_length(prev, &self.rust.cur, 1, &mut self.rust.ui);
@@ -270,7 +275,7 @@ impl<G: Game> Pair<G> {
         // Frames through the animation, including near its end.
         for fraction in [0.0_f32, 0.25, 0.5, 0.75, 0.9, 0.97, 0.999] {
             let t = anim * fraction;
-            if t < anim {
+            if animates && t < anim {
                 self.compare_redraw(true, 1, t, 0.0)?;
             }
         }

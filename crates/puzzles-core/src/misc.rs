@@ -5,7 +5,7 @@
 //! (`draw_rect_outline`, `draw_rect_corners`, `draw_text_outline`) are
 //! methods of [`Drawing`](crate::drawing::Drawing); `game_mkhighlight` and
 //! `colour_mix` are theme roles and derived colours (D7); `c2pos`,
-//! `c2diff` and `pos2c` arrive with Netslide and Sixteen; `free_*` are
+//! `c2diff` and `pos2c` arrive with Netslide, their only user; `free_*` are
 //! `Drop`; `shuffle` is
 //! [`RandomState::shuffle`](crate::random::RandomState::shuffle);
 //! `swap_regions` and `compare_integers` are `slice::swap` and `Ord::cmp`;

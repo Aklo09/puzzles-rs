@@ -166,6 +166,12 @@ fn nullgame() {
     check::<puzzles_games::nullgame::NullGame>();
 }
 
+#[cfg(feature = "sixteen")]
+#[test]
+fn sixteen() {
+    check::<puzzles_games::sixteen::Sixteen>();
+}
+
 #[cfg(feature = "unruly")]
 #[test]
 fn unruly() {

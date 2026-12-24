@@ -61,6 +61,14 @@ solved_on_marked = [0.39215687, 0.39215687, 0.39215687]
 
 [game.nullgame]
 
+[game.sixteen]
+text_on_cursor = [0.0, 0.0, 0.0]
+
+[game.sixteen.overrides]
+background = [0.8333334, 0.8333334, 0.8333334]
+cursor_arrow = [1.0, 1.0, 1.0]
+cursor_tile = [0.67901236, 0.67901236, 0.67901236]
+
 [game.unruly]
 empty = [0.5, 0.5, 0.5]
 

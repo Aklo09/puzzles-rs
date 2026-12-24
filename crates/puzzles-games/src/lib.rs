@@ -18,6 +18,8 @@ pub mod guess;
 pub mod mosaic;
 #[cfg(feature = "nullgame")]
 pub mod nullgame;
+#[cfg(feature = "sixteen")]
+pub mod sixteen;
 #[cfg(feature = "unruly")]
 pub mod unruly;
 
@@ -89,6 +91,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<mosaic::Mosaic>(
         "Grid-filling puzzle",
         "Fill in the grid given clues about number of nearby black squares.",
+    ),
+    #[cfg(feature = "sixteen")]
+    GameInfo::of::<sixteen::Sixteen>(
+        "Toroidal sliding block puzzle",
+        "Slide a row at a time to arrange the tiles into order.",
     ),
     #[cfg(feature = "unruly")]
     GameInfo::of::<unruly::Unruly>(

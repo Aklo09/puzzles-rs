@@ -28,6 +28,7 @@ unsafe extern "C" {
     static guess: GameC;
     static mosaic: GameC;
     static nullgame: GameC;
+    static sixteen: GameC;
     static unruly: GameC;
 
     fn oracle_game_colours(g: *const GameC, out: *mut f32, max: c_int) -> c_int;
@@ -165,6 +166,13 @@ impl CGame {
     pub fn nullgame() -> Self {
         // SAFETY: a constant struct defined by nullgame.c.
         Self(unsafe { &nullgame })
+    }
+
+    /// `sixteen.c`.
+    #[must_use]
+    pub fn sixteen() -> Self {
+        // SAFETY: a constant struct defined by sixteen.c.
+        Self(unsafe { &sixteen })
     }
 
     /// `unruly.c`.
