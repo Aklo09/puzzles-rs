@@ -55,3 +55,7 @@ correct_colour = "#ffffff"
 text_on_unmarked = "#d4d4d8"
 text_on_blank = "#d4d4d8"
 text_on_marked = "#212121"
+
+# Sixteen: dark on the light cursor colour.
+[game.sixteen]
+text_on_cursor = "#09090b"

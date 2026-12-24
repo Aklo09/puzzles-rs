@@ -16,6 +16,7 @@
     feature = "flip",
     feature = "guess",
     feature = "mosaic",
+    feature = "sixteen",
     feature = "unruly"
 ))]
 
@@ -231,6 +232,31 @@ fn mosaic() {
 }
 
 #[test]
+fn sixteen() {
+    let mut scene = Scene::id("Sixteen", "4x4#1");
+    check("sixteen-start", &scene.canvas);
+    // At 48 pixels, square (x, y) starts at (48 + 48x, 48 + 48y). The
+    // arrow right of the second row.
+    scene.click(48 * 5 + 24, 48 * 2 + 24);
+    check("sixteen-after-move", &scene.canvas);
+    check("sixteen-icon", &Scene::icon("Sixteen", 1.0).canvas);
+}
+
+/// The keyboard cursor on a tile and on an arrow, which Light and Dark
+/// colour apart from the bevels.
+#[test]
+fn sixteen_cursor() {
+    for theme in ["classic", "light", "dark"] {
+        let mut scene = Scene::icon_in(theme, "Sixteen", 1.0);
+        scene.press(0, 0, Button::cursor(CursorKey::Down));
+        scene.press(0, 0, Button::cursor(CursorKey::Down));
+        check(&format!("sixteen-cursor-tile-{theme}"), &scene.canvas);
+        scene.press(0, 0, Button::cursor(CursorKey::Left));
+        check(&format!("sixteen-cursor-arrow-{theme}"), &scene.canvas);
+    }
+}
+
+#[test]
 fn unruly() {
     let mut scene = Scene::id("Unruly", "8x8dn#1");
     check("unruly-start", &scene.canvas);
@@ -258,7 +284,7 @@ fn unruly() {
 #[test]
 fn themes() {
     for theme in ["light", "dark"] {
-        for game in ["Flip", "Fifteen", "Guess", "Mosaic", "Unruly"] {
+        for game in ["Flip", "Fifteen", "Guess", "Mosaic", "Sixteen", "Unruly"] {
             let scene = Scene::icon_in(theme, game, 1.0);
             check(&format!("{}-{theme}", game.to_lowercase()), &scene.canvas);
         }

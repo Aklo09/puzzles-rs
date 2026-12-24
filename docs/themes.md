@@ -163,6 +163,20 @@ from a colour. A role or series colour changed in `[roles]` or
 | `text_on_marked` | its own, under `[game.mosaic]` |
 | `solved_on_marked` | role `done` |
 
+### Sixteen
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `text` | role `ink` |
+| `highlight` | role `highlight` |
+| `lowlight` | role `lowlight` |
+| `arrow` | role `lowlight` |
+| `arrow_outline` | role `ink` |
+| `cursor_arrow` | role `cursor` |
+| `cursor_tile` | role `cursor` |
+| `text_on_cursor` | its own, under `[game.sixteen]` |
+
 ### Unruly
 
 | Colour | Default |

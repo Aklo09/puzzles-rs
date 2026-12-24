@@ -84,6 +84,11 @@ fn mosaic_corpus_is_cs() {
 }
 
 #[test]
+fn sixteen_corpus_is_cs() {
+    check("sixteen", CGame::sixteen());
+}
+
+#[test]
 fn unruly_corpus_is_cs() {
     check("unruly", CGame::unruly());
 }

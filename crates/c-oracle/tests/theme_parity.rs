@@ -88,6 +88,16 @@ fn ported() -> Vec<Ported> {
             puzzles_games::nullgame::NullGame::PALETTE,
             CGame::nullgame(),
         ),
+        Ported {
+            c_colours: &[0, 1, 2, 3, 3, 1, 2, 3, 1],
+            // Sixteen's arrow and cursor colours (also in
+            // sixteen_parity.rs).
+            ..game(
+                puzzles_games::sixteen::Sixteen::NAME,
+                puzzles_games::sixteen::Sixteen::PALETTE,
+                CGame::sixteen(),
+            )
+        },
         game(
             puzzles_games::unruly::Unruly::NAME,
             puzzles_games::unruly::Unruly::PALETTE,
