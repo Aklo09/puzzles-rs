@@ -14,6 +14,7 @@
 #![cfg(all(
     feature = "fifteen",
     feature = "flip",
+    feature = "flood",
     feature = "guess",
     feature = "mosaic",
     feature = "sixteen",
@@ -171,6 +172,40 @@ fn fifteen() {
 }
 
 #[test]
+fn flood() {
+    let mut scene = Scene::id("Flood", "6x6c6m2#1");
+    check("flood-start", &scene.canvas);
+    // At 32 pixels, square (x, y) starts at (16 + 32x, 16 + 32y).
+    scene.click(16 + 32 * 5 + 16, 32);
+    check("flood-after-move", &scene.canvas);
+    check("flood-icon", &Scene::icon("Flood", 1.0).canvas);
+}
+
+/// All ten colours, with the cursor and the dots of a solution's next move,
+/// then the squares blacked out after running out of moves.
+#[test]
+fn flood_marks() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("5x4c10:01234156781789023456,1")
+                .expect("a valid ID");
+            p.new_game();
+            p.solve().expect("a solution");
+        };
+        let mut scene = Scene::new_in(theme, "Flood", setup, 1.0);
+        scene.press(0, 0, Button::cursor(CursorKey::Right));
+        scene.press(0, 0, Button::cursor(CursorKey::Right));
+        check(&format!("flood-marks-{theme}"), &scene.canvas);
+        scene
+            .puzzle
+            .process_key(0, 0, Button::cursor(CursorKey::Select2));
+        scene.puzzle.timer(0.05);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("flood-lost-{theme}"), &scene.canvas);
+    }
+}
+
+#[test]
 fn guess() {
     // Upstream's icon: a finished game with marked guesses.
     check("guess-icon", &Scene::icon("Guess", 1.0).canvas);
@@ -318,7 +353,7 @@ fn unruly() {
 fn themes() {
     for theme in ["light", "dark"] {
         for game in [
-            "Flip", "Fifteen", "Guess", "Mosaic", "Sixteen", "Twiddle", "Unruly",
+            "Flip", "Fifteen", "Flood", "Guess", "Mosaic", "Sixteen", "Twiddle", "Unruly",
         ] {
             let scene = Scene::icon_in(theme, game, 1.0);
             check(&format!("{}-{theme}", game.to_lowercase()), &scene.canvas);

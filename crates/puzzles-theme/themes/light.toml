@@ -32,6 +32,12 @@ binary = ["#ffffff", "#27272a"]
 [ui]
 accent = "#2563eb"
 
+# Flood: the cursor and the dot on the next move's squares are drawn on
+# squares of all ten colours, so both are dark.
+[game.flood]
+cursor = "#18181b"
+next_move = "#18181b"
+
 # Mosaic: clue text in the colour of the opposite square, black
 # (`filled`) on white and undecided squares, white on black ones.
 [game.mosaic]

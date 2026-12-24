@@ -35,6 +35,13 @@ right = [1.0, 1.0, 1.0]
 cursor = [0.8, 0.0, 0.0]
 grid = [0.59999996, 0.59999996, 0.59999996]
 
+[game.flood]
+cursor = [0.0, 0.0, 0.0]
+next_move = [0.0, 0.0, 0.0]
+
+[game.flood.overrides]
+background = [0.8333334, 0.8333334, 0.8333334]
+
 [game.guess]
 correct_colour = [1.0, 1.0, 1.0]
 correct_place = [0.0, 0.0, 0.0]

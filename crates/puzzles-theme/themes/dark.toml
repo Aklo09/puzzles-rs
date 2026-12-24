@@ -40,6 +40,15 @@ right = "#d4d4d8"
 [game.flip.overrides]
 wrong = "#2a2a2e"
 
+# Flood: dark marks on squares of all ten colours, as in Light, and dark
+# lines, since the squares are about as light as `grid`.
+[game.flood]
+cursor = "#09090b"
+next_move = "#09090b"
+
+[game.flood.overrides]
+separator = "#09090b"
+
 # Guess: right colour in the right place stays black and right colour in
 # the wrong place white, as in every other theme and every Mastermind set
 # (mirroring alone would swap them). Pegs keep their light outline here,

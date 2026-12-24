@@ -12,6 +12,8 @@
 pub mod fifteen;
 #[cfg(feature = "flip")]
 pub mod flip;
+#[cfg(feature = "flood")]
+pub mod flood;
 #[cfg(feature = "guess")]
 pub mod guess;
 #[cfg(feature = "mosaic")]
@@ -83,6 +85,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<flip::Flip>(
         "Tile inversion puzzle",
         "Flip groups of squares to light them all up at once.",
+    ),
+    #[cfg(feature = "flood")]
+    GameInfo::of::<flood::Flood>(
+        "Flood-filling puzzle",
+        "Turn the grid the same colour in as few flood fills as possible.",
     ),
     #[cfg(feature = "guess")]
     GameInfo::of::<guess::Guess>(

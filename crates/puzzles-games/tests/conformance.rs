@@ -148,6 +148,12 @@ fn flip() {
     check::<puzzles_games::flip::Flip>();
 }
 
+#[cfg(feature = "flood")]
+#[test]
+fn flood() {
+    check::<puzzles_games::flood::Flood>();
+}
+
 #[cfg(feature = "guess")]
 #[test]
 fn guess() {
