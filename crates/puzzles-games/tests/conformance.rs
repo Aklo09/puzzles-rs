@@ -172,6 +172,12 @@ fn sixteen() {
     check::<puzzles_games::sixteen::Sixteen>();
 }
 
+#[cfg(feature = "twiddle")]
+#[test]
+fn twiddle() {
+    check::<puzzles_games::twiddle::Twiddle>();
+}
+
 #[cfg(feature = "unruly")]
 #[test]
 fn unruly() {

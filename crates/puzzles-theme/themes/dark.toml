@@ -59,3 +59,9 @@ text_on_marked = "#212121"
 # Sixteen: dark on the light cursor colour.
 [game.sixteen]
 text_on_cursor = "#09090b"
+
+# Twiddle: as in Light. Mirroring would swap the two edge shades.
+[game.twiddle]
+highlight_gentle = "#242428"
+lowlight_gentle = "#161619"
+orientation = "#45454d"
