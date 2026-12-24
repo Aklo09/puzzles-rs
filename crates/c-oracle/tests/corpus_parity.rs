@@ -74,6 +74,11 @@ fn flip_corpus_is_cs() {
 }
 
 #[test]
+fn flood_corpus_is_cs() {
+    check("flood", CGame::flood());
+}
+
+#[test]
 fn guess_corpus_is_cs() {
     check("guess", CGame::guess());
 }

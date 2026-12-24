@@ -70,6 +70,12 @@ fn flip() {
     insta::assert_snapshot!("flip", corpus::<puzzles_games::flip::Flip>());
 }
 
+#[cfg(feature = "flood")]
+#[test]
+fn flood() {
+    insta::assert_snapshot!("flood", corpus::<puzzles_games::flood::Flood>());
+}
+
 #[cfg(feature = "guess")]
 #[test]
 fn guess() {

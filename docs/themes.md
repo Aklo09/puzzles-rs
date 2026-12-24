@@ -55,9 +55,9 @@ not transparent) or three numbers from 0 to 1 (`[0.85, 0.87, 0.29]`).
   `error`, `flash`, `clue`, `user_entry`, `pencil`, `done`, `hint`,
   `selected`, `faint` and `filled` (shaded, "black" squares). They apply
   to every game whose palette uses that role.
-- **`[series]`** sets colour lists: `pieces` (Guess's pegs, and later
-  Flood's, Same Game's and Map's regions), `numbers`, `binary` (Unruly's
-  white and black squares) and `chains`.
+- **`[series]`** sets colour lists: `pieces` (Guess's pegs, Flood's
+  squares, and later Same Game's and Map's regions), `numbers`, `binary`
+  (Unruly's white and black squares) and `chains`.
 - **`[game.<game>]`** sets a game's own colours: the ones marked "its
   own" in the tables below. For Mosaic these are `unmarked`, `blank`,
   `text_on_unmarked`, `text_on_blank` and `text_on_marked`. Themes that
@@ -121,6 +121,27 @@ from a colour. A role or series colour changed in `[roles]` or
 | `diag` | `grid` × 1 |
 | `hint` | role `hint` |
 | `cursor` | role `cursor` |
+
+### Flood
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `separator` | role `grid` |
+| `colour1` | series `pieces`, colour 1 |
+| `colour2` | series `pieces`, colour 2 |
+| `colour3` | series `pieces`, colour 3 |
+| `colour4` | series `pieces`, colour 4 |
+| `colour5` | series `pieces`, colour 5 |
+| `colour6` | series `pieces`, colour 6 |
+| `colour7` | series `pieces`, colour 7 |
+| `colour8` | series `pieces`, colour 8 |
+| `colour9` | series `pieces`, colour 9 |
+| `colour10` | series `pieces`, colour 10 |
+| `highlight` | role `highlight` |
+| `lowlight` | role `lowlight` |
+| `cursor` | its own, under `[game.flood]` |
+| `next_move` | its own, under `[game.flood]` |
 
 ### Guess
 
