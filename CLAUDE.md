@@ -17,6 +17,9 @@ architecture.
   Trivial fixes may go straight to `main`.
 - Work happens on Windows and macOS, and CI covers Linux too. Never add
   OS-specific paths or assumptions outside `cfg`-gated code.
+- Use `.claude/skills/doc-writing` skill for documantation,
+  `.claude/skills/rust-conventions` skill when writing code.
+
 
 ## Hard rules
 - **C compatibility (D1, level 1):** the same `params#seed` must give the
