@@ -98,6 +98,15 @@ fn ported() -> Vec<Ported> {
                 CGame::sixteen(),
             )
         },
+        Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 5],
+            // Twiddle's orientation triangle (also in twiddle_parity.rs).
+            ..game(
+                puzzles_games::twiddle::Twiddle::NAME,
+                puzzles_games::twiddle::Twiddle::PALETTE,
+                CGame::twiddle(),
+            )
+        },
         game(
             puzzles_games::unruly::Unruly::NAME,
             puzzles_games::unruly::Unruly::PALETTE,

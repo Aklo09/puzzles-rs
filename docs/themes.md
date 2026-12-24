@@ -177,6 +177,20 @@ from a colour. A role or series colour changed in `[roles]` or
 | `cursor_tile` | role `cursor` |
 | `text_on_cursor` | its own, under `[game.sixteen]` |
 
+### Twiddle
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `text` | role `ink` |
+| `highlight` | role `highlight` |
+| `highlight_gentle` | its own, under `[game.twiddle]` |
+| `lowlight` | role `lowlight` |
+| `lowlight_gentle` | its own, under `[game.twiddle]` |
+| `cursor_highlight` | role `cursor` |
+| `cursor_lowlight` | role `cursor` |
+| `orientation` | its own, under `[game.twiddle]` |
+
 ### Unruly
 
 | Colour | Default |

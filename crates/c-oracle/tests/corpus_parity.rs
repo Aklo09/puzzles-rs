@@ -89,6 +89,11 @@ fn sixteen_corpus_is_cs() {
 }
 
 #[test]
+fn twiddle_corpus_is_cs() {
+    check("twiddle", CGame::twiddle());
+}
+
+#[test]
 fn unruly_corpus_is_cs() {
     check("unruly", CGame::unruly());
 }

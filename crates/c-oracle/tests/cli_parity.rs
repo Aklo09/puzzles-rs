@@ -4,8 +4,8 @@
 //! * `roundtrip` against C's `fuzzpuzz` (load, size to `INT_MAX`,
 //!   redraw, save): the same bytes or the same error, for upstream's
 //!   saves (`fifteen.sav`, `flip.sav`, `guess.sav`, `mosaic.sav`,
-//!   `sixteen.sav`, `unruly.sav`), files saved by C after random play,
-//!   and damaged copies.
+//!   `sixteen.sav`, `twiddle.sav`, `unruly.sav`), files saved by C after
+//!   random play, and damaged copies.
 //! * `generate` against C's mid-end generating from the same seed IDs,
 //!   non-interactively as C's batch mode does.
 
@@ -24,6 +24,7 @@ fn c_fuzzpuzz(data: &[u8]) -> Result<Vec<u8>, String> {
         "Guess" => CGame::guess(),
         "Mosaic" => CGame::mosaic(),
         "Sixteen" => CGame::sixteen(),
+        "Twiddle" => CGame::twiddle(),
         "Unruly" => CGame::unruly(),
         _ => return Err("Game not recognised".into()),
     };
@@ -53,6 +54,7 @@ fn upstream_saves_round_trip_like_fuzzpuzz() {
         "guess.sav",
         "mosaic.sav",
         "sixteen.sav",
+        "twiddle.sav",
         "unruly.sav",
     ] {
         let data = std::fs::read(dir.join(name)).expect("an icon save file");

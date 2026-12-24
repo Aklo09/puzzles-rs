@@ -20,6 +20,8 @@ pub mod mosaic;
 pub mod nullgame;
 #[cfg(feature = "sixteen")]
 pub mod sixteen;
+#[cfg(feature = "twiddle")]
+pub mod twiddle;
 #[cfg(feature = "unruly")]
 pub mod unruly;
 
@@ -96,6 +98,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<sixteen::Sixteen>(
         "Toroidal sliding block puzzle",
         "Slide a row at a time to arrange the tiles into order.",
+    ),
+    #[cfg(feature = "twiddle")]
+    GameInfo::of::<twiddle::Twiddle>(
+        "Rotational sliding block puzzle",
+        "Rotate the tiles around themselves to arrange them into order.",
     ),
     #[cfg(feature = "unruly")]
     GameInfo::of::<unruly::Unruly>(

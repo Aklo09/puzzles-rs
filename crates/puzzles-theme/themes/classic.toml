@@ -69,6 +69,16 @@ background = [0.8333334, 0.8333334, 0.8333334]
 cursor_arrow = [1.0, 1.0, 1.0]
 cursor_tile = [0.67901236, 0.67901236, 0.67901236]
 
+[game.twiddle]
+highlight_gentle = [0.91666675, 0.91666675, 0.91666675]
+lowlight_gentle = [0.75, 0.75, 0.75]
+orientation = [0.75, 0.75, 0.75]
+
+[game.twiddle.overrides]
+background = [0.8333334, 0.8333334, 0.8333334]
+cursor_highlight = [0.8333334, 0.4166667, 0.4166667]
+cursor_lowlight = [0.50000006, 0.25000003, 0.25000003]
+
 [game.unruly]
 empty = [0.5, 0.5, 0.5]
 

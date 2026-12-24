@@ -88,6 +88,12 @@ fn sixteen() {
     insta::assert_snapshot!("sixteen", corpus::<puzzles_games::sixteen::Sixteen>());
 }
 
+#[cfg(feature = "twiddle")]
+#[test]
+fn twiddle() {
+    insta::assert_snapshot!("twiddle", corpus::<puzzles_games::twiddle::Twiddle>());
+}
+
 #[cfg(feature = "unruly")]
 #[test]
 fn unruly() {

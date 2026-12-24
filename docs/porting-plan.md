@@ -43,7 +43,7 @@ summarises them all.
 | — | Themes in the app | **Decided** 2026-11-27 | (a) **Light** is a new flat theme (near-white background, soft greys, bevels close to the background, muted accents); Classic stays C's exact look. Rejected: Light as another name for Classic. (b) A dark theme must define every role and series (lint test). Colours it doesn't define itself, a game's `Specific` values and `Derived` entries, are computed as in the nearest light theme it extends, then **mirrored around the background in OKLab**: lightness maps piecewise linearly through (0 → 1), (light background → dark background), (1 → 0), hue and chroma kept, clamped to sRGB. Series are never mirrored. Poor results get per-game overrides after reviewing the snapshots. Rejected: adapting only `Specific` values and deriving from the dark values directly (Flip's "wrong" tiles, background × 1/3, would be near-black on a dark background). (c) One **Settings…** dialog (gear icon in the toolbar and the library): Appearance (theme: Follow system, Classic, Light, Dark and user themes; under Follow system, the light and the dark theme to use) and, with a game open, that game's preferences; Game ▸ Preferences… opens it too. Rejected: a separate Appearance menu. (d) `settings.toml` starts now with the theme choices; PR 6 adds window state and the rest. Rejected: forgetting the choice until PR 6. (e) User themes are `themes/*.toml` in the app folder, watched with `notify` and applied live. Rejected: polling modification times every second (idle wake-ups). Also: egui's colours start from its light or dark style by the theme's `dark` flag, with panels from the theme's background, text from ink and selection from `selected`, and an optional `[ui]` section overriding them; the lint test requires 4.5:1 contrast against the background for ink, clue and user entry, 3:1 for error and grid |
 | — | Persistence | **Decided** 2026-11-27 | (a) **Window state** is eframe's: its `persistence` feature with `persistence_path` = `app.ron` in the app folder, which restores size, position, maximised and full-screen and moves the window back on screen if its monitor is gone; egui's own memory isn't kept. The file dialogs' folders live there too. Rejected: size and position in `settings.toml` (the app can't check monitors before the window exists, so a window could open off-screen); size only (the window doesn't return to its place). (b) **Session restore** keeps every game: `sessions/<game>.sav` in the app folder (a C save file); opening a game from the library resumes it, and `settings.toml`'s `last_game` reopens the last screen (a game or the library) at launch. A finished game resumes as it is; a file that won't load starts a new game and says why. Rejected: the last game only; Linux's XDG state folder (one app folder on every OS). (c) A session is written about a second after the game changes (moves, undo, new game, solve, restart, loading, preferences; the timer alone doesn't count), when the app leaves the game and on exit; a crash loses at most that second. Rejected: only on leaving and exit; eframe's 30-second save hook. (d) **Save…** and **Load…** in the Game menu (Cmd/Ctrl+S, Cmd/Ctrl+O; Load also in the library) open `egui-file-dialog` dialogs listing `.sav` files, starting in Documents. Being in-process, the dialog makes macOS ask once per protected folder (Documents, Desktop, Downloads) to let the app in; accepted, since a packaged app remembers the answer. Rejected: starting in the home folder (saves would land there by default, and the sidebar folders still ask); native dialogs on macOS only. Loading another game's file switches to that game and becomes its session; a file dropped on the window or named on the command line (`puzzles game.sav`) does the same. Files over 16 MiB are refused. Rejected: native dialogs (`rfd`): not themed, and UI tests can't drive them. macOS's "Open With" (Apple events) comes with packaging |
 | — | Full screen, immersive, zoom | **Decided** 2026-11-27 | (a) **Full screen** (F11 on Windows and Linux, Ctrl+Cmd+F on macOS) and **immersive mode** (Cmd/Ctrl+Shift+F) are independent toggles, each with a toolbar button; immersive works in a window too. eframe remembers full screen (`app.ron`), `settings.toml` immersive mode. Rejected: immersive implying full screen; immersive only in full screen. (b) Immersive mode hides the toolbar and status bar; the toolbar comes back over the puzzle while the pointer is near the top edge or over it, while a menu or dialog is open, and for 1.5 s after the immersive shortcut or an Escape the game didn't use (the mid-end's `Unused`: Filling, Pearl and Rect keep Escape to cancel); the status line is a quiet overlay that clicks pass through. In macOS full screen, where the top of the screen shows the system's menu bar and title bar over the window, the toolbar and its band sit 32 points lower. Rejected: Escape always to the toolbar; never. (c) **Zoom** is a factor over fit to window, 1× to 4× in steps of 1.25× (Cmd/Ctrl with = or +, -, 0; a zoom menu showing the percentage), and pinch or Cmd/Ctrl+wheel around the pointer. The puzzle is laid out again in the larger area, so the game redraws it crisp; the canvas is capped at 32 megapixels (128 MiB; amended 2026-11-28 after the play test, where a 4096-pixel side cap stopped zoom at 137% in a maximised Retina window) and the GPU's largest texture side. The zoom stays over New Game and resets when the game changes; it isn't saved. egui's own keyboard UI zoom is off. Rejected: zooming below fit; scaling the texture. (d) **Panning**: the wheel, trackpad and solid scroll bars beside the puzzle (never over it, so clicks on them don't reach the game); every mouse button stays the game's. Rejected: Space-drag (Space is a cursor key in many games); a hand tool |
-| — | One palette entry per job | **Decided** 2026-12-24 | Every port looks for C colours that do several jobs, such as a bevel edge that also fills arrows or the cursor, and for text drawn on more than one background. The port proposes splitting them into palette entries of their own, and the user decides per game (recipe step 4 in §7). Classic keeps C's look: `Pair::with_c_colours` and `theme_parity.rs` map the new entries back to C's indices. Done for Mosaic (clue text per square colour) and Sixteen (arrows and cursor); not worth it for Unruly's and Sixteen's flash frames, which share the bevel colours. |
+| — | One palette entry per job | **Decided** 2026-12-24 | Every port looks for C colours that do several jobs, such as a bevel edge that also fills arrows or the cursor, and for text drawn on more than one background. The port proposes splitting them into palette entries of their own, and the user decides per game (recipe step 4 in §7). Classic keeps C's look: `Pair::with_c_colours` and `theme_parity.rs` map the new entries back to C's indices. Done for Mosaic (clue text per square colour), Sixteen (arrows and cursor) and Twiddle (orientation triangles); not worth it for the flash frames of Unruly, Sixteen and Twiddle, which share the bevel colours. |
 
 ---
 
@@ -1419,8 +1419,37 @@ at the top.
     - A keypad digit with a tile or position held is a real move that
       moves nothing (`C0,0`), in C as in the port.
 
-  Next in Phase 4a: twiddle, flood, pegs, samegame, blackbox, netslide,
-  cube, inertia.
+  - Twiddle (`twiddle`): matches C for presets, parameter strings, the
+    Custom dialog through both mid-ends, descriptions (presets over 50
+    seeds; random blocks up to 5 × 5 in grids up to 9 × 9, with every
+    option), mutated descriptions, random play scripts (clicks, arrow and
+    select keys, letters, keypad digits, solver calls, raw turns and junk,
+    on generated descriptions and on any valid one) with every animation
+    and flash frame, winning by clicks, frames in the middle of turns,
+    undos and redos through both mid-ends, its corpus, palette parity and
+    upstream's `twiddle.sav` through `fuzzpuzz`. Palette: C's eight
+    colours, plus `orientation` for the triangle that shows which way up a
+    tile is, which C draws in one of the shades its edges take while
+    turning (decided 2026-12-24). Canvas snapshots in Classic, Light and
+    Dark, with the cursor and with a block partway through a turn. Played
+    in the desktop app on macOS (real window, computer use); Windows is
+    still to do.
+
+    Notes, found on the way:
+    - The two shades of a turning tile's edges are `Specific` colours, not
+      `Derived` from the background as in C: mirroring for a dark theme
+      would make the lighter one darker than the face and the darker one
+      lighter.
+    - Twiddle is the first game whose drawing calls `sin` and `cos`. C's
+      `tgmath.h` makes them the `f32` functions, as `f32::sin` and
+      `f32::cos` are.
+    - A tile number of 2^29 or more overflows C's packed `int`; the port
+      wraps the same way. When such a tile packs to -1, C takes it for a
+      square not drawn yet and paints it on every redraw; the port doesn't
+      (the picture is the same).
+
+  Next in Phase 4a: flood, pegs, samegame, blackbox, netslide, cube,
+  inertia.
 
 Differential tests (Rust vs C) live in `crates/c-oracle/tests/*_parity.rs`;
 each ported module also keeps Rust-only unit tests, so `--no-oracle` runs

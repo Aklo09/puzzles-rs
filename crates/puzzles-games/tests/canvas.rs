@@ -17,6 +17,7 @@
     feature = "guess",
     feature = "mosaic",
     feature = "sixteen",
+    feature = "twiddle",
     feature = "unruly"
 ))]
 
@@ -257,6 +258,38 @@ fn sixteen_cursor() {
 }
 
 #[test]
+fn twiddle() {
+    let mut scene = Scene::id("Twiddle", "3x3n2#1");
+    check("twiddle-start", &scene.canvas);
+    // At 48 pixels, square (x, y) starts at (24 + 48x, 24 + 48y). The
+    // centre of the first block.
+    scene.click(72, 72);
+    check("twiddle-after-move", &scene.canvas);
+    check("twiddle-icon", &Scene::icon("Twiddle", 1.0).canvas);
+}
+
+/// Orientation triangles with the keyboard cursor, then a block partway
+/// through its turn, whose edges change shade.
+#[test]
+fn twiddle_orientable() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("4x4n3o#1").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Twiddle", setup, 1.0);
+        scene.press(0, 0, Button::cursor(CursorKey::Right));
+        check(&format!("twiddle-cursor-{theme}"), &scene.canvas);
+        scene
+            .puzzle
+            .process_key(0, 0, Button::cursor(CursorKey::Select));
+        scene.puzzle.timer(0.06);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("twiddle-turning-{theme}"), &scene.canvas);
+    }
+}
+
+#[test]
 fn unruly() {
     let mut scene = Scene::id("Unruly", "8x8dn#1");
     check("unruly-start", &scene.canvas);
@@ -284,7 +317,9 @@ fn unruly() {
 #[test]
 fn themes() {
     for theme in ["light", "dark"] {
-        for game in ["Flip", "Fifteen", "Guess", "Mosaic", "Sixteen", "Unruly"] {
+        for game in [
+            "Flip", "Fifteen", "Guess", "Mosaic", "Sixteen", "Twiddle", "Unruly",
+        ] {
             let scene = Scene::icon_in(theme, game, 1.0);
             check(&format!("{}-{theme}", game.to_lowercase()), &scene.canvas);
         }
