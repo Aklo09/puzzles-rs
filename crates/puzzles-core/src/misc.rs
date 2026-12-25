@@ -4,8 +4,7 @@
 //! Elsewhere: `button2label` is [`Button::label`]; the drawing helpers
 //! (`draw_rect_outline`, `draw_rect_corners`, `draw_text_outline`) are
 //! methods of [`Drawing`](crate::drawing::Drawing); `game_mkhighlight` and
-//! `colour_mix` are theme roles and derived colours (D7); `c2pos`,
-//! `c2diff` and `pos2c` arrive with Netslide, their only user; `free_*` are
+//! `colour_mix` are theme roles and derived colours (D7); `free_*` are
 //! `Drop`; `shuffle` is
 //! [`RandomState::shuffle`](crate::random::RandomState::shuffle);
 //! `swap_regions` and `compare_integers` are `slice::swap` and `Ord::cmp`;
@@ -265,9 +264,142 @@ pub fn move_cursor<M>(
     }
 }
 
+/// Returns the position of the border square `(x, y)` in the ring around a
+/// `w` × `h` grid.
+///
+/// The ring is the squares just outside the grid, without the corners. It
+/// counts clockwise from 0, the square above the grid's first column: along
+/// the row at `y == -1`, down the column at `x == w`, back along `y == h`
+/// and up `x == -1`. Returns `None` for any other square.
+///
+/// [`border_square`] is the inverse.
+///
+/// # Examples
+///
+/// ```
+/// use puzzles_core::misc::border_position;
+///
+/// assert_eq!(border_position(3, 2, (0, -1)), Some(0));
+/// assert_eq!(border_position(3, 2, (3, 0)), Some(3));
+/// assert_eq!(border_position(3, 2, (-1, 0)), Some(9));
+/// // A corner, and a square of the grid.
+/// assert_eq!(border_position(3, 2, (-1, -1)), None);
+/// assert_eq!(border_position(3, 2, (1, 1)), None);
+/// ```
+#[doc(alias = "c2pos")]
+#[must_use]
+pub fn border_position(w: i32, h: i32, (x, y): (i32, i32)) -> Option<i32> {
+    let (in_column, in_row) = ((0..w).contains(&x), (0..h).contains(&y));
+    if in_column && y == -1 {
+        Some(x)
+    } else if in_row && x == w {
+        Some(w + y)
+    } else if in_column && y == h {
+        Some(w + h + (w - x - 1))
+    } else if in_row && x == -1 {
+        Some(w + h + w + (h - y - 1))
+    } else {
+        None
+    }
+}
+
+/// Returns the border square at a position in the ring around a `w` × `h`
+/// grid, as [`border_position`] counts them.
+///
+/// Positions past either end go round again.
+///
+/// # Panics
+///
+/// Panics if the grid is empty.
+///
+/// # Examples
+///
+/// ```
+/// use puzzles_core::misc::border_square;
+///
+/// assert_eq!(border_square(3, 2, 3), (3, 0));
+/// // One back from the start is the last square, left of the first row.
+/// assert_eq!(border_square(3, 2, -1), (-1, 0));
+/// ```
+#[doc(alias = "pos2c")]
+#[must_use]
+pub fn border_square(w: i32, h: i32, position: i32) -> (i32, i32) {
+    let position = position.rem_euclid(2 * (w + h));
+    if position < w {
+        (position, -1)
+    } else if position < w + h {
+        (w, position - w)
+    } else if position < w + h + w {
+        (w + h + w - position - 1, h)
+    } else {
+        (-1, 2 * (w + h) - position - 1)
+    }
+}
+
+/// Returns which way an arrow key takes a cursor at the border square
+/// `(x, y)` round the ring: 1 for clockwise, -1 for anticlockwise.
+///
+/// An arrow key goes along the side the cursor is on. At the end of a side
+/// it also turns the corner, if it points there. Returns 0 for a key that
+/// does neither, and for any key but an arrow.
+///
+/// Add the result to [`border_position`] and pass the sum to
+/// [`border_square`] to move the cursor.
+///
+/// # Examples
+///
+/// ```
+/// use puzzles_core::button::CursorKey;
+/// use puzzles_core::misc::border_step;
+///
+/// // Above the last of three columns: Down turns the corner.
+/// assert_eq!(border_step(3, 2, (2, -1), CursorKey::Down), 1);
+/// // Above the middle one it does nothing.
+/// assert_eq!(border_step(3, 2, (1, -1), CursorKey::Down), 0);
+/// ```
+#[doc(alias = "c2diff")]
+#[must_use]
+pub fn border_step(w: i32, h: i32, (x, y): (i32, i32), key: CursorKey) -> i32 {
+    let (first_column, last_column) = (x == 0, x == w - 1);
+    let (first_row, last_row) = (y == 0, y == h - 1);
+    match key {
+        CursorKey::Right if y == -1 => 1,
+        CursorKey::Left if y == -1 => -1,
+        CursorKey::Right if y == h => -1,
+        CursorKey::Left if y == h => 1,
+        CursorKey::Up if x == -1 => 1,
+        CursorKey::Down if x == -1 => -1,
+        CursorKey::Up if x == w => -1,
+        CursorKey::Down if x == w => 1,
+
+        // Round a corner. With a single row or column, the first end wins.
+        CursorKey::Left if x == w && first_row => -1,
+        CursorKey::Left if x == w && last_row => 1,
+        CursorKey::Right if x == -1 && first_row => 1,
+        CursorKey::Right if x == -1 && last_row => -1,
+        CursorKey::Down if y == -1 && first_column => -1,
+        CursorKey::Down if y == -1 && last_column => 1,
+        CursorKey::Up if y == h && first_column => 1,
+        CursorKey::Up if y == h && last_column => -1,
+        _ => 0,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Every position maps to a square of its own and back.
+    #[test]
+    fn border_positions_round_trip() {
+        for (w, h) in [(1, 1), (3, 2), (2, 5)] {
+            for position in 0..2 * (w + h) {
+                let square = border_square(w, h, position);
+                assert_eq!(border_position(w, h, square), Some(position));
+                assert_eq!(border_square(w, h, position + 2 * (w + h)), square);
+            }
+        }
+    }
 
     #[test]
     fn obfuscate_then_deobfuscate_restores_the_bitmap() {

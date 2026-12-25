@@ -178,6 +178,12 @@ fn nullgame() {
     check::<puzzles_games::nullgame::NullGame>();
 }
 
+#[cfg(feature = "netslide")]
+#[test]
+fn netslide() {
+    check::<puzzles_games::netslide::Netslide>();
+}
+
 #[cfg(feature = "pegs")]
 #[test]
 fn pegs() {

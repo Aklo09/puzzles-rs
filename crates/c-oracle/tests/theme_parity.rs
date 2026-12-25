@@ -102,6 +102,16 @@ fn ported() -> Vec<Ported> {
                 CGame::mosaic(),
             )
         },
+        Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 5, 3, 3, 3, 3],
+            // Netslide's cursor, outlines and centre (also in
+            // netslide_parity.rs).
+            ..game(
+                puzzles_games::netslide::Netslide::NAME,
+                puzzles_games::netslide::Netslide::PALETTE,
+                CGame::netslide(),
+            )
+        },
         game(
             puzzles_games::nullgame::NullGame::NAME,
             puzzles_games::nullgame::NullGame::PALETTE,

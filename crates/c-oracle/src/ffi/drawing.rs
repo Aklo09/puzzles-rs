@@ -99,6 +99,9 @@ unsafe extern "C" {
         visible: *mut bool,
     ) -> c_int;
     fn button2label(button: c_int) -> *mut c_char;
+    fn c2pos(w: c_int, h: c_int, cx: c_int, cy: c_int) -> c_int;
+    fn c2diff(w: c_int, h: c_int, cx: c_int, cy: c_int, button: c_int) -> c_int;
+    fn pos2c(w: c_int, h: c_int, pos: c_int, cx: *mut c_int, cy: *mut c_int);
 }
 
 /// A C `drawing` over the recording drawing API: every call through it
@@ -396,6 +399,48 @@ pub fn c_move_cursor(
     let ret =
         unsafe { oracle_move_cursor(button, &raw mut x, &raw mut y, max_w, max_h, wrap, vis_ptr) };
     (ret, (x, y), visible.map(|_| vis))
+}
+
+/// C's `c2pos`: the position of a border square around a `w` × `h` grid.
+///
+/// # Panics
+/// If `(x, y)` isn't next to a side of the grid (C would assert).
+#[must_use]
+pub fn c_c2pos(w: i32, h: i32, (x, y): (i32, i32)) -> i32 {
+    assert!(
+        x == -1 || x == w || y == -1 || y == h,
+        "C asserts on a square off the border"
+    );
+    // SAFETY: a pure function of ints, on a square it accepts.
+    unsafe { c2pos(w, h, x, y) }
+}
+
+/// C's `c2diff`: which way a button takes a cursor round the border.
+///
+/// # Panics
+/// If `button` isn't an unmodified arrow key (C would assert).
+#[must_use]
+pub fn c_c2diff(w: i32, h: i32, (x, y): (i32, i32), button: i32) -> i32 {
+    assert!(
+        c_button_class(button) & 8 != 0,
+        "C asserts on other buttons"
+    );
+    // SAFETY: a pure function of ints, on a button it accepts.
+    unsafe { c2diff(w, h, x, y, button) }
+}
+
+/// C's `pos2c`: the border square at a position, from one turn back up.
+///
+/// # Panics
+/// If the grid is empty or the position is more than a turn below 0 (C
+/// would divide by zero or assert).
+#[must_use]
+pub fn c_pos2c(w: i32, h: i32, pos: i32) -> (i32, i32) {
+    assert!(w > 0 && h > 0 && pos >= -2 * (w + h), "C would abort");
+    let (mut x, mut y) = (0, 0);
+    // SAFETY: x and y are live locals; the other arguments are in range.
+    unsafe { pos2c(w, h, pos, &raw mut x, &raw mut y) };
+    (x, y)
 }
 
 /// C's `button2label`, for buttons it has a label for.

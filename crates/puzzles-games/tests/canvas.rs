@@ -18,6 +18,7 @@
     feature = "flood",
     feature = "guess",
     feature = "mosaic",
+    feature = "netslide",
     feature = "pegs",
     feature = "samegame",
     feature = "sixteen",
@@ -345,6 +346,50 @@ fn mosaic() {
 }
 
 #[test]
+fn netslide() {
+    let mut scene = Scene::id("Netslide", "4x4b1#1");
+    check("netslide-start", &scene.canvas);
+    // At 48 pixels, square (x, y) starts at (48 + 48x, 48 + 48y). The
+    // arrow right of the second row.
+    scene.click(48 * 5 + 24, 48 * 2 + 24);
+    check("netslide-after-move", &scene.canvas);
+    check("netslide-icon", &Scene::icon("Netslide", 1.0).canvas);
+}
+
+/// The keyboard cursor on an arrow, a row halfway through its slide, and a
+/// frame of the flash. The puzzle is one slide from its solution, with
+/// powered and unpowered wires and endpoints, and with barriers.
+#[test]
+fn netslide_slide() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("5x5b0.4m1#3").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Netslide", setup, 1.0);
+        scene.press(0, 0, Button::cursor(CursorKey::Right));
+        check(&format!("netslide-cursor-{theme}"), &scene.canvas);
+        scene
+            .puzzle
+            .process_key(0, 0, Button::cursor(CursorKey::Select));
+        scene.puzzle.timer(0.06);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("netslide-sliding-{theme}"), &scene.canvas);
+
+        // The slide that wins, from the arrow below the second column. Its
+        // flash starts after the animation; in this frame, the centre and
+        // the outermost tiles are dark.
+        let mut scene = Scene::new_in(theme, "Netslide", setup, 1.0);
+        let press = Button::mouse(MouseButton::Left, MouseAction::Press);
+        scene.puzzle.process_key(48 * 2 + 24, 48 * 6 + 24, press);
+        scene.puzzle.stop_anim();
+        scene.puzzle.timer(0.24);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("netslide-flash-{theme}"), &scene.canvas);
+    }
+}
+
+#[test]
 fn pegs() {
     let mut scene = Scene::id("Pegs", "7x7cross#1");
     check("pegs-start", &scene.canvas);
@@ -519,6 +564,7 @@ fn themes() {
             "Flood",
             "Guess",
             "Mosaic",
+            "Netslide",
             "Pegs",
             "Same Game",
             "Sixteen",

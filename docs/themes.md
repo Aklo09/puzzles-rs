@@ -204,6 +204,25 @@ from a colour. A role or series colour changed in `[roles]` or
 | `text_on_marked` | its own, under `[game.mosaic]` |
 | `solved_on_marked` | role `done` |
 
+### Netslide
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `flashing` | `background` × 0.75 |
+| `border` | `background` × 0.5 |
+| `wire` | role `ink` |
+| `endpoint` | its own, under `[game.netslide]` |
+| `powered` | its own, under `[game.netslide]` |
+| `barrier` | its own, under `[game.netslide]` |
+| `arrow` | `background` × 0.8 |
+| `arrow_outline` | role `ink` |
+| `cursor_arrow` | role `cursor` |
+| `powered_outline` | its own, under `[game.netslide]` |
+| `barrier_outline` | its own, under `[game.netslide]` |
+| `box_outline` | its own, under `[game.netslide]` |
+| `centre` | role `ink` |
+
 ### Pegs
 
 | Colour | Default |

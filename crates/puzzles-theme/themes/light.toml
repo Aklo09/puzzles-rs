@@ -56,6 +56,15 @@ text_on_unmarked = "#27272a"
 text_on_blank = "#27272a"
 text_on_marked = "#ececec"
 
+# Netslide: softer than Classic's, with dark outlines as there.
+[game.netslide]
+powered = "#22d3ee"
+endpoint = "#1d4ed8"
+barrier = "#dc2626"
+powered_outline = "#18181b"
+barrier_outline = "#18181b"
+box_outline = "#18181b"
+
 # Pegs: softer blue pegs than Classic's. The cursor lightens a peg and
 # darkens a hole, which `highlight` would hide against the background.
 [game.pegs]

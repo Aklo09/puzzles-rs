@@ -1,0 +1,454 @@
+---
+source: crates/puzzles-games/tests/corpus.rs
+expression: "corpus::<puzzles_games::netslide::Netslide>()"
+---
+3x3b1#0
+desc: 471h2vhbdh944
+aux: S9d42b4174
+solve: S9d42b4174
+text: -
+3x3b1#1
+desc: 8v41h3hev8769
+aux: S8943e8176
+solve: S8943e8176
+text: -
+3x3b1#2
+desc: 4h16h8vav387d
+aux: S1d48a8376
+solve: S1d48a8376
+text: -
+3x3b1#3
+desc: 68vh29hd1e4v3
+aux: S9483de162
+solve: S9483de162
+text: -
+3x3b1#4
+desc: 42vh82de9v2vb
+aux: S948bde222
+solve: S948bde222
+text: -
+3x3b1#5
+desc: 4v79h8hev3168
+aux: S8943e8176
+solve: S8943e8176
+text: -
+3x3b1#6
+desc: bv982ev3h2vc4
+aux: S89cbe2234
+solve: S89cbe2234
+text: -
+3x3b1#7
+desc: 44h7h3hd9h451
+aux: S9543d4174
+solve: S9543d4174
+text: -
+3x3b1#8
+desc: 4h6v83vb8hc17
+aux: S1c88b6374
+solve: S1c88b6374
+text: -
+3x3b1#9
+desc: 1hac1hev162vd
+aux: S1dc1ea162
+solve: S1dc1ea162
+text: -
+3x3#0
+desc: 4712bd944
+aux: S9d42b4174
+solve: S9d42b4174
+text: -
+3x3#1
+desc: 8413e8769
+aux: S8943e8176
+solve: S8943e8176
+text: -
+3x3#2
+desc: 4168a387d
+aux: S1d48a8376
+solve: S1d48a8376
+text: -
+3x3#3
+desc: 6829d1e43
+aux: S9483de162
+solve: S9483de162
+text: -
+3x3#4
+desc: 4282de92b
+aux: S948bde222
+solve: S948bde222
+text: -
+3x3#5
+desc: 4798e3168
+aux: S8943e8176
+solve: S8943e8176
+text: -
+3x3#6
+desc: b982e32c4
+aux: S89cbe2234
+solve: S89cbe2234
+text: -
+3x3#7
+desc: 4473d9451
+aux: S9543d4174
+solve: S9543d4174
+text: -
+3x3#8
+desc: 4683b8c17
+aux: S1c88b6374
+solve: S1c88b6374
+text: -
+3x3#9
+desc: 1ac1e162d
+aux: S1dc1ea162
+solve: S1dc1ea162
+text: -
+3x3w#0
+desc: 84962cba3
+aux: Sbca623948
+solve: Sbca623948
+text: -
+3x3w#1
+desc: 5311e86ac
+aux: S5c31e816a
+solve: S5c31e816a
+text: -
+3x3w#2
+desc: 8155c43b6
+aux: S1685c34b5
+solve: S1685c34b5
+text: -
+3x3w#3
+desc: 11763cd84
+aux: S68143dc17
+solve: S68143dc17
+text: -
+3x3w#4
+desc: 8514616bd
+aux: S681d61b54
+solve: S681d61b54
+text: -
+3x3w#5
+desc: a7c1e11c2
+aux: S1ca1e217c
+solve: S1ca1e217c
+text: -
+3x3w#6
+desc: 79a164d41
+aux: Sa94761d41
+solve: Sa94761d41
+text: -
+3x3w#7
+desc: 14b9d642a
+aux: S6219d4ab4
+solve: S6219d4ab4
+text: -
+3x3w#8
+desc: 3c1475b48
+aux: S4b517c483
+solve: S4b517c483
+text: -
+3x3w#9
+desc: 22c9ee219
+aux: S29c9e2e21
+solve: S29c9e2e21
+text: -
+4x4b1#0
+desc: ch86vhe3v24dh8dv3h41vbbv2
+aux: S1d488bd6be3c2342
+solve: S1d488bd6be3c2342
+text: -
+4x4b1#1
+desc: 8v6v3ah3vb8vh447hd4h98v6b
+aux: S8894ab68b7d63434
+solve: S8894ab68b7d63434
+text: -
+4x4b1#2
+desc: ch2ve51h1h7v7h8v6hev8c391
+aux: S1c9c17e281e83576
+solve: S1c9c17e281e83576
+text: -
+4x4b1#3
+desc: ev1v6h8av5vch13h8hde1a2v7
+aux: S881caa1e37de1562
+solve: S881caa1e37de1562
+text: -
+4x4b1#4
+desc: 6v58vh3bv85h9ha4h5h5h744b
+aux: S8948ab56b7543554
+solve: S8948ab56b7543554
+text: -
+4x4b1#5
+desc: ah3vdh21v6h829vaevec1v3vc
+aux: S1c1c83dea9ea3622
+solve: S1c1c83dea9ea3622
+text: -
+4x4b1#6
+desc: bh2h3vc8v8vb834hev1h45ve7
+aux: S15c888beb7e23434
+solve: S15c888beb7e23434
+text: -
+4x4b1#7
+desc: 1h1v6h3evavbh8cvcd1h34v6a
+aux: S1c1c8a1eabd63634
+solve: S1c1c8a1eabd63634
+text: -
+4x4b1#8
+desc: 7hcv61heh4h4v471vhb9h9853
+aux: S1c9417e894b63574
+solve: S1c9417e894b63574
+text: -
+4x4b1#9
+desc: 2h1dvb9hcvhd1a2ev82v2vev6
+aux: S1dc816be9dea2222
+solve: S1dc816be9dea2222
+text: -
+4x4#0
+desc: c86e324d8d341bb2
+aux: S1d488bd6be3c2342
+solve: S1d488bd6be3c2342
+text: -
+4x4#1
+desc: 863a3b8447d4986b
+aux: S8894ab68b7d63434
+solve: S8894ab68b7d63434
+text: -
+4x4#2
+desc: c2e5117786e8c391
+aux: S1c9c17e281e83576
+solve: S1c9c17e281e83576
+text: -
+4x4#3
+desc: e168a5c138de1a27
+aux: S881caa1e37de1562
+solve: S881caa1e37de1562
+text: -
+4x4#4
+desc: 6583b859a455744b
+aux: S8948ab56b7543554
+solve: S8948ab56b7543554
+text: -
+4x4#5
+desc: a3d216829aeec13c
+aux: S1c1c83dea9ea3622
+solve: S1c1c83dea9ea3622
+text: -
+4x4#6
+desc: b23c88b834e145e7
+aux: S15c888beb7e23434
+solve: S15c888beb7e23434
+text: -
+4x4#7
+desc: 1163eab8ccd1346a
+aux: S1c1c8a1eabd63634
+solve: S1c1c8a1eabd63634
+text: -
+4x4#8
+desc: 7c61e44471b99853
+aux: S1c9417e894b63574
+solve: S1c9417e894b63574
+text: -
+4x4#9
+desc: 21db9cd1a2e822e6
+aux: S1dc816be9dea2222
+solve: S1dc816be9dea2222
+text: -
+4x4w#0
+desc: c2568a2e4dba31b8
+aux: S3e224bd516bc88aa
+solve: S3e224bd516bc88aa
+text: -
+4x4w#1
+desc: 1d6117ea85e54d21
+aux: S1d4a17de15e21568
+solve: S1d4a17de15e21568
+text: -
+4x4w#2
+desc: 8eaaa948a4e92337
+aux: S4a378294a9e83eaa
+solve: S4a378294a9e83eaa
+text: -
+4x4w#3
+desc: 55d6457b44bd1128
+aux: S541741d548bd562b
+solve: S541741d548bd562b
+text: -
+4x4w#4
+desc: a23c2d8bae6d4831
+aux: Saa342288dd63ebc1
+solve: Saa342288dd63ebc1
+text: -
+4x4w#5
+desc: 83b245462cb59da5
+aux: S49d54ab582bc3562
+solve: S49d54ab582bc3562
+text: -
+4x4w#6
+desc: 181677b6987ec148
+aux: S17e81cb697746881
+solve: S17e81cb697746881
+text: -
+4x4w#7
+desc: 1ea3c2d2a5d1c561
+aux: Sea15221c1dd6ca35
+solve: Sea15221c1dd6ca35
+text: -
+4x4w#8
+desc: 161d468de4b91275
+aux: S416915d648bd17e2
+solve: S416915d648bd17e2
+text: -
+4x4w#9
+desc: 6b869d1874eb2681
+aux: S682117d489e8b6b6
+solve: S682117d489e8b6b6
+text: -
+5x5b1#0
+desc: 5hb1vh6h4cvdeavhd5h9v3h5he17h1h2v83v2c4va
+aux: S1d41c8bd4a3e35e975ca21562
+solve: S1d41c8bd4a3e35e975ca21562
+text: -
+5x5b1#1
+desc: 3vcv3h481h6h2dvh8bh7ev4v8ha2v5ehdh1v9v27d
+aux: S881dc37d6a1de829eb7422354
+solve: S881dc37d6a1de829eb7422354
+text: -
+5x5b1#2
+desc: 2v8v4v697heh8h7v9dh2d1vha1cvav6h5hav3ve83
+aux: S8889c377ea1dd6a9ea1622354
+solve: S8889c377ea1dd6a9ea1622354
+text: -
+5x5b1#3
+desc: 7h5hcv3haeh7hdh1h14cd255v2vhdvh9v1h12ve4a
+aux: S15c1c1575e9dddea22a234174
+solve: S15c1c1575e9dddea22a234174
+text: -
+5x5b1#4
+desc: 8v4v47vh56h9vb5h4h3eh7h8hbh48hdh54h933v55
+aux: S889483eb5697754b55d435434
+solve: S889483eb5697754b55d435434
+text: -
+5x5b1#5
+desc: 9h2h6dbhaah8v43hev4vavb5h1vb4vh2b4v2cvdv5
+aux: S15dd495eb4a8ab4ab6bc23422
+solve: S15dd495eb4a8ab4ab6bc23422
+text: -
+5x5b1#6
+desc: 9hbv51h44h6vd1vh2h44h7hcch7hbevc1h3dv2v39
+aux: S1c95c1eb42977d43dcb416234
+solve: S1c95c1eb42977d43dcb416234
+text: -
+5x5b1#7
+desc: 3h5h5h2bh1h8v89vhe7v1ev4he4hdv1h6hc5e31v5
+aux: S155d41c9688be1e3e35e17542
+solve: S155d41c9688be1e3e35e17542
+text: -
+5x5b1#8
+desc: 3v5v8hcv18v3hd2h8h2dvb75avh4hcv1vhbhc267e
+aux: S881c8a3d76bcbdc23e2215754
+solve: S881c8a3d76bcbdc23e2215754
+text: -
+5x5b1#9
+desc: 7h2v8v41hchcvav64h8v3evbbhbbvh61h4bev1v94
+aux: S1c8941eab48beb4b6b7c34216
+solve: S1c8941eab48beb4b6b7c34216
+text: -
+5x5#0
+desc: 5b164cdead5935e1712832c4a
+aux: S1d41c8bd4a3e35e975ca21562
+solve: S1d41c8bd4a3e35e975ca21562
+text: -
+5x5#1
+desc: 3c348162d8b7e48a25ed1927d
+aux: S881dc37d6a1de829eb7422354
+solve: S881dc37d6a1de829eb7422354
+text: -
+5x5#2
+desc: 284697e879d2d1a1ca65a3e83
+aux: S8889c377ea1dd6a9ea1622354
+solve: S8889c377ea1dd6a9ea1622354
+text: -
+5x5#3
+desc: 75c3ae7d114cd2552d9112e4a
+aux: S15c1c1575e9dddea22a234174
+solve: S15c1c1575e9dddea22a234174
+text: -
+5x5#4
+desc: 8447569b543e78b48d5493355
+aux: S889483eb5697754b55d435434
+solve: S889483eb5697754b55d435434
+text: -
+5x5#5
+desc: 926dbaa843e4ab51b42b42cd5
+aux: S15dd495eb4a8ab4ab6bc23422
+solve: S15dd495eb4a8ab4ab6bc23422
+text: -
+5x5#6
+desc: 9b51446d12447cc7bec13d239
+aux: S1c95c1eb42977d43dcb416234
+solve: S1c95c1eb42977d43dcb416234
+text: -
+5x5#7
+desc: 3552b1889e71e4e4d16c5e315
+aux: S155d41c9688be1e3e35e17542
+solve: S155d41c9688be1e3e35e17542
+text: -
+5x5#8
+desc: 358c183d282db75a4c1bc267e
+aux: S881c8a3d76bcbdc23e2215754
+solve: S881c8a3d76bcbdc23e2215754
+text: -
+5x5#9
+desc: 72841cca6483ebbbb614be194
+aux: S1c8941eab48beb4b6b7c34216
+solve: S1c8941eab48beb4b6b7c34216
+text: -
+5x5w#0
+desc: 1b264e919dcd3562d8a45a275
+aux: S294824bd75563c1dd5e9a216a
+solve: S294824bd75563c1dd5e9a216a
+text: -
+5x5w#1
+desc: 1923e9e8d7e7e8aa281512c2e
+aux: S7e1e917dea95ea221e28c8283
+solve: S7e1e917dea95ea221e28c8283
+text: -
+5x5w#2
+desc: e61e28ea8a5cdc21cb3b1612b
+aux: S162bc1c1ea8bd623eb5c1ea82
+solve: S162bc1c1ea8bd623eb5c1ea82
+text: -
+5x5w#3
+desc: 5632b714986493e147d6dc985
+aux: S963d4615e9d4977b435c28816
+solve: S963d4615e9d4977b435c28816
+text: -
+5x5w#4
+desc: 84cd5c183c3663d7cc1153357
+aux: Sc81c33683c5d617d75c13543c
+solve: Sc81c33683c5d617d75c13543c
+text: -
+5x5w#5
+desc: 8ed9336c1be2be4424d2511bc
+aux: S1dc341eb5c82b42bde94623e1
+solve: S1dc341eb5c82b42bde94623e1
+text: -
+5x5w#6
+desc: bb611cd1167566471c8575c89
+aux: S16b681cb569761c754175dc81
+solve: S16b681cb569761c754175dc81
+text: -
+5x5w#7
+desc: 556412d85434d2449bbabd74b
+aux: S4294b1d6824bd754a35d4b54b
+solve: S4294b1d6824bd754a35d4b54b
+text: -
+5x5w#8
+desc: d523455d3b29b4de445a2c925
+aux: S3c22243d5554bd554a2994bde
+solve: S3c22243d5554bd554a2994bde
+text: -
+5x5w#9
+desc: b4444d9ca51aeb2bde22d3283
+aux: S2948243cb51deb4de2bda342a
+solve: S2948243cb51deb4de2bda342a
+text: -
