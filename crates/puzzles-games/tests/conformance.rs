@@ -142,6 +142,12 @@ fn blackbox() {
     check::<puzzles_games::blackbox::BlackBox>();
 }
 
+#[cfg(feature = "cube")]
+#[test]
+fn cube() {
+    check::<puzzles_games::cube::Cube>();
+}
+
 #[cfg(feature = "fifteen")]
 #[test]
 fn fifteen() {

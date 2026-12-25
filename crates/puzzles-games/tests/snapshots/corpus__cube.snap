@@ -1,0 +1,204 @@
+---
+source: crates/puzzles-games/tests/corpus.rs
+expression: "corpus::<puzzles_games::cube::Cube>()"
+---
+c4x4#0
+desc: C928,11
+aux: -
+solve: error: This game does not support this operation
+text: -
+c4x4#1
+desc: 8B03,12
+aux: -
+solve: error: This game does not support this operation
+text: -
+c4x4#2
+desc: 1271,13
+aux: -
+solve: error: This game does not support this operation
+text: -
+c4x4#3
+desc: 048F,10
+aux: -
+solve: error: This game does not support this operation
+text: -
+c4x4#4
+desc: 5464,2
+aux: -
+solve: error: This game does not support this operation
+text: -
+c4x4#5
+desc: 0DC4,2
+aux: -
+solve: error: This game does not support this operation
+text: -
+c4x4#6
+desc: 6AA0,3
+aux: -
+solve: error: This game does not support this operation
+text: -
+c4x4#7
+desc: 1938,2
+aux: -
+solve: error: This game does not support this operation
+text: -
+c4x4#8
+desc: C342,5
+aux: -
+solve: error: This game does not support this operation
+text: -
+c4x4#9
+desc: 1A13,2
+aux: -
+solve: error: This game does not support this operation
+text: -
+t1x2#0
+desc: 4250,0
+aux: -
+solve: error: This game does not support this operation
+text: -
+t1x2#1
+desc: 0498,3
+aux: -
+solve: error: This game does not support this operation
+text: -
+t1x2#2
+desc: 0078,3
+aux: -
+solve: error: This game does not support this operation
+text: -
+t1x2#3
+desc: A900,11
+aux: -
+solve: error: This game does not support this operation
+text: -
+t1x2#4
+desc: 1188,2
+aux: -
+solve: error: This game does not support this operation
+text: -
+t1x2#5
+desc: 0E10,12
+aux: -
+solve: error: This game does not support this operation
+text: -
+t1x2#6
+desc: 18C0,2
+aux: -
+solve: error: This game does not support this operation
+text: -
+t1x2#7
+desc: 4070,7
+aux: -
+solve: error: This game does not support this operation
+text: -
+t1x2#8
+desc: E100,5
+aux: -
+solve: error: This game does not support this operation
+text: -
+t1x2#9
+desc: 1C80,2
+aux: -
+solve: error: This game does not support this operation
+text: -
+o2x2#0
+desc: 2D8320,11
+aux: -
+solve: error: This game does not support this operation
+text: -
+o2x2#1
+desc: 85A00B,17
+aux: -
+solve: error: This game does not support this operation
+text: -
+o2x2#2
+desc: 0C624C,19
+aux: -
+solve: error: This game does not support this operation
+text: -
+o2x2#3
+desc: 0142B6,20
+aux: -
+solve: error: This game does not support this operation
+text: -
+o2x2#4
+desc: 5E4050,7
+aux: -
+solve: error: This game does not support this operation
+text: -
+o2x2#5
+desc: 0D5602,18
+aux: -
+solve: error: This game does not support this operation
+text: -
+o2x2#6
+desc: 647600,12
+aux: -
+solve: error: This game does not support this operation
+text: -
+o2x2#7
+desc: 0B02E8,1
+aux: -
+solve: error: This game does not support this operation
+text: -
+o2x2#8
+desc: 330981,8
+aux: -
+solve: error: This game does not support this operation
+text: -
+o2x2#9
+desc: 468033,2
+aux: -
+solve: error: This game does not support this operation
+text: -
+i3x3#0
+desc: 01057BD5608D00,50
+aux: -
+solve: error: This game does not support this operation
+text: -
+i3x3#1
+desc: 92906E496880A4,14
+aux: -
+solve: error: This game does not support this operation
+text: -
+i3x3#2
+desc: 39E321228AC014,44
+aux: -
+solve: error: This game does not support this operation
+text: -
+i3x3#3
+desc: 52C58032A088BC,42
+aux: -
+solve: error: This game does not support this operation
+text: -
+i3x3#4
+desc: B834244E803B08,49
+aux: -
+solve: error: This game does not support this operation
+text: -
+i3x3#5
+desc: 1C0CC401BC88AC,47
+aux: -
+solve: error: This game does not support this operation
+text: -
+i3x3#6
+desc: 03DB0950C11548,50
+aux: -
+solve: error: This game does not support this operation
+text: -
+i3x3#7
+desc: 14F0709A051194,40
+aux: -
+solve: error: This game does not support this operation
+text: -
+i3x3#8
+desc: 9C10E80C6041BC,15
+aux: -
+solve: error: This game does not support this operation
+text: -
+i3x3#9
+desc: 60EA83BC816008,31
+aux: -
+solve: error: This game does not support this operation
+text: -

@@ -69,6 +69,15 @@ fn ported() -> Vec<Ported> {
                 CGame::blackbox(),
             )
         },
+        Ported {
+            c_colours: &[0, 1, 2, 0, 2, 1],
+            // Cube's solid (also in cube_parity.rs).
+            ..game(
+                puzzles_games::cube::Cube::NAME,
+                puzzles_games::cube::Cube::PALETTE,
+                CGame::cube(),
+            )
+        },
         game(
             puzzles_games::fifteen::Fifteen::NAME,
             puzzles_games::fifteen::Fifteen::PALETTE,

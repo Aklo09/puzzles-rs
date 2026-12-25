@@ -36,6 +36,11 @@ text_fired = [0.0, 1.0, 0.0]
 [game.blackbox.overrides]
 background = [0.8333334, 0.8333334, 0.8333334]
 
+[game.cube]
+blue = [0.0, 0.0, 1.0]
+blue_face = [0.0, 0.0, 1.0]
+face = [0.9, 0.9, 0.9]
+
 [game.fifteen.overrides]
 background = [0.8333334, 0.8333334, 0.8333334]
 

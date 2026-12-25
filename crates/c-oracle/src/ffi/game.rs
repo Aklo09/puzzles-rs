@@ -24,6 +24,7 @@ struct SessionC {
 
 unsafe extern "C" {
     static blackbox: GameC;
+    static cube: GameC;
     static fifteen: GameC;
     static flip: GameC;
     static flood: GameC;
@@ -144,6 +145,13 @@ impl CGame {
     pub fn blackbox() -> Self {
         // SAFETY: a constant struct defined by blackbox.c.
         Self(unsafe { &blackbox })
+    }
+
+    /// `cube.c`.
+    #[must_use]
+    pub fn cube() -> Self {
+        // SAFETY: a constant struct defined by cube.c.
+        Self(unsafe { &cube })
     }
 
     /// `fifteen.c`.
