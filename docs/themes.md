@@ -184,6 +184,18 @@ from a colour. A role or series colour changed in `[roles]` or
 | `text_on_marked` | its own, under `[game.mosaic]` |
 | `solved_on_marked` | role `done` |
 
+### Pegs
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `highlight` | role `highlight` |
+| `lowlight` | role `lowlight` |
+| `peg` | its own, under `[game.pegs]` |
+| `cursor_peg` | its own, under `[game.pegs]` |
+| `hole` | role `lowlight` |
+| `cursor_hole` | its own, under `[game.pegs]` |
+
 ### Sixteen
 
 | Colour | Default |

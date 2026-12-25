@@ -65,6 +65,13 @@ text_on_unmarked = "#d4d4d8"
 text_on_blank = "#d4d4d8"
 text_on_marked = "#212121"
 
+# Pegs: the cursor lightens both pegs and holes. Mirroring would darken
+# them.
+[game.pegs]
+peg = "#6f9bd1"
+cursor_peg = "#d3e5fb"
+cursor_hole = "#a1a1aa"
+
 # Sixteen: dark on the light cursor colour.
 [game.sixteen]
 text_on_cursor = "#09090b"

@@ -208,11 +208,16 @@ const char *oracle_session_redraw(oracle_session *s, bool animate, int dir,
 }
 
 /* solve(orig, cur, aux): the move string, or NULL with the error in
- * *error (a static string). */
+ * *error (a static string). A game without a solver gives the message of
+ * the port's GameError::unsupported(). */
 char *oracle_session_solve(oracle_session *s, const char *aux,
                            const char **error)
 {
     *error = NULL;
+    if (!s->g->can_solve) {
+        *error = "This game does not support this operation";
+        return NULL;
+    }
     return s->g->solve(s->orig, s->cur, aux, error);
 }
 

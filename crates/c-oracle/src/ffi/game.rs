@@ -29,6 +29,7 @@ unsafe extern "C" {
     static guess: GameC;
     static mosaic: GameC;
     static nullgame: GameC;
+    static pegs: GameC;
     static sixteen: GameC;
     static twiddle: GameC;
     static unruly: GameC;
@@ -175,6 +176,13 @@ impl CGame {
     pub fn nullgame() -> Self {
         // SAFETY: a constant struct defined by nullgame.c.
         Self(unsafe { &nullgame })
+    }
+
+    /// `pegs.c`.
+    #[must_use]
+    pub fn pegs() -> Self {
+        // SAFETY: a constant struct defined by pegs.c.
+        Self(unsafe { &pegs })
     }
 
     /// `sixteen.c`.

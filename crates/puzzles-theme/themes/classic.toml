@@ -68,6 +68,14 @@ solved_on_marked = [0.39215687, 0.39215687, 0.39215687]
 
 [game.nullgame]
 
+[game.pegs]
+cursor_hole = [1.0, 1.0, 1.0]
+cursor_peg = [0.5, 0.5, 1.0]
+peg = [0.0, 0.0, 1.0]
+
+[game.pegs.overrides]
+background = [0.8333334, 0.8333334, 0.8333334]
+
 [game.sixteen]
 text_on_cursor = [0.0, 0.0, 0.0]
 
