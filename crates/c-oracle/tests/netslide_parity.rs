@@ -11,7 +11,9 @@
 //! * Play: random scripts of clicks on and around the arrows, arrow and
 //!   select keys, raw slides by any distance, solutions and junk, on
 //!   generated and on arbitrary descriptions, compared step by step by the
-//!   shared driver (`common/mod.rs`).
+//!   shared driver (`common/mod.rs`). Tiles are at most 48 pixels: above
+//!   that the port draws wider lines than C. The picture's size and what
+//!   clicks do are compared at larger sizes too.
 //! * Winning by a click, with C's completion flash.
 //! * Both mid-ends, stopped in the middle of slides and of undoing and
 //!   redoing them, and after Solve: the same frame, status and save file.
@@ -23,13 +25,13 @@ mod common;
 
 use std::fmt::Write as _;
 
-use c_oracle::{CGame, CMidend};
-use common::{CColours, Pair, Step};
+use c_oracle::{CGame, CMidend, CMoveResult, CSession};
+use common::{CColours, Pair, RustSession, Step, encode};
 use proptest::prelude::*;
 use puzzles_core::button::Button;
 use puzzles_core::config::ConfigValue;
 use puzzles_core::drawing::RecordingDrawing;
-use puzzles_core::game::{Game, GameStatus};
+use puzzles_core::game::{Game, GameStatus, MoveResult};
 use puzzles_core::midend::{ConfigKind, Midend, MidendOptions};
 use puzzles_core::random::RandomState;
 use puzzles_games::netslide::{Netslide, Params};
@@ -219,7 +221,7 @@ fn any_desc(p: Params) -> impl Strategy<Value = String> {
 }
 
 fn game() -> impl Strategy<Value = (Params, String, i32, Vec<Step>)> {
-    (any_params(6), 1..=64_i32).prop_flat_map(|(p, tilesize)| {
+    (any_params(6), 1..=48_i32).prop_flat_map(|(p, tilesize)| {
         (
             Just(p),
             any_desc(p),
@@ -235,6 +237,39 @@ proptest! {
     #[test]
     fn play_matches((p, desc, tilesize, steps) in game()) {
         pair(&p, &desc, tilesize)?.run(&steps)?;
+    }
+
+    /// Where the port draws wider lines than C, the picture is still as
+    /// large and every click still does the same.
+    #[test]
+    fn large_tiles_only_change_the_drawing(
+        (p, seed, tilesize, clicks) in (any_params(6), seed(), 49..=400_i32)
+            .prop_flat_map(|(p, seed, ts)| {
+                let clicks = prop::collection::vec((point(p.w, p.h, ts), button()), 1..20);
+                (Just(p), Just(seed), Just(ts), clicks)
+            }),
+    ) {
+        let desc = rust_desc(&p, &seed, true).0;
+        let mut rust = RustSession::<Netslide>::new(&p, &desc, tilesize);
+        let mut c = CSession::new(
+            CGame::netslide(),
+            &Netslide::encode_params(&p, true),
+            &desc,
+            tilesize,
+        );
+        prop_assert_eq!(Netslide::compute_size(&p, tilesize, &rust.ui), c.size(tilesize));
+        for ((x, y), raw) in clicks {
+            let button = Button::from_raw(raw).expect("a valid button");
+            let result =
+                Netslide::interpret_move(&rust.cur, &mut rust.ui, &rust.ds, x, y, button);
+            let result = match result {
+                MoveResult::Unused => CMoveResult::Unused,
+                MoveResult::NoEffect => CMoveResult::NoEffect,
+                MoveResult::UiUpdate => CMoveResult::UiUpdate,
+                MoveResult::Move(mv) => CMoveResult::Move(encode::<Netslide>(&mv)),
+            };
+            prop_assert_eq!(result, c.interpret(x, y, raw), "{:?} at ({}, {})", button, x, y);
+        }
     }
 }
 

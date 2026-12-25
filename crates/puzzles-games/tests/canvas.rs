@@ -389,6 +389,85 @@ fn netslide_slide() {
     }
 }
 
+/// Lines get wider with the tile: twice as wide at 96 pixels a tile and
+/// three times at 144. Unlike the other Netslide pictures, these don't
+/// match C, whose lines are one pixel wide at every size.
+#[test]
+fn netslide_large() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("5x5b0.4m1#3").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Netslide", setup, 2.0);
+        check(&format!("netslide-large-{theme}"), &scene.canvas);
+        scene.press(0, 0, Button::cursor(CursorKey::Right));
+        scene
+            .puzzle
+            .process_key(0, 0, Button::cursor(CursorKey::Select));
+        scene.puzzle.timer(0.06);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("netslide-large-sliding-{theme}"), &scene.canvas);
+    }
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id("3x3b1#1").expect("a valid ID");
+        p.new_game();
+    };
+    let scene = Scene::new_in("light", "Netslide", setup, 3.0);
+    check("netslide-larger", &scene.canvas);
+}
+
+/// Drawing only what changed leaves the picture that drawing everything
+/// gives, with lines of every width: nothing of a slide stays behind. Only
+/// the grid and its border are compared, as an arrow's smooth edges get a
+/// little darker when it is drawn over itself.
+#[test]
+fn netslide_leaves_nothing_behind() {
+    // 48, 96, 144 and 240 pixels a tile.
+    for (theme, scale) in ["classic", "light", "dark"]
+        .into_iter()
+        .flat_map(|theme| [1.0, 2.0, 3.0, 5.0].map(|scale| (theme, scale)))
+    {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("5x5wb0.4#3").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Netslide", setup, scale);
+        for i in 0..24 {
+            scene.press(0, 0, Button::cursor(CursorKey::Right));
+            scene
+                .puzzle
+                .process_key(0, 0, Button::cursor(CursorKey::Select));
+            // Frames in the middle of the slide, then its end.
+            for _ in 0..3 {
+                scene.puzzle.timer(0.04);
+                scene.puzzle.redraw(&mut scene.canvas);
+            }
+            scene.puzzle.stop_anim();
+            scene.puzzle.redraw(&mut scene.canvas);
+
+            let (w, h) = (scene.canvas.width(), scene.canvas.height());
+            let ts = scene.puzzle.tilesize() as u32;
+            let colours = ThemeSet::builtin()
+                .resolve(theme, "Netslide", scene.puzzle.palette())
+                .expect("built-in themes cover every game");
+            let mut fresh = Canvas::new(w, h, &colours).expect("a size");
+            scene.puzzle.force_redraw();
+            scene.puzzle.redraw(&mut fresh);
+            let grid = ts - ts / 8..=ts * 6 + ts / 8;
+            for y in grid.clone() {
+                for x in grid.clone() {
+                    assert_eq!(
+                        scene.canvas.pixmap().pixel(x, y),
+                        fresh.pixmap().pixel(x, y),
+                        "{theme}, slide {i} at scale {scale}: ({x}, {y})"
+                    );
+                }
+            }
+        }
+    }
+}
+
 #[test]
 fn pegs() {
     let mut scene = Scene::id("Pegs", "7x7cross#1");

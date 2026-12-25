@@ -7,6 +7,9 @@
 //! walks round them. The centre row and column have no arrows. Solve jumps
 //! to the network the puzzle was made from, which only a generated puzzle
 //! knows.
+//!
+//! C draws lines one pixel wide at every tile size. Here they get wider with
+//! the tile, as in C's Net; up to 48 pixels a tile the drawing is C's.
 
 use std::fmt::Write as _;
 
@@ -24,9 +27,6 @@ use puzzles_core::random::RandomState;
 use puzzles_core::sorted_set::SortedSet;
 
 const PREFERRED_TILE_SIZE: i32 = 48;
-/// Pixels between two tiles, part of the tile to the right or below (C's
-/// `TILE_BORDER`).
-const TILE_BORDER: i32 = 1;
 /// Seconds a slide takes.
 const ANIM_TIME: f32 = 0.13;
 /// Seconds per frame of the completion flash.
@@ -417,9 +417,25 @@ impl DrawState {
     }
 
     /// The column or row a pixel is in; from the one before the border on.
+    ///
+    /// The same as C's at every tile size, however wide the lines are.
     const fn square_at(&self, x: i32) -> i32 {
         let ts = self.tilesize;
-        (x - (ts + TILE_BORDER) + 2 * ts) / ts - 2
+        (x - (ts + 1) + 2 * ts) / ts - 2
+    }
+
+    /// The width in pixels of the lines between tiles, which are part of the
+    /// tile to the right or below, and the unit for wires and barriers.
+    ///
+    /// 1 up to 48 pixels a tile, as C's `TILE_BORDER` always is, and one more
+    /// for every 48 pixels after that, as Net's `LINE_THICK`.
+    #[doc(alias("TILE_BORDER", "LINE_THICK"))]
+    const fn line(&self) -> i32 {
+        if self.tilesize <= 48 {
+            1
+        } else {
+            (self.tilesize + 47) / 48
+        }
     }
 }
 
@@ -1018,7 +1034,8 @@ impl Game for Netslide {
     }
 
     fn compute_size(params: &Params, tilesize: i32, _ui: &Ui) -> (i32, i32) {
-        let pixels = |tiles: i32| tilesize * 2 + tilesize * tiles + TILE_BORDER;
+        // As in C at every tile size: wider lines reach into the border.
+        let pixels = |tiles: i32| tilesize * 2 + tilesize * tiles + 1;
         (pixels(params.w), pixels(params.h))
     }
 
@@ -1079,8 +1096,8 @@ impl Game for Netslide {
         dr.clip(
             ds.coord(0),
             ds.coord(0),
-            ts * size.w + TILE_BORDER,
-            ts * size.h + TILE_BORDER,
+            ts * size.w + ds.line(),
+            ts * size.h + ds.line(),
         );
         for square in size.columns() {
             let i = size.index(square);
@@ -1101,7 +1118,7 @@ impl Game for Netslide {
                 Some((line @ Line::Column(_), by)) if line.contains(square) => (0.0, by),
                 _ => (0.0, 0.0),
             };
-            draw_tile(dr, ds, state, square, look, shift);
+            draw_tile(dr, ds, state, square, &powered, look, shift);
             // The tile that goes round also arrives from the other end.
             let (x, y) = square;
             let other_end = if shift.0 < 0.0 && x == 0 {
@@ -1116,7 +1133,7 @@ impl Game for Netslide {
                 None
             };
             if let Some(other_end) = other_end {
-                draw_tile(dr, ds, state, other_end, look, shift);
+                draw_tile(dr, ds, state, other_end, &powered, look, shift);
             }
             ds.tiles[i] = (!slid_last).then_some(look);
         }
@@ -1203,20 +1220,31 @@ enum Pass {
     Fill,
 }
 
+/// The width of a barrier's outline on each side.
+const fn barrier_outline(ds: &DrawState) -> i32 {
+    (ds.line() + 1) / 2
+}
+
 /// Draws the corner of a square between `dir` and the next direction
 /// anticlockwise, where barriers meet.
 fn draw_barrier_corner(dr: &mut Drawing<'_>, ds: &DrawState, square: Square, dir: Dir, pass: Pass) {
     let ((dx1, dy1), (dx2, dy2)) = (dir.delta(), dir.anticlockwise().delta());
     let (dx, dy) = (dx1 + dx2, dy1 + dy2);
-    let far = |d: i32| if d > 0 { ds.tilesize } else { 0 };
+    // From the outermost pixel inwards.
+    let inner = ds.line() - 1;
+    let far = |d: i32| if d > 0 { ds.tilesize + inner } else { 0 };
     let (x, y) = ds.origin(square);
     let (x, y) = (x + far(dx), y + far(dy));
+    let mut fill = |x_len: i32, y_len: i32, colour: Col| {
+        draw_rect_coords(dr, (x, y), (x - x_len * dx, y - y_len * dy), colour);
+    };
     match pass {
         Pass::Outline => {
-            draw_rect_coords(dr, (x, y), (x - dx, y), Col::BarrierOutline);
-            draw_rect_coords(dr, (x, y), (x, y - dy), Col::BarrierOutline);
+            let outer = inner + barrier_outline(ds);
+            fill(outer, inner, Col::BarrierOutline);
+            fill(inner, outer, Col::BarrierOutline);
         }
-        Pass::Fill => draw_rect_coords(dr, (x, y), (x, y), Col::Barrier),
+        Pass::Fill => fill(inner, inner, Col::Barrier),
     }
 }
 
@@ -1225,20 +1253,29 @@ fn draw_barrier(dr: &mut Drawing<'_>, ds: &DrawState, square: Square, dir: Dir, 
     let (dx, dy) = dir.delta();
     let start = |d: i32| match d {
         1 => ds.tilesize,
-        0 => TILE_BORDER,
+        0 => ds.line(),
         _ => 0,
     };
     let len = |d: i32| {
         if d == 0 {
-            ds.tilesize - TILE_BORDER
+            ds.tilesize - ds.line()
         } else {
-            TILE_BORDER
+            ds.line()
         }
     };
     let (x, y) = ds.origin(square);
     let (x, y) = (x + start(dx), y + start(dy));
     match pass {
-        Pass::Outline => dr.rect(x - dx, y - dy, len(dx), len(dy), Col::BarrierOutline),
+        Pass::Outline => {
+            let by = barrier_outline(ds);
+            dr.rect(
+                x - by * dx,
+                y - by * dy,
+                len(dx),
+                len(dy),
+                Col::BarrierOutline,
+            );
+        }
         Pass::Fill => dr.rect(x, y, len(dx), len(dy), Col::Barrier),
     }
 }
@@ -1259,12 +1296,27 @@ fn draw_barriers(dr: &mut Drawing<'_>, ds: &DrawState, state: &State, square: Sq
             }
         }
     }
-    update_tile(dr, ds.origin(square), ds.tilesize);
+    update_tile(dr, ds, ds.origin(square));
 }
 
 /// Reports a tile and the lines around it as drawn.
-fn update_tile(dr: &mut Drawing<'_>, (x, y): (i32, i32), ts: i32) {
-    dr.update(x, y, ts + TILE_BORDER, ts + TILE_BORDER);
+fn update_tile(dr: &mut Drawing<'_>, ds: &DrawState, (x, y): (i32, i32)) {
+    let size = ds.tilesize + ds.line();
+    dr.update(x, y, size, size);
+}
+
+/// Draws a wire from the middle of a tile to its edge, `side` pixels wide on
+/// each side of the middle one. It starts square, so that two wires make a
+/// full corner.
+fn draw_wire(dr: &mut Drawing<'_>, from: (i32, i32), to: (i32, i32), side: i32, colour: Col) {
+    let (dx, dy) = ((to.0 - from.0).signum(), (to.1 - from.1).signum());
+    // Across the wire on both sides, and along it at the start only.
+    let start = (
+        from.0 - side * (dx + dy.abs()),
+        from.1 - side * (dy + dx.abs()),
+    );
+    let end = (to.0 + side * dy.abs(), to.1 + side * dx.abs());
+    draw_rect_coords(dr, start, end, colour);
 }
 
 /// Draws a tile in a square, or in one just outside the grid, shifted by
@@ -1274,20 +1326,22 @@ fn draw_tile(
     ds: &DrawState,
     state: &State,
     square: Square,
+    powered: &[bool],
     look: Look,
     shift: (f32, f32),
 ) {
     let ts = ds.tilesize;
+    let line = ds.line();
     let (left, top) = ds.origin(square);
     let bx = left + (shift.0 * ts as f32) as i32;
     let by = top + (shift.1 * ts as f32) as i32;
 
-    dr.rect(bx, by, ts + TILE_BORDER, ts + TILE_BORDER, Col::Border);
+    dr.rect(bx, by, ts + line, ts + line, Col::Border);
     dr.rect(
-        bx + TILE_BORDER,
-        by + TILE_BORDER,
-        ts - TILE_BORDER,
-        ts - TILE_BORDER,
+        bx + line,
+        by + line,
+        ts - line,
+        ts - line,
         if look.flashing {
             Col::Flashing
         } else {
@@ -1295,30 +1349,54 @@ fn draw_tile(
         },
     );
 
-    // The wires, from the middle to the edges: all outlines first.
-    let middle = TILE_BORDER as f32 + (ts - TILE_BORDER) as f32 / 2.0 - 0.5;
+    // The wires, from the middle to the edges: all outlines first. Their
+    // widths are given by the pixels on each side of the middle one.
+    let (wire_side, outline_side) = (line - 1, 2 * line - 1);
+    let middle = line as f32 + (ts - line) as f32 / 2.0 - 0.5;
     let from = (bx + middle as i32, by + middle as i32);
     let ends = Dir::ALL
         .into_iter()
         .filter(|&d| look.wires.has(d))
         .map(|d| {
             let (dx, dy) = d.delta();
-            let reach = ((ts - TILE_BORDER) as f32 - 1.0) / 2.0;
+            let reach = ((ts - line) as f32 - 1.0) / 2.0;
             let end = |d: i32| (middle + reach * d as f32) as i32;
             (bx + end(dx), by + end(dy))
         });
-    let (wire, outline) = if look.powered {
-        (Col::Powered, Col::PoweredOutline)
-    } else {
-        (Col::Wire, Col::Wire)
-    };
-    for to in ends.clone() {
-        for (dx, dy) in [(-1, 0), (1, 0), (0, -1), (0, 1), (0, 0)] {
-            dr.line(from.0 + dx, from.1 + dy, to.0 + dx, to.1 + dy, outline);
+    let outline_of = |powered: bool| {
+        if powered {
+            Col::PoweredOutline
+        } else {
+            Col::Wire
         }
-    }
-    for to in ends {
-        dr.line(from.0, from.1, to.0, to.1, wire);
+    };
+    let outline = outline_of(look.powered);
+    let wire = if look.powered {
+        Col::Powered
+    } else {
+        Col::Wire
+    };
+    if line == 1 {
+        for to in ends.clone() {
+            for (dx, dy) in [(-1, 0), (1, 0), (0, -1), (0, 1), (0, 0)] {
+                dr.line(from.0 + dx, from.1 + dy, to.0 + dx, to.1 + dy, outline);
+            }
+        }
+        for to in ends {
+            dr.line(from.0, from.1, to.0, to.1, wire);
+        }
+    } else {
+        for to in ends.clone() {
+            draw_wire(dr, from, to, outline_side, outline);
+            // The outline goes on across the line, as wide as the wire. One
+            // pixel lines do this by themselves, by being drawn shifted.
+            let (dx, dy) = ((to.0 - from.0).signum(), (to.1 - from.1).signum());
+            let end = (to.0 + line * dx, to.1 + line * dy);
+            draw_wire(dr, from, end, wire_side, outline);
+        }
+        for to in ends {
+            draw_wire(dr, from, to, wire_side, wire);
+        }
     }
 
     // The box in the middle of the centre and of endpoints.
@@ -1335,10 +1413,23 @@ fn draw_tile(
         let corner = |d: f32| (middle + ts as f32 * 0.24 * d) as i32;
         let points = [(1.0, 1.0), (1.0, -1.0), (-1.0, -1.0), (-1.0, 1.0)]
             .map(|(dx, dy)| (bx + corner(dx), by + corner(dy)));
+        if line > 1 {
+            // The polygon's own outline is always one pixel wide.
+            let [(x2, y2), _, (x1, y1), _] = points;
+            let extra = line - 1;
+            draw_rect_coords(
+                dr,
+                (x1 - extra, y1 - extra),
+                (x2 + extra, y2 + extra),
+                Col::BoxOutline,
+            );
+        }
         dr.polygon(&points, fill, Col::BoxOutline);
     }
 
-    // The neighbours' wires reach over the lines around the tile.
+    // The neighbours' wires reach over the lines around the tile, in the
+    // colour the neighbours draw them in: whichever is drawn last, the line
+    // looks the same.
     for dir in Dir::ALL {
         let next = beside(square, dir);
         if !state.size.contains(next) || !state.tiles[state.size.index(next)].has(dir.opposite()) {
@@ -1351,16 +1442,26 @@ fn draw_tile(
             _ => 0,
         };
         let (px, py) = (bx + edge(dx), by + edge(dy));
+        // The part of the line that a wire this wide crosses.
+        let mut cross = |side: i32, colour: Col| {
+            let (vx, vy) = (side * dy.abs(), side * dx.abs());
+            let (along_x, along_y) = ((line - 1) * dx.abs(), (line - 1) * dy.abs());
+            draw_rect_coords(
+                dr,
+                (px - vx, py - vy),
+                (px + along_x + vx, py + along_y + vy),
+                colour,
+            );
+        };
         if shift == (0.0, 0.0) && look.wires.has(dir) {
             // Connected: the wire goes on across the line.
-            let (vx, vy) = (dy.abs(), dx.abs());
-            draw_rect_coords(dr, (px - vx, py - vy), (px + vx, py + vy), outline);
-            draw_rect_coords(dr, (px, py), (px, py), wire);
+            cross(outline_side, outline);
+            cross(wire_side, wire);
         } else {
-            draw_rect_coords(dr, (px, py), (px, py), Col::Wire);
+            cross(wire_side, outline_of(powered[state.size.index(next)]));
         }
     }
-    update_tile(dr, (bx, by), ts);
+    update_tile(dr, ds, (bx, by));
 }
 
 /// Draws what never changes: the outer edge of the barriers around the grid
