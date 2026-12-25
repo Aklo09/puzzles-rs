@@ -10,7 +10,7 @@ publish.workspace = true
 # One feature per game (D3), all puzzles on by default. `nullgame` is
 # C's template game: off by default and never in the registry.
 [features]
-default = ["fifteen", "flip", "flood", "guess", "mosaic", "pegs", "sixteen", "twiddle", "unruly"]
+default = ["fifteen", "flip", "flood", "guess", "mosaic", "pegs", "samegame", "sixteen", "twiddle", "unruly"]
 fifteen = []
 flip = []
 flood = []
@@ -18,6 +18,7 @@ guess = []
 mosaic = []
 nullgame = []
 pegs = []
+samegame = []
 sixteen = []
 twiddle = []
 unruly = []

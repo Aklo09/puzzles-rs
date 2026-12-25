@@ -52,6 +52,16 @@ peg = "#4e79a7"
 cursor_peg = "#93c5fd"
 cursor_hole = "#71717a"
 
+# Same Game: dark marks on squares of all nine colours, and a dark rim
+# around selected squares, since a light one would merge with the
+# background.
+[game.samegame]
+stuck = "#18181b"
+selected = "#18181b"
+cursor = "#18181b"
+cursor_empty = "#18181b"
+cursor_selected = "#ffffff"
+
 # Sixteen: the number on the tile under the cursor, which is filled with
 # `cursor`.
 [game.sixteen]
