@@ -23,6 +23,7 @@ struct SessionC {
 }
 
 unsafe extern "C" {
+    static blackbox: GameC;
     static fifteen: GameC;
     static flip: GameC;
     static flood: GameC;
@@ -137,6 +138,13 @@ impl std::fmt::Debug for GameC {
 }
 
 impl CGame {
+    /// `blackbox.c`.
+    #[must_use]
+    pub fn blackbox() -> Self {
+        // SAFETY: a constant struct defined by blackbox.c.
+        Self(unsafe { &blackbox })
+    }
+
     /// `fifteen.c`.
     #[must_use]
     pub fn fifteen() -> Self {

@@ -101,6 +101,26 @@ from a colour. A role or series colour changed in `[roles]` or
 `[series]` changes every row that comes from it.
 
 
+### Black Box
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `cover` | `background` × 0.5 |
+| `lock` | `background` × 0.7 |
+| `text` | role `ink` |
+| `text_fired` | its own, under `[game.blackbox]` |
+| `highlight` | role `highlight` |
+| `lowlight` | role `lowlight` |
+| `grid` | `background` × 0.9 |
+| `ball` | its own, under `[game.blackbox]` |
+| `wrong` | role `error` |
+| `button` | its own, under `[game.blackbox]` |
+| `cursor` | role `cursor` |
+| `cursor_square` | its own, under `[game.blackbox]` |
+| `cursor_ball` | its own, under `[game.blackbox]` |
+| `cross` | its own, under `[game.blackbox]` |
+
 ### Fifteen
 
 | Colour | Default |

@@ -58,6 +58,12 @@ fn corpus<G: Game>() -> String {
     out
 }
 
+#[cfg(feature = "blackbox")]
+#[test]
+fn blackbox() {
+    insta::assert_snapshot!("blackbox", corpus::<puzzles_games::blackbox::BlackBox>());
+}
+
 #[cfg(feature = "fifteen")]
 #[test]
 fn fifteen() {

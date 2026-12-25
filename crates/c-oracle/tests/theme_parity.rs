@@ -59,6 +59,16 @@ fn ported() -> Vec<Ported> {
         c_colours: &[],
     };
     vec![
+        Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 11, 11, 9],
+            // Black Box's cursor on arena squares and on balls, and its
+            // cross (also in blackbox_parity.rs).
+            ..game(
+                puzzles_games::blackbox::BlackBox::NAME,
+                puzzles_games::blackbox::BlackBox::PALETTE,
+                CGame::blackbox(),
+            )
+        },
         game(
             puzzles_games::fifteen::Fifteen::NAME,
             puzzles_games::fifteen::Fifteen::PALETTE,

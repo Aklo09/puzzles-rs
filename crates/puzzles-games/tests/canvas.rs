@@ -12,6 +12,7 @@
 //! `<name>.new.png` next to the snapshot.
 
 #![cfg(all(
+    feature = "blackbox",
     feature = "fifteen",
     feature = "flip",
     feature = "flood",
@@ -153,6 +154,80 @@ impl Scene {
     fn click(&mut self, x: i32, y: i32) -> &mut Self {
         self.press(x, y, Button::mouse(MouseButton::Left, MouseAction::Press));
         self.press(x, y, Button::mouse(MouseButton::Left, MouseAction::Release))
+    }
+}
+
+#[test]
+fn blackbox() {
+    let mut scene = Scene::id("Black Box", "w5h5m3M3#1");
+    check("blackbox-start", &scene.canvas);
+    // At 32 pixels, square (x, y) starts at (16 + 32x, 16 + 32y), and the
+    // arena's first is (1, 1). A laser from above and a marked ball.
+    scene.click(32 + 32 * 2, 32).click(32 + 32 * 3, 32 + 32 * 4);
+    check("blackbox-after-move", &scene.canvas);
+    check("blackbox-icon", &Scene::icon("Black Box", 1.0).canvas);
+}
+
+/// Lasers of every kind with one highlighted, marked and locked squares and
+/// the button; the cursor everywhere it can be; the laser a check shows; what
+/// was wrong, after giving up; and both frames of a win's flash.
+#[test]
+fn blackbox_marks() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            // Balls at (2, 2) and (5, 4).
+            p.game_id("w6h4m2M3:b2cbd7ef706c").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Black Box", setup, 1.0);
+        let mouse = |button| Button::mouse(button, MouseAction::Press);
+        let at = |x: i32, y: i32| (32 + 32 * x, 32 + 32 * y);
+        for (x, y) in [(1, 0), (2, 0), (6, 5), (2, 2), (6, 1)] {
+            let (x, y) = at(x, y);
+            scene.click(x, y);
+        }
+        for (x, y) in [(3, 1), (3, 3), (6, 1)] {
+            let (x, y) = at(x, y);
+            scene.press(x, y, mouse(MouseButton::Right));
+        }
+        let (x, y) = at(5, 0);
+        scene.press(x, y, mouse(MouseButton::Left));
+        check(&format!("blackbox-marks-{theme}"), &scene.canvas);
+        scene.press(x, y, Button::mouse(MouseButton::Left, MouseAction::Release));
+
+        // From (1, 1), over a square, a ball, a locked square, a laser and
+        // the button.
+        let mut cursor = |keys: &[CursorKey], on: &str| {
+            for &k in keys {
+                scene.press(0, 0, Button::cursor(k));
+            }
+            check(&format!("blackbox-cursor-{on}-{theme}"), &scene.canvas);
+        };
+        cursor(&[CursorKey::Right], "square");
+        cursor(&[CursorKey::Down], "ball");
+        cursor(&[CursorKey::Up, CursorKey::Right], "locked");
+        cursor(&[CursorKey::Up], "laser");
+        cursor(&[CursorKey::Left; 3], "button");
+
+        scene.press(0, 0, Button::cursor(CursorKey::Select));
+        check(&format!("blackbox-mistake-{theme}"), &scene.canvas);
+        scene.puzzle.solve().expect("always solvable");
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("blackbox-solved-{theme}"), &scene.canvas);
+
+        // Only a win flashes: the balls vanish and come back.
+        let mut scene = Scene::new_in(theme, "Black Box", setup, 1.0);
+        for (x, y) in [at(2, 2), at(5, 4)] {
+            scene.click(x, y);
+        }
+        let (x, y) = at(0, 0);
+        scene.puzzle.process_key(x, y, mouse(MouseButton::Left));
+        for frame in ["flash", "won"] {
+            scene.puzzle.timer(0.1);
+            scene.puzzle.redraw(&mut scene.canvas);
+            check(&format!("blackbox-{frame}-{theme}"), &scene.canvas);
+            scene.puzzle.timer(0.1);
+        }
     }
 }
 
@@ -438,6 +513,7 @@ fn unruly() {
 fn themes() {
     for theme in ["light", "dark"] {
         for game in [
+            "Black Box",
             "Flip",
             "Fifteen",
             "Flood",

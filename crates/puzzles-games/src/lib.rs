@@ -8,6 +8,8 @@
 //! `nullgame`, C's template for new games, sits behind a feature of its
 //! own that is off by default; it is never in the registry.
 
+#[cfg(feature = "blackbox")]
+pub mod blackbox;
 #[cfg(feature = "fifteen")]
 pub mod fifteen;
 #[cfg(feature = "flip")]
@@ -80,6 +82,11 @@ impl GameInfo {
 
 /// Every game built in, in C's order (alphabetical).
 pub const GAMES: &[GameInfo] = &[
+    #[cfg(feature = "blackbox")]
+    GameInfo::of::<blackbox::BlackBox>(
+        "Ball-finding puzzle",
+        "Find the hidden balls in the box by bouncing laser beams off them.",
+    ),
     #[cfg(feature = "fifteen")]
     GameInfo::of::<fifteen::Fifteen>(
         "Sliding block puzzle",
