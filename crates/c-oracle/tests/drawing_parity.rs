@@ -2,7 +2,8 @@
 //!
 //! * `Button` against C's button codes and classification macros, and
 //!   `Button::label` against `button2label`;
-//! * `misc::move_cursor` against `move_cursor`;
+//! * `misc::move_cursor` against `move_cursor`, and the cursor on a grid's
+//!   border (`misc::border_*`) against `c2pos`, `c2diff` and `pos2c`;
 //! * `Drawing` (over `RecordingDrawing`) against `drawing.c` and the
 //!   `misc.c` drawing helpers (over the C recording drawing API): random
 //!   sequences of calls must give byte-identical traces. This also pins
@@ -10,12 +11,14 @@
 
 #![cfg(feature = "oracle")]
 
-use c_oracle::{CRecorder, c_button_class, c_button2label, c_move_cursor};
+use c_oracle::{
+    CRecorder, c_button_class, c_button2label, c_c2diff, c_c2pos, c_move_cursor, c_pos2c,
+};
 use proptest::prelude::*;
-use puzzles_core::button::{Button, ButtonKind, UiAction};
+use puzzles_core::button::{Button, ButtonKind, CursorKey, UiAction};
 use puzzles_core::drawing::{Align, Blitter, Drawing, FontType, HAlign, RecordingDrawing, VAlign};
 use puzzles_core::game::MoveResult;
-use puzzles_core::misc::move_cursor;
+use puzzles_core::misc::{border_position, border_square, border_step, move_cursor};
 
 // ---------------------------------------------------------------------
 // Buttons
@@ -123,6 +126,35 @@ proptest! {
         prop_assert_eq!(code(&result), c);
         prop_assert_eq!((rx, ry), (cx, cy));
         prop_assert_eq!(visible.map(|_| rvis), cvis);
+    }
+}
+
+/// Every border square of every grid up to 6 × 6, with every arrow key.
+#[test]
+fn the_border_ring_matches_c() {
+    for (w, h) in (1..=6).flat_map(|w| (1..=6).map(move |h| (w, h))) {
+        let turn = 2 * (w + h);
+        for position in -turn..2 * turn {
+            let square = border_square(w, h, position);
+            assert_eq!(square, c_pos2c(w, h, position), "{w}x{h} {position}");
+            assert_eq!(
+                border_position(w, h, square),
+                Some(c_c2pos(w, h, square)),
+                "{w}x{h} {square:?}"
+            );
+            for key in [
+                CursorKey::Up,
+                CursorKey::Down,
+                CursorKey::Left,
+                CursorKey::Right,
+            ] {
+                assert_eq!(
+                    border_step(w, h, square, key),
+                    c_c2diff(w, h, square, Button::cursor(key).to_raw()),
+                    "{w}x{h} {square:?} {key:?}"
+                );
+            }
+        }
     }
 }
 

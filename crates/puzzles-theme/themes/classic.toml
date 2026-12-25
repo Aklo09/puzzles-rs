@@ -77,6 +77,17 @@ marked = [0.078431375, 0.078431375, 0.078431375]
 solved_on_blank = [0.39215687, 0.39215687, 0.39215687]
 solved_on_marked = [0.39215687, 0.39215687, 0.39215687]
 
+[game.netslide]
+barrier = [1.0, 0.0, 0.0]
+barrier_outline = [0.0, 0.0, 0.0]
+box_outline = [0.0, 0.0, 0.0]
+endpoint = [0.0, 0.0, 1.0]
+powered = [0.0, 1.0, 1.0]
+powered_outline = [0.0, 0.0, 0.0]
+
+[game.netslide.overrides]
+cursor_arrow = [0.0, 1.0, 1.0]
+
 [game.nullgame]
 
 [game.pegs]

@@ -20,6 +20,8 @@ pub mod flood;
 pub mod guess;
 #[cfg(feature = "mosaic")]
 pub mod mosaic;
+#[cfg(feature = "netslide")]
+pub mod netslide;
 #[cfg(feature = "nullgame")]
 pub mod nullgame;
 #[cfg(feature = "pegs")]
@@ -111,6 +113,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<mosaic::Mosaic>(
         "Grid-filling puzzle",
         "Fill in the grid given clues about number of nearby black squares.",
+    ),
+    #[cfg(feature = "netslide")]
+    GameInfo::of::<netslide::Netslide>(
+        "Toroidal sliding network puzzle",
+        "Slide a row at a time to reassemble the network.",
     ),
     #[cfg(feature = "pegs")]
     GameInfo::of::<pegs::Pegs>(
