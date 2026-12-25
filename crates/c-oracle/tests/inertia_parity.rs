@@ -80,6 +80,8 @@ fn check_params(s: &str, full: bool) {
     assert_eq!(rust, c.validate_params(s, full), "{s}");
 }
 
+/// Every number fits in an `int`: what C's `atoi` makes of larger ones
+/// differs between systems.
 #[test]
 fn size_limits_match() {
     for s in [
@@ -89,7 +91,6 @@ fn size_limits_match() {
         "2x1073741824",
         "1073741824x2",
         "2147483647",
-        "99999999999",
         "-2x-3",
         "2x2",
         "2x3",
