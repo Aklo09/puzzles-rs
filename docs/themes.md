@@ -201,6 +201,29 @@ the rolling solid.
 | `correct_colour` | its own, under `[game.guess]` |
 
 
+### Inertia
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `outline` | its own, under `[game.inertia]` |
+| `wall_light` | its own, under `[game.inertia]` |
+| `wall_dark` | its own, under `[game.inertia]` |
+| `player` | its own, under `[game.inertia]` |
+| `dead_player` | its own, under `[game.inertia]` |
+| `mine` | its own, under `[game.inertia]` |
+| `gem` | its own, under `[game.inertia]` |
+| `wall` | its own, under `[game.inertia]` |
+| `hint` | its own, under `[game.inertia]` |
+| `grid` | its own, under `[game.inertia]` |
+| `stop` | role `ink` |
+| `glint` | its own, under `[game.inertia]` |
+| `won_flash` | role `flash` |
+| `dead_flash` | its own, under `[game.inertia]` |
+
+`outline` is for the ball, the gems and the arrow that shows a solution;
+`stop` is for the circles that hold the ball.
+
 ### Mosaic
 
 | Colour | Default |

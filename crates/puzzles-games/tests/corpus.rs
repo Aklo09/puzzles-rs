@@ -94,6 +94,12 @@ fn guess() {
     insta::assert_snapshot!("guess", corpus::<puzzles_games::guess::Guess>());
 }
 
+#[cfg(feature = "inertia")]
+#[test]
+fn inertia() {
+    insta::assert_snapshot!("inertia", corpus::<puzzles_games::inertia::Inertia>());
+}
+
 #[cfg(feature = "mosaic")]
 #[test]
 fn mosaic() {

@@ -20,6 +20,8 @@ pub mod flip;
 pub mod flood;
 #[cfg(feature = "guess")]
 pub mod guess;
+#[cfg(feature = "inertia")]
+pub mod inertia;
 #[cfg(feature = "mosaic")]
 pub mod mosaic;
 #[cfg(feature = "netslide")]
@@ -115,6 +117,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<guess::Guess>(
         "Combination-guessing puzzle",
         "Guess the hidden combination of colours.",
+    ),
+    #[cfg(feature = "inertia")]
+    GameInfo::of::<inertia::Inertia>(
+        "Gem-collecting puzzle",
+        "Collect all the gems without running into any of the mines.",
     ),
     #[cfg(feature = "mosaic")]
     GameInfo::of::<mosaic::Mosaic>(

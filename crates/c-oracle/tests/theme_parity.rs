@@ -103,6 +103,16 @@ fn ported() -> Vec<Ported> {
             CGame::guess(),
         ),
         Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 3, 1, 2, 2, 5],
+            // Inertia's grid lines, stop squares, glints and flashes (also
+            // in inertia_parity.rs).
+            ..game(
+                puzzles_games::inertia::Inertia::NAME,
+                puzzles_games::inertia::Inertia::PALETTE,
+                CGame::inertia(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 3, 3, 4, 5],
             // Mosaic's clue text colours (also in mosaic_parity.rs).
             ..game(

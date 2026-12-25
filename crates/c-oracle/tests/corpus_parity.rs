@@ -94,6 +94,11 @@ fn guess_corpus_is_cs() {
 }
 
 #[test]
+fn inertia_corpus_is_cs() {
+    check("inertia", CGame::inertia());
+}
+
+#[test]
 fn mosaic_corpus_is_cs() {
     check("mosaic", CGame::mosaic());
 }
