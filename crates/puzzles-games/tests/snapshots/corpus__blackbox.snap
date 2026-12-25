@@ -1,0 +1,254 @@
+---
+source: crates/puzzles-games/tests/corpus.rs
+expression: "corpus::<puzzles_games::blackbox::BlackBox>()"
+---
+w5h5m3M3#0
+desc: 8b21c2b75ea69141
+aux: -
+solve: S
+text: -
+w5h5m3M3#1
+desc: 20271ed865287cf5
+aux: -
+solve: S
+text: -
+w5h5m3M3#2
+desc: a36152deb9b90ae1
+aux: -
+solve: S
+text: -
+w5h5m3M3#3
+desc: 464a5ea9a5bb8748
+aux: -
+solve: S
+text: -
+w5h5m3M3#4
+desc: 7779c32524ce2e4e
+aux: -
+solve: S
+text: -
+w5h5m3M3#5
+desc: fc6cfb5f0ccf6e31
+aux: -
+solve: S
+text: -
+w5h5m3M3#6
+desc: 3df626db48e54840
+aux: -
+solve: S
+text: -
+w5h5m3M3#7
+desc: 8d45ff47cbb05fc3
+aux: -
+solve: S
+text: -
+w5h5m3M3#8
+desc: afebd7e64a7d149e
+aux: -
+solve: S
+text: -
+w5h5m3M3#9
+desc: 95039b5150eb15ae
+aux: -
+solve: S
+text: -
+w8h8m5M5#0
+desc: 27d6f1bed7a7cb41084d452c
+aux: -
+solve: S
+text: -
+w8h8m5M5#1
+desc: 28106ba330b0c711d813c1b4
+aux: -
+solve: S
+text: -
+w8h8m5M5#2
+desc: f7f33d690683ebf440f80cd1
+aux: -
+solve: S
+text: -
+w8h8m5M5#3
+desc: 8ab2ea4e08253caf17f31df4
+aux: -
+solve: S
+text: -
+w8h8m5M5#4
+desc: e8017eaeaed9561857c0e30d
+aux: -
+solve: S
+text: -
+w8h8m5M5#5
+desc: 5a83995f90d698e279efe2fe
+aux: -
+solve: S
+text: -
+w8h8m5M5#6
+desc: 23191a5388401a8589043cf0
+aux: -
+solve: S
+text: -
+w8h8m5M5#7
+desc: b426437c4229b6d7acc57cae
+aux: -
+solve: S
+text: -
+w8h8m5M5#8
+desc: fd9fcbe85c5d7356546082b9
+aux: -
+solve: S
+text: -
+w8h8m5M5#9
+desc: 999712c2ec715be73a922eae
+aux: -
+solve: S
+text: -
+w8h8m3M6#0
+desc: bfaab49f3513c9bf299e
+aux: -
+solve: S
+text: -
+w8h8m3M6#1
+desc: 5725cae905f695c38e116e7f
+aux: -
+solve: S
+text: -
+w8h8m3M6#2
+desc: ca2f59e2e0dac79ccd7a8f1f6c15
+aux: -
+solve: S
+text: -
+w8h8m3M6#3
+desc: f8911328de9a5e85
+aux: -
+solve: S
+text: -
+w8h8m3M6#4
+desc: efb10842193098cedf384f89
+aux: -
+solve: S
+text: -
+w8h8m3M6#5
+desc: bec0ed17e462d7075fd0
+aux: -
+solve: S
+text: -
+w8h8m3M6#6
+desc: f122e2ebcaceb022602b7a68
+aux: -
+solve: S
+text: -
+w8h8m3M6#7
+desc: ce4c67cc65dfe53f4083708d2f60
+aux: -
+solve: S
+text: -
+w8h8m3M6#8
+desc: 7a74c423eb715482
+aux: -
+solve: S
+text: -
+w8h8m3M6#9
+desc: 788af23d528920e133d3a5e3
+aux: -
+solve: S
+text: -
+w10h10m5M5#0
+desc: 8b3536a272a9cdf3783c10dd
+aux: -
+solve: S
+text: -
+w10h10m5M5#1
+desc: c7c42f2bd720174934d63ec5
+aux: -
+solve: S
+text: -
+w10h10m5M5#2
+desc: 48e7b83e70fb626c00526606
+aux: -
+solve: S
+text: -
+w10h10m5M5#3
+desc: a472a767cfeefba81f610e57
+aux: -
+solve: S
+text: -
+w10h10m5M5#4
+desc: ce4c015561562c2914d6fc8b
+aux: -
+solve: S
+text: -
+w10h10m5M5#5
+desc: b1263698a19723898bd40cd9
+aux: -
+solve: S
+text: -
+w10h10m5M5#6
+desc: 639b9b0d8934505753b1e472
+aux: -
+solve: S
+text: -
+w10h10m5M5#7
+desc: d79cdc8afb4a219686f644f3
+aux: -
+solve: S
+text: -
+w10h10m5M5#8
+desc: d7317de2435d53da5beb06b7
+aux: -
+solve: S
+text: -
+w10h10m5M5#9
+desc: 2fe84eb5671f4b32d8233722
+aux: -
+solve: S
+text: -
+w10h10m4M10#0
+desc: 8980aecba39ece85a78bf81802db
+aux: -
+solve: S
+text: -
+w10h10m4M10#1
+desc: 29ce41e0ccc1e4a2096cf087510e206e28aa
+aux: -
+solve: S
+text: -
+w10h10m4M10#2
+desc: 4d101cad4dd37435d62e50ab09ea83516c61916c
+aux: -
+solve: S
+text: -
+w10h10m4M10#3
+desc: 5a83b51a2becdf7f9f3b
+aux: -
+solve: S
+text: -
+w10h10m4M10#4
+desc: c8733b93a50ed84c41cbe1173a04d69702f3
+aux: -
+solve: S
+text: -
+w10h10m4M10#5
+desc: 001f3d7bdbd31fc40bfc504a9ff3
+aux: -
+solve: S
+text: -
+w10h10m4M10#6
+desc: a94d124e546c7c4486be343af846fb2afc85
+aux: -
+solve: S
+text: -
+w10h10m4M10#7
+desc: 02afe230b90842debdced6ba65d01caaf9a785607a20
+aux: -
+solve: S
+text: -
+w10h10m4M10#8
+desc: 6d8437f514d224a6e5e8d078
+aux: -
+solve: S
+text: -
+w10h10m4M10#9
+desc: 4981b4bf3edadaef58569fb2ba522afcb97c
+aux: -
+solve: S
+text: -

@@ -38,8 +38,8 @@ mod oracle {
     /// all-in-one builds, so each defines `const game <name>` rather than
     /// `thegame`.
     const C_GAMES: &[&str] = &[
-        "fifteen", "flip", "flood", "guess", "mosaic", "nullgame", "pegs", "samegame", "sixteen",
-        "twiddle", "unruly",
+        "blackbox", "fifteen", "flip", "flood", "guess", "mosaic", "nullgame", "pegs", "samegame",
+        "sixteen", "twiddle", "unruly",
     ];
 
     pub fn build() {

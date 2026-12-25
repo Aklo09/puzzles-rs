@@ -64,6 +64,11 @@ fn check(name: &str, game: CGame) {
 }
 
 #[test]
+fn blackbox_corpus_is_cs() {
+    check("blackbox", CGame::blackbox());
+}
+
+#[test]
 fn fifteen_corpus_is_cs() {
     check("fifteen", CGame::fifteen());
 }

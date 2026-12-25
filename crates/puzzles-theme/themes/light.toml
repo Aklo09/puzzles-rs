@@ -32,6 +32,17 @@ binary = ["#ffffff", "#27272a"]
 [ui]
 accent = "#2563eb"
 
+# Black Box: softer than Classic's, with a darker green for the result of
+# the laser being fired, which is text on the background. The cursor is
+# white on the grey arena, where `cursor` is about as light as the squares.
+[game.blackbox]
+ball = "#18181b"
+button = "#22c55e"
+text_fired = "#15803d"
+cursor_square = "#ffffff"
+cursor_ball = "#ffffff"
+cross = "#dc2626"
+
 # Flood: the cursor and the dot on the next move's squares are drawn on
 # squares of all ten colours, so both are dark.
 [game.flood]

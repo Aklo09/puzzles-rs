@@ -32,6 +32,17 @@ binary = ["#d4d4d8", "#09090b"]
 [ui]
 accent = "#60a5fa"
 
+# Black Box: light balls, to show on the revealed box. Mirroring would turn
+# both greens nearly black. The cursor is light on squares and dark around
+# the light balls, and the cross is a stronger red than `error`.
+[game.blackbox]
+ball = "#e4e4e7"
+button = "#22c55e"
+text_fired = "#4ade80"
+cursor_square = "#fafafa"
+cursor_ball = "#09090b"
+cross = "#dc2626"
+
 # Flip: lights that are on stay light and lights that are off stay dark
 # (mirroring alone would swap them).
 [game.flip]

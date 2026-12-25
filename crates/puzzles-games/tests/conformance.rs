@@ -136,6 +136,12 @@ fn check<G: Game>() {
     }
 }
 
+#[cfg(feature = "blackbox")]
+#[test]
+fn blackbox() {
+    check::<puzzles_games::blackbox::BlackBox>();
+}
+
 #[cfg(feature = "fifteen")]
 #[test]
 fn fifteen() {
