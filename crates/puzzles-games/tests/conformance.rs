@@ -172,6 +172,12 @@ fn guess() {
     check::<puzzles_games::guess::Guess>();
 }
 
+#[cfg(feature = "inertia")]
+#[test]
+fn inertia() {
+    check::<puzzles_games::inertia::Inertia>();
+}
+
 #[cfg(feature = "mosaic")]
 #[test]
 fn mosaic() {

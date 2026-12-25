@@ -55,6 +55,21 @@ blue_face = "#1d4ed8"
 cursor = "#18181b"
 next_move = "#18181b"
 
+# Inertia: softer than Classic's, with walls darker than the background,
+# where `highlight` and `lowlight` would hide them.
+[game.inertia]
+player = "#22c55e"
+dead_player = "#ef4444"
+dead_flash = "#fca5a5"
+mine = "#27272a"
+gem = "#38bdf8"
+hint = "#facc15"
+outline = "#18181b"
+wall = "#c4c4cc"
+wall_light = "#dcdce2"
+wall_dark = "#8a8a94"
+grid = "#d4d4d8"
+
 # Mosaic: clue text in the colour of the opposite square, black
 # (`filled`) on white and undecided squares, white on black ones.
 [game.mosaic]

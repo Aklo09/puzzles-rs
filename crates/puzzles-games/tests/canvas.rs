@@ -18,6 +18,7 @@
     feature = "flip",
     feature = "flood",
     feature = "guess",
+    feature = "inertia",
     feature = "mosaic",
     feature = "netslide",
     feature = "pegs",
@@ -388,6 +389,153 @@ fn guess() {
     check("guess-labels", &scene.canvas);
 }
 
+/// A grid with every kind of square, a gem within reach to the right of the
+/// ball, and a mine below it.
+const INERTIA_BOARD: &str = "6x4:bSggswbbwgmbsmbbgbgbwbbs";
+
+#[test]
+fn inertia() {
+    let mut scene = Scene::id("Inertia", "10x8#1");
+    check("inertia-start", &scene.canvas);
+    for key in [CursorKey::Down, CursorKey::Right] {
+        scene.press(0, 0, Button::cursor(key));
+    }
+    check("inertia-after-move", &scene.canvas);
+    check("inertia-icon", &Scene::icon("Inertia", 1.0).canvas);
+}
+
+/// Lines get wider with the squares: twice as wide at 64 pixels a square,
+/// and three times at 128. Unlike the other Inertia pictures, these don't
+/// match C, whose lines are one pixel wide at every size.
+#[test]
+fn inertia_large() {
+    for theme in ["classic", "light", "dark"] {
+        for (name, scale) in [("large", 2.0), ("larger", 4.0)] {
+            let setup = |p: &mut dyn Puzzle| {
+                p.game_id(INERTIA_BOARD).expect("a valid ID");
+                p.new_game();
+            };
+            let mut scene = Scene::new_in(theme, "Inertia", setup, scale);
+            scene.puzzle.solve().expect("solvable");
+            scene.puzzle.redraw(&mut scene.canvas);
+            check(&format!("inertia-{name}-{theme}"), &scene.canvas);
+        }
+    }
+}
+
+/// Drawing only what changed leaves the picture that drawing everything
+/// gives, with lines of every width: the ball takes its trail with it.
+#[test]
+fn inertia_leaves_nothing_behind() {
+    let select = Button::cursor(CursorKey::Select);
+    let keys = [
+        select,
+        select,
+        // Onto a mine and back.
+        Button::cursor(CursorKey::Right),
+        Button::key('u'),
+        select,
+        select,
+        Button::cursor(CursorKey::Up),
+        select,
+        select,
+        select,
+        select,
+        select,
+    ];
+    // 32, 64, 128 and 224 pixels a square.
+    for (theme, scale) in ["classic", "light", "dark"]
+        .into_iter()
+        .flat_map(|theme| [1.0, 2.0, 4.0, 7.0].map(|scale| (theme, scale)))
+    {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id(INERTIA_BOARD).expect("a valid ID");
+            p.new_game();
+            p.solve().expect("solvable");
+        };
+        let colours = |puzzle: &dyn Puzzle| {
+            ThemeSet::builtin()
+                .resolve(theme, "Inertia", puzzle.palette())
+                .expect("built-in themes cover every game")
+        };
+        let mut scene = Scene::new_in(theme, "Inertia", setup, scale);
+        // Plays the same moves, and is drawn from nothing after each.
+        let mut fresh = Scene::new_in(theme, "Inertia", setup, scale);
+        for (i, key) in keys.into_iter().enumerate() {
+            scene.puzzle.process_key(0, 0, key);
+            // Frames in the middle of the move and of a flash.
+            for _ in 0..8 {
+                scene.puzzle.timer(0.05);
+                scene.puzzle.redraw(&mut scene.canvas);
+            }
+            scene.puzzle.stop_anim();
+            scene.puzzle.redraw(&mut scene.canvas);
+
+            fresh.puzzle.process_key(0, 0, key);
+            fresh.puzzle.stop_anim();
+            let (w, h) = (fresh.canvas.width(), fresh.canvas.height());
+            let colours = colours(fresh.puzzle.as_ref());
+            fresh.canvas = Canvas::new(w, h, &colours).expect("a size");
+            fresh.puzzle.force_redraw();
+            fresh.puzzle.redraw(&mut fresh.canvas);
+            assert!(
+                scene.canvas.pixmap().data() == fresh.canvas.pixmap().data(),
+                "{theme} at scale {scale}, after key {i}"
+            );
+        }
+        // The keys went through all of it.
+        assert_eq!(scene.puzzle.status_text(), "Auto-solved.   Deaths: 1");
+    }
+}
+
+/// Every kind of square, with the arrow of a solution and in the middle of a
+/// move; dead; and both flashes.
+#[test]
+fn inertia_looks() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id(INERTIA_BOARD).expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Inertia", setup, 1.0);
+        scene.puzzle.solve().expect("solvable");
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("inertia-hint-{theme}"), &scene.canvas);
+
+        let mut scene = Scene::new_in(theme, "Inertia", setup, 1.0);
+        scene
+            .puzzle
+            .process_key(0, 0, Button::cursor(CursorKey::Right));
+        scene.puzzle.timer(0.09);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("inertia-moving-{theme}"), &scene.canvas);
+
+        let mut scene = Scene::new_in(theme, "Inertia", setup, 1.0);
+        scene
+            .puzzle
+            .process_key(0, 0, Button::cursor(CursorKey::Down));
+        // To the end of the move and into the flash, which starts with it.
+        scene.puzzle.timer(0.25);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("inertia-died-{theme}"), &scene.canvas);
+        scene.puzzle.timer(1.0);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("inertia-dead-{theme}"), &scene.canvas);
+
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("4x2:Sbgswmbb").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Inertia", setup, 1.0);
+        scene
+            .puzzle
+            .process_key(0, 0, Button::cursor(CursorKey::Right));
+        scene.puzzle.timer(0.25);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("inertia-won-{theme}"), &scene.canvas);
+    }
+}
+
 #[test]
 fn mosaic() {
     let mut scene = Scene::id("Mosaic", "6x6#1");
@@ -715,6 +863,7 @@ fn themes() {
             "Fifteen",
             "Flood",
             "Guess",
+            "Inertia",
             "Mosaic",
             "Netslide",
             "Pegs",
