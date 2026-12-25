@@ -56,7 +56,7 @@ not transparent) or three numbers from 0 to 1 (`[0.85, 0.87, 0.29]`).
   `selected`, `faint` and `filled` (shaded, "black" squares). They apply
   to every game whose palette uses that role.
 - **`[series]`** sets colour lists: `pieces` (Guess's pegs, Flood's
-  squares, and later Same Game's and Map's regions), `numbers`, `binary`
+  and Same Game's squares, and later Map's regions), `numbers`, `binary`
   (Unruly's white and black squares) and `chains`.
 - **`[game.<game>]`** sets a game's own colours: the ones marked "its
   own" in the tables below. For Mosaic these are `unmarked`, `blank`,
@@ -195,6 +195,28 @@ from a colour. A role or series colour changed in `[roles]` or
 | `cursor_peg` | its own, under `[game.pegs]` |
 | `hole` | role `lowlight` |
 | `cursor_hole` | its own, under `[game.pegs]` |
+
+### Same Game
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `colour1` | series `pieces`, colour 4 |
+| `colour2` | series `pieces`, colour 3 |
+| `colour3` | series `pieces`, colour 1 |
+| `colour4` | series `pieces`, colour 2 |
+| `colour5` | series `pieces`, colour 6 |
+| `colour6` | series `pieces`, colour 8 |
+| `colour7` | series `pieces`, colour 5 |
+| `colour8` | series `pieces`, colour 9 |
+| `colour9` | series `pieces`, colour 10 |
+| `stuck` | its own, under `[game.samegame]` |
+| `selected` | its own, under `[game.samegame]` |
+| `highlight` | role `highlight` |
+| `lowlight` | role `lowlight` |
+| `cursor` | its own, under `[game.samegame]` |
+| `cursor_empty` | its own, under `[game.samegame]` |
+| `cursor_selected` | its own, under `[game.samegame]` |
 
 ### Sixteen
 

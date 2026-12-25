@@ -22,6 +22,8 @@ pub mod mosaic;
 pub mod nullgame;
 #[cfg(feature = "pegs")]
 pub mod pegs;
+#[cfg(feature = "samegame")]
+pub mod samegame;
 #[cfg(feature = "sixteen")]
 pub mod sixteen;
 #[cfg(feature = "twiddle")]
@@ -107,6 +109,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<pegs::Pegs>(
         "Peg solitaire puzzle",
         "Jump pegs over each other to remove all but one.",
+    ),
+    #[cfg(feature = "samegame")]
+    GameInfo::of::<samegame::SameGame>(
+        "Block-clearing puzzle",
+        "Clear the grid by removing touching groups of the same colour squares.",
     ),
     #[cfg(feature = "sixteen")]
     GameInfo::of::<sixteen::Sixteen>(

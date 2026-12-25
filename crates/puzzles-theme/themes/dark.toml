@@ -72,6 +72,16 @@ peg = "#6f9bd1"
 cursor_peg = "#d3e5fb"
 cursor_hole = "#a1a1aa"
 
+# Same Game: dark marks on squares of all nine colours, as in Light, but a
+# light rim and a light cursor on empty squares, to show on the
+# background.
+[game.samegame]
+stuck = "#09090b"
+selected = "#fafafa"
+cursor = "#09090b"
+cursor_empty = "#a1a1aa"
+cursor_selected = "#09090b"
+
 # Sixteen: dark on the light cursor colour.
 [game.sixteen]
 text_on_cursor = "#09090b"

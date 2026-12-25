@@ -178,6 +178,12 @@ fn pegs() {
     check::<puzzles_games::pegs::Pegs>();
 }
 
+#[cfg(feature = "samegame")]
+#[test]
+fn samegame() {
+    check::<puzzles_games::samegame::SameGame>();
+}
+
 #[cfg(feature = "sixteen")]
 #[test]
 fn sixteen() {

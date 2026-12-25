@@ -94,6 +94,11 @@ fn pegs_corpus_is_cs() {
 }
 
 #[test]
+fn samegame_corpus_is_cs() {
+    check("samegame", CGame::samegame());
+}
+
+#[test]
 fn sixteen_corpus_is_cs() {
     check("sixteen", CGame::sixteen());
 }

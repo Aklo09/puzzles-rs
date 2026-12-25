@@ -18,6 +18,7 @@
     feature = "guess",
     feature = "mosaic",
     feature = "pegs",
+    feature = "samegame",
     feature = "sixteen",
     feature = "twiddle",
     feature = "unruly"
@@ -30,7 +31,7 @@ use puzzles_canvas::tiny_skia::Pixmap;
 use puzzles_core::button::{Button, CursorKey, MouseAction, MouseButton};
 use puzzles_core::erased::Puzzle;
 use puzzles_core::midend::MidendOptions;
-use puzzles_theme::ThemeSet;
+use puzzles_theme::{ThemeSet, game_key};
 
 /// The largest difference allowed in any channel of any pixel.
 const TOLERANCE: u8 = 2;
@@ -130,7 +131,7 @@ impl Scene {
         let path = format!(
             "{}/../../third_party/puzzles-c/icons/{}.sav",
             env!("CARGO_MANIFEST_DIR"),
-            game.to_lowercase()
+            game_key(game)
         );
         let save = std::fs::read(path).expect("upstream's icon save file");
         Self::new_in(
@@ -306,6 +307,52 @@ fn pegs_cursor() {
 }
 
 #[test]
+fn samegame() {
+    let mut scene = Scene::id("Same Game", "7x5c4s2#1");
+    check("samegame-start", &scene.canvas);
+    // Two clicks remove a group: here the two squares from (2, 0).
+    scene
+        .click(16 + 32 * 2 + 16, 32)
+        .click(16 + 32 * 2 + 16, 32);
+    check("samegame-after-move", &scene.canvas);
+    check("samegame-icon", &Scene::icon("Same Game", 1.0).canvas);
+}
+
+/// All nine colours with the cursor on a square, on a selected one and on
+/// an empty one, then the flash and the squares left when no group is.
+#[test]
+fn samegame_marks() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("6x4c9:0,0,0,0,0,0,1,2,3,4,5,0,6,7,8,9,9,1,1,2,3,7,8,6")
+                .expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Same Game", setup, 1.0);
+        let key = Button::cursor;
+        scene.press(0, 0, key(CursorKey::Down));
+        check(&format!("samegame-cursor-{theme}"), &scene.canvas);
+        // At 32 pixels, square (x, y) starts at (16 + 32x, 16 + 32y).
+        scene.press(0, 0, key(CursorKey::Up));
+        check(&format!("samegame-cursor-empty-{theme}"), &scene.canvas);
+        for k in [CursorKey::Down, CursorKey::Down] {
+            scene.press(0, 0, key(k));
+        }
+        for _ in 0..3 {
+            scene.press(0, 0, key(CursorKey::Right));
+        }
+        scene.press(0, 0, key(CursorKey::Select));
+        check(&format!("samegame-selected-{theme}"), &scene.canvas);
+        scene.puzzle.process_key(0, 0, key(CursorKey::Select));
+        for frame in ["flash-1", "flash-2", "stuck"] {
+            scene.puzzle.timer(0.1);
+            scene.puzzle.redraw(&mut scene.canvas);
+            check(&format!("samegame-{frame}-{theme}"), &scene.canvas);
+        }
+    }
+}
+
+#[test]
 fn sixteen() {
     let mut scene = Scene::id("Sixteen", "4x4#1");
     check("sixteen-start", &scene.canvas);
@@ -391,10 +438,19 @@ fn unruly() {
 fn themes() {
     for theme in ["light", "dark"] {
         for game in [
-            "Flip", "Fifteen", "Flood", "Guess", "Mosaic", "Pegs", "Sixteen", "Twiddle", "Unruly",
+            "Flip",
+            "Fifteen",
+            "Flood",
+            "Guess",
+            "Mosaic",
+            "Pegs",
+            "Same Game",
+            "Sixteen",
+            "Twiddle",
+            "Unruly",
         ] {
             let scene = Scene::icon_in(theme, game, 1.0);
-            check(&format!("{}-{theme}", game.to_lowercase()), &scene.canvas);
+            check(&format!("{}-{theme}", game_key(game)), &scene.canvas);
         }
     }
 }
