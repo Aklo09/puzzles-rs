@@ -10,6 +10,8 @@
 
 #[cfg(feature = "blackbox")]
 pub mod blackbox;
+#[cfg(feature = "cube")]
+pub mod cube;
 #[cfg(feature = "fifteen")]
 pub mod fifteen;
 #[cfg(feature = "flip")]
@@ -88,6 +90,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<blackbox::BlackBox>(
         "Ball-finding puzzle",
         "Find the hidden balls in the box by bouncing laser beams off them.",
+    ),
+    #[cfg(feature = "cube")]
+    GameInfo::of::<cube::Cube>(
+        "Rolling cube puzzle",
+        "Pick up all the blue squares by rolling the cube over them.",
     ),
     #[cfg(feature = "fifteen")]
     GameInfo::of::<fifteen::Fifteen>(

@@ -121,6 +121,20 @@ from a colour. A role or series colour changed in `[roles]` or
 | `cursor_ball` | its own, under `[game.blackbox]` |
 | `cross` | its own, under `[game.blackbox]` |
 
+### Cube
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `border` | role `grid` |
+| `blue` | its own, under `[game.cube]` |
+| `face` | its own, under `[game.cube]` |
+| `blue_face` | its own, under `[game.cube]` |
+| `edge` | role `ink` |
+
+`border` is for the lines of the grid; `face`, `blue_face` and `edge` are
+the rolling solid.
+
 ### Fifteen
 
 | Colour | Default |

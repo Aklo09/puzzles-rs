@@ -64,6 +64,12 @@ fn blackbox() {
     insta::assert_snapshot!("blackbox", corpus::<puzzles_games::blackbox::BlackBox>());
 }
 
+#[cfg(feature = "cube")]
+#[test]
+fn cube() {
+    insta::assert_snapshot!("cube", corpus::<puzzles_games::cube::Cube>());
+}
+
 #[cfg(feature = "fifteen")]
 #[test]
 fn fifteen() {

@@ -3,7 +3,7 @@
 //!
 //! * `roundtrip` against C's `fuzzpuzz` (load, size to `INT_MAX`,
 //!   redraw, save): the same bytes or the same error, for upstream's
-//!   saves (`blackbox.sav`, `fifteen.sav`, `flip.sav`, `flood.sav`,
+//!   saves (`blackbox.sav`, `cube.sav`, `fifteen.sav`, `flip.sav`, `flood.sav`,
 //!   `guess.sav`, `mosaic.sav`, `netslide.sav`, `pegs.sav`,
 //!   `samegame.sav`, `sixteen.sav`, `twiddle.sav`, `unruly.sav`), files
 //!   saved by C after random play, and damaged copies.
@@ -21,6 +21,7 @@ use puzzles_games::flip::Flip;
 fn c_fuzzpuzz(data: &[u8]) -> Result<Vec<u8>, String> {
     let game = match c_identify_game(data)?.as_str() {
         "Black Box" => CGame::blackbox(),
+        "Cube" => CGame::cube(),
         "Fifteen" => CGame::fifteen(),
         "Flip" => CGame::flip(),
         "Flood" => CGame::flood(),
@@ -56,6 +57,7 @@ fn upstream_saves_round_trip_like_fuzzpuzz() {
         std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../third_party/puzzles-c/icons");
     for name in [
         "blackbox.sav",
+        "cube.sav",
         "fifteen.sav",
         "flip.sav",
         "flood.sav",

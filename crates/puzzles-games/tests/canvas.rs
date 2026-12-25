@@ -13,6 +13,7 @@
 
 #![cfg(all(
     feature = "blackbox",
+    feature = "cube",
     feature = "fifteen",
     feature = "flip",
     feature = "flood",
@@ -238,6 +239,77 @@ fn flip() {
     check("flip-start", &scene.canvas);
     scene.click(48, 48);
     check("flip-after-click", &scene.canvas);
+}
+
+#[test]
+fn cube() {
+    let mut scene = Scene::id("Cube", "c4x4#1");
+    check("cube-start", &scene.canvas);
+    for key in [CursorKey::Down, CursorKey::Right] {
+        scene.press(0, 0, Button::cursor(key));
+    }
+    check("cube-after-move", &scene.canvas);
+    check("cube-icon", &Scene::icon("Cube", 1.0).canvas);
+}
+
+/// Lines get wider with the grid: twice as wide at 96 pixels a square and
+/// three times at 144. Unlike the other Cube pictures, these don't match C,
+/// whose lines are one pixel wide at every size.
+#[test]
+fn cube_large() {
+    for theme in ["classic", "light", "dark"] {
+        for (name, id, scale) in [
+            ("large", "c4x4:6A31,5", 2.0),
+            ("large-triangles", "o2x2:F00F00,9", 2.0),
+            ("larger", "t1x2:0498,3", 3.0),
+        ] {
+            let setup = |p: &mut dyn Puzzle| {
+                p.game_id(id).expect("a valid ID");
+                p.new_game();
+            };
+            let mut scene = Scene::new_in(theme, "Cube", setup, scale);
+            scene.press(0, 0, Button::cursor(CursorKey::Right));
+            check(&format!("cube-{name}-{theme}"), &scene.canvas);
+        }
+    }
+}
+
+/// Every solid with blue and white faces, and the cube halfway through a
+/// roll.
+#[test]
+fn cube_solids() {
+    let moves = [
+        CursorKey::Left,
+        CursorKey::Right,
+        CursorKey::Up,
+        CursorKey::Down,
+    ];
+    for theme in ["classic", "light", "dark"] {
+        for (solid, id, keys) in [
+            ("tetrahedron", "t1x2:0498,3", "13"),
+            ("cube", "c4x4:6A31,0", "1331"),
+            ("octahedron", "o2x2:F00F00,9", "011031"),
+            ("icosahedron", "i3x3:F0F0F0F0F0F0F0,20", "0110313011"),
+        ] {
+            let setup = |p: &mut dyn Puzzle| {
+                p.game_id(id).expect("a valid ID");
+                p.new_game();
+            };
+            let mut scene = Scene::new_in(theme, "Cube", setup, 1.0);
+            for key in keys.chars().filter_map(|c| c.to_digit(10)) {
+                scene.press(0, 0, Button::cursor(moves[key as usize]));
+            }
+            check(&format!("cube-{solid}-{theme}"), &scene.canvas);
+            if solid == "cube" {
+                scene
+                    .puzzle
+                    .process_key(0, 0, Button::cursor(CursorKey::Down));
+                scene.puzzle.timer(0.06);
+                scene.puzzle.redraw(&mut scene.canvas);
+                check(&format!("cube-rolling-{theme}"), &scene.canvas);
+            }
+        }
+    }
 }
 
 #[test]
@@ -638,6 +710,7 @@ fn themes() {
     for theme in ["light", "dark"] {
         for game in [
             "Black Box",
+            "Cube",
             "Flip",
             "Fifteen",
             "Flood",
