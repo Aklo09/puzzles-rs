@@ -172,6 +172,12 @@ fn nullgame() {
     check::<puzzles_games::nullgame::NullGame>();
 }
 
+#[cfg(feature = "pegs")]
+#[test]
+fn pegs() {
+    check::<puzzles_games::pegs::Pegs>();
+}
+
 #[cfg(feature = "sixteen")]
 #[test]
 fn sixteen() {

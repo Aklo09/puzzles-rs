@@ -1,0 +1,1144 @@
+---
+source: crates/puzzles-games/tests/corpus.rs
+expression: "corpus::<puzzles_games::pegs::Pegs>()"
+---
+5x7cross#0
+desc: OPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+5x7cross#1
+desc: OPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+5x7cross#2
+desc: OPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+5x7cross#3
+desc: OPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+5x7cross#4
+desc: OPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+5x7cross#5
+desc: OPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+5x7cross#6
+desc: OPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+5x7cross#7
+desc: OPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+5x7cross#8
+desc: OPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+5x7cross#9
+desc: OPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+7x7cross#0
+desc: OOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+7x7cross#1
+desc: OOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+7x7cross#2
+desc: OOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+7x7cross#3
+desc: OOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+7x7cross#4
+desc: OOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+7x7cross#5
+desc: OOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+7x7cross#6
+desc: OOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+7x7cross#7
+desc: OOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+7x7cross#8
+desc: OOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+7x7cross#9
+desc: OOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+5x9cross#0
+desc: OPPPOOPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+   *** 
+5x9cross#1
+desc: OPPPOOPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+   *** 
+5x9cross#2
+desc: OPPPOOPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+   *** 
+5x9cross#3
+desc: OPPPOOPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+   *** 
+5x9cross#4
+desc: OPPPOOPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+   *** 
+5x9cross#5
+desc: OPPPOOPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+   *** 
+5x9cross#6
+desc: OPPPOOPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+   *** 
+5x9cross#7
+desc: OPPPOOPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+   *** 
+5x9cross#8
+desc: OPPPOOPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+   *** 
+5x9cross#9
+desc: OPPPOOPPPOOPPPOPPPPPPPHPPPPPPPOPPPOOPPPOOPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   *** 
+   *** 
+  *****
+  **-**
+  *****
+   *** 
+   *** 
+   *** 
+7x9cross#0
+desc: OOPPPOOOOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+    ***  
+7x9cross#1
+desc: OOPPPOOOOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+    ***  
+7x9cross#2
+desc: OOPPPOOOOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+    ***  
+7x9cross#3
+desc: OOPPPOOOOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+    ***  
+7x9cross#4
+desc: OOPPPOOOOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+    ***  
+7x9cross#5
+desc: OOPPPOOOOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+    ***  
+7x9cross#6
+desc: OOPPPOOOOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+    ***  
+7x9cross#7
+desc: OOPPPOOOOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+    ***  
+7x9cross#8
+desc: OOPPPOOOOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+    ***  
+7x9cross#9
+desc: OOPPPOOOOPPPOOOOPPPOOPPPPPPPPPPHPPPPPPPPPPOOPPPOOOOPPPOOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+    ***  
+    ***  
+  *******
+  ***-***
+  *******
+    ***  
+    ***  
+    ***  
+9x9cross#0
+desc: OOOPPPOOOOOOPPPOOOOOOPPPOOOPPPPPPPPPPPPPHPPPPPPPPPPPPPOOOPPPOOOOOOPPPOOOOOOPPPOOO
+aux: -
+solve: error: This game does not support this operation
+text:
+     ***   
+     ***   
+     ***   
+  *********
+  ****-****
+  *********
+     ***   
+     ***   
+     ***   
+9x9cross#1
+desc: OOOPPPOOOOOOPPPOOOOOOPPPOOOPPPPPPPPPPPPPHPPPPPPPPPPPPPOOOPPPOOOOOOPPPOOOOOOPPPOOO
+aux: -
+solve: error: This game does not support this operation
+text:
+     ***   
+     ***   
+     ***   
+  *********
+  ****-****
+  *********
+     ***   
+     ***   
+     ***   
+9x9cross#2
+desc: OOOPPPOOOOOOPPPOOOOOOPPPOOOPPPPPPPPPPPPPHPPPPPPPPPPPPPOOOPPPOOOOOOPPPOOOOOOPPPOOO
+aux: -
+solve: error: This game does not support this operation
+text:
+     ***   
+     ***   
+     ***   
+  *********
+  ****-****
+  *********
+     ***   
+     ***   
+     ***   
+9x9cross#3
+desc: OOOPPPOOOOOOPPPOOOOOOPPPOOOPPPPPPPPPPPPPHPPPPPPPPPPPPPOOOPPPOOOOOOPPPOOOOOOPPPOOO
+aux: -
+solve: error: This game does not support this operation
+text:
+     ***   
+     ***   
+     ***   
+  *********
+  ****-****
+  *********
+     ***   
+     ***   
+     ***   
+9x9cross#4
+desc: OOOPPPOOOOOOPPPOOOOOOPPPOOOPPPPPPPPPPPPPHPPPPPPPPPPPPPOOOPPPOOOOOOPPPOOOOOOPPPOOO
+aux: -
+solve: error: This game does not support this operation
+text:
+     ***   
+     ***   
+     ***   
+  *********
+  ****-****
+  *********
+     ***   
+     ***   
+     ***   
+9x9cross#5
+desc: OOOPPPOOOOOOPPPOOOOOOPPPOOOPPPPPPPPPPPPPHPPPPPPPPPPPPPOOOPPPOOOOOOPPPOOOOOOPPPOOO
+aux: -
+solve: error: This game does not support this operation
+text:
+     ***   
+     ***   
+     ***   
+  *********
+  ****-****
+  *********
+     ***   
+     ***   
+     ***   
+9x9cross#6
+desc: OOOPPPOOOOOOPPPOOOOOOPPPOOOPPPPPPPPPPPPPHPPPPPPPPPPPPPOOOPPPOOOOOOPPPOOOOOOPPPOOO
+aux: -
+solve: error: This game does not support this operation
+text:
+     ***   
+     ***   
+     ***   
+  *********
+  ****-****
+  *********
+     ***   
+     ***   
+     ***   
+9x9cross#7
+desc: OOOPPPOOOOOOPPPOOOOOOPPPOOOPPPPPPPPPPPPPHPPPPPPPPPPPPPOOOPPPOOOOOOPPPOOOOOOPPPOOO
+aux: -
+solve: error: This game does not support this operation
+text:
+     ***   
+     ***   
+     ***   
+  *********
+  ****-****
+  *********
+     ***   
+     ***   
+     ***   
+9x9cross#8
+desc: OOOPPPOOOOOOPPPOOOOOOPPPOOOPPPPPPPPPPPPPHPPPPPPPPPPPPPOOOPPPOOOOOOPPPOOOOOOPPPOOO
+aux: -
+solve: error: This game does not support this operation
+text:
+     ***   
+     ***   
+     ***   
+  *********
+  ****-****
+  *********
+     ***   
+     ***   
+     ***   
+9x9cross#9
+desc: OOOPPPOOOOOOPPPOOOOOOPPPOOOPPPPPPPPPPPPPHPPPPPPPPPPPPPOOOPPPOOOOOOPPPOOOOOOPPPOOO
+aux: -
+solve: error: This game does not support this operation
+text:
+     ***   
+     ***   
+     ***   
+  *********
+  ****-****
+  *********
+     ***   
+     ***   
+     ***   
+7x7octagon#0
+desc: OOPPPOOOPPPPPOPPPPPPPPPPPHPPPPPPPPPOPPPPPOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+   ***** 
+  *******
+  ****-**
+  *******
+   ***** 
+    ***  
+7x7octagon#1
+desc: OOPPHOOOPPPPPOPPPPPPPPPPPPPPPPPPPPPOPPPPPOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    **-  
+   ***** 
+  *******
+  *******
+  *******
+   ***** 
+    ***  
+7x7octagon#2
+desc: OOPPPOOOPPPPPOPPPPPPPPPPPHPPPPPPPPPOPPPPPOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+   ***** 
+  *******
+  ****-**
+  *******
+   ***** 
+    ***  
+7x7octagon#3
+desc: OOPPPOOOPPPPPOPPPPPPPPPPPPPPHPPPPPPOPPPPPOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+   ***** 
+  *******
+  *******
+  -******
+   ***** 
+    ***  
+7x7octagon#4
+desc: OOHPPOOOPPPPPOPPPPPPPPPPPPPPPPPPPPPOPPPPPOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    -**  
+   ***** 
+  *******
+  *******
+  *******
+   ***** 
+    ***  
+7x7octagon#5
+desc: OOPPPOOOPPPPPOPPPPPPPPPPPPPPPPPHPPPOPPPPPOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+   ***** 
+  *******
+  *******
+  ***-***
+   ***** 
+    ***  
+7x7octagon#6
+desc: OOPPPOOOPPPPPOPPPPPPPPPPPPPPPPPPPPPOPPPPPOOOHPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+   ***** 
+  *******
+  *******
+  *******
+   ***** 
+    -**  
+7x7octagon#7
+desc: OOPPPOOOPPPPPOPPPPPPPPPPPPPPPPPHPPPOPPPPPOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+   ***** 
+  *******
+  *******
+  ***-***
+   ***** 
+    ***  
+7x7octagon#8
+desc: OOPPPOOOPPPPPOPPPPPPPPPPPPPPHPPPPPPOPPPPPOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    ***  
+   ***** 
+  *******
+  *******
+  -******
+   ***** 
+    ***  
+7x7octagon#9
+desc: OOHPPOOOPPPPPOPPPPPPPPPPPPPPPPPPPPPOPPPPPOOOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    -**  
+   ***** 
+  *******
+  *******
+  *******
+   ***** 
+    ***  
+5x5random#0
+desc: OOPOOPPHPPOPPPPOPPPPPHPPP
+aux: -
+solve: error: This game does not support this operation
+text:
+    *  
+  **-**
+   ****
+   ****
+  *-***
+5x5random#1
+desc: OPPPPPPHPPPPPPPOPPPPOOOOH
+aux: -
+solve: error: This game does not support this operation
+text:
+   ****
+  **-**
+  *****
+   ****
+      -
+5x5random#2
+desc: OOPOOPPPPPOPPPPOPPPPOOPPH
+aux: -
+solve: error: This game does not support this operation
+text:
+    *  
+  *****
+   ****
+   ****
+    **-
+5x5random#3
+desc: OOHOOOOPPPOPPHPOOPPPPPHPP
+aux: -
+solve: error: This game does not support this operation
+text:
+    -  
+    ***
+   **-*
+    ***
+  **-**
+5x5random#4
+desc: POPOOPPHPPHPPPPPPPPPOPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+  * *  
+  **-**
+  -****
+  *****
+   **  
+5x5random#5
+desc: OOOPOOPPHPOOPPPPPHPOPPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+     * 
+   **-*
+    ***
+  **-* 
+  ***  
+5x5random#6
+desc: OOPOOPPPPPPPPPPPPPPPPOPPH
+aux: -
+solve: error: This game does not support this operation
+text:
+    *  
+  *****
+  *****
+  *****
+  * **-
+5x5random#7
+desc: OPPPOOPPHPPHPPOOPPPOOOPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *** 
+   **-*
+  *-** 
+   *** 
+    *  
+5x5random#8
+desc: OOPOPPOPPPHPPPHPPPOPPOPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    * *
+  * ***
+  -***-
+  *** *
+  * *  
+5x5random#9
+desc: OOPOOPPPPPOPPPHOOPPPPPHPP
+aux: -
+solve: error: This game does not support this operation
+text:
+    *  
+  *****
+   ***-
+    ***
+  **-**
+7x7random#0
+desc: OOOOPOOOOPPPPOOPHPPPOOPPPPOOOPPPHPPPPPPPOOPPPPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+      *  
+    **** 
+   *-*** 
+   ****  
+   ***-**
+  *****  
+  ****** 
+7x7random#1
+desc: OOPOOOOPPPPPOOHPPPOOOPPPPPPOPPHPHPPOOPPPPOOOPPOPO
+aux: -
+solve: error: This game does not support this operation
+text:
+    *    
+  *****  
+  -***   
+  ****** 
+  **-*-**
+    **** 
+    ** * 
+7x7random#2
+desc: OOPPPPOOOOPPPOOOPPHPOOPPPPPPPPPPPOOOPPPPOOOPPOOOO
+aux: -
+solve: error: This game does not support this operation
+text:
+    **** 
+     *** 
+    **-* 
+   ******
+  *****  
+   ****  
+   **    
+7x7random#3
+desc: OOOPOOOOOPPOPOPPPPPPOPPHPHPOOPPHPPOOPPPPPOOOOPPPH
+aux: -
+solve: error: This game does not support this operation
+text:
+     *   
+    ** * 
+  ****** 
+  **-*-* 
+   **-** 
+   ***** 
+     ***-
+7x7random#4
+desc: OPOOPOOOPPPPPOPPHPHPOOPPPPPHOPPPHPOOOPPPPOOOOOPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+   *  *  
+   ***** 
+  **-*-* 
+   *****-
+   ***-* 
+    **** 
+      *  
+7x7random#5
+desc: OOPOOOOPPPPOOPPPPPPOPPPPPPPPOPPHPPHOOPPPPPOOOPHPP
+aux: -
+solve: error: This game does not support this operation
+text:
+    *    
+  ****  *
+  ***** *
+  *******
+   **-**-
+    *****
+     *-**
+7x7random#6
+desc: HPHPPPPPOPPPPOPOOPHPOOPPPPOOOPPPPPOOOPPHPPOOOPPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+  -*-****
+  * **** 
+  *  *-* 
+   ****  
+   ***** 
+    **-**
+     **  
+7x7random#7
+desc: OOOOOPOOOPPPPOOPHPPPPPHPPPPOOPPPPPPOPOPOPOOOOOOPO
+aux: -
+solve: error: This game does not support this operation
+text:
+       * 
+    **** 
+   *-****
+  *-**** 
+   ******
+   * * * 
+       * 
+7x7random#8
+desc: OOOPOOOOOOPOOOOOOPPPPOPPPPPPPPHPHPPOPPPPPPOPPOOOO
+aux: -
+solve: error: This game does not support this operation
+text:
+     *   
+     *   
+     ****
+   ******
+  **-*-**
+   ******
+   **    
+7x7random#9
+desc: OOOOPOOPOOOPPOPOPPPHPHPHPPPHPPPPHPPOPPPPOPOPOOOOO
+aux: -
+solve: error: This game does not support this operation
+text:
+      *  
+  *   ** 
+  * ***-*
+  -*-***-
+  ****-**
+   **** *
+   *     
+9x9random#0
+desc: OOPOOOOOOOOPPPOPOOOPPPPPPPOOPHPHPPPPPPPPPPPPHOOPOPPPPPOOOOPPPOPOOOOPPPOOOOOPPHPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+    *      
+    *** *  
+   ******* 
+   *-*-****
+  ********-
+    * *****
+      *** *
+      ***  
+     **-** 
+9x9random#1
+desc: OOPPOOOPOPPHPPPPPOPPPPPPPPPOPPPHPPPOOPPHPPPPPOPPPPOOPOOPHPPOOHOOPPOOOOPOOOPOOOOPO
+aux: -
+solve: error: This game does not support this operation
+text:
+    **   * 
+  **-***** 
+  *********
+   ***-*** 
+   **-*****
+   ****  * 
+   *-**  - 
+   **    * 
+    *    * 
+9x9random#2
+desc: OOOOOOPOOPOOOOOPPOPPOOPPPPOHPOPPPPPPPHPPHPHPOHPPPPPPPOPPPPPOOOOHPPPPOOOOPHPPOOOOO
+aux: -
+solve: error: This game does not support this operation
+text:
+        *  
+  *     ** 
+  **  **** 
+  -* ******
+  *-**-*-* 
+  -******* 
+  *****    
+  -****    
+  *-**     
+9x9random#3
+desc: OOOPPPPOOPPPPPPOOOPPPPHPOOPOOOPPOPPHOOOPPPPPPOOOOPPPPPOOOPPHPPHOOPPPPPPPOOOOPPOOO
+aux: -
+solve: error: This game does not support this operation
+text:
+     ****  
+  ******   
+  ****-*  *
+     ** **-
+     ******
+      *****
+     **-**-
+    *******
+      **   
+9x9random#4
+desc: OOOOOOPPOOOOOPPPPOOOPPPPPPHOPPPPPPPOPPHPPPPOOPPPPPPHPOOPPOPPPOOOOOOPPPPOOOOOPPPPO
+aux: -
+solve: error: This game does not support this operation
+text:
+        ** 
+      **** 
+    ******-
+   ******* 
+  **-****  
+  ******-* 
+   ** ***  
+      **** 
+      **** 
+9x9random#5
+desc: OOOOPOOOOOOOOPPOOOOOOPHPPPOOPPPPPHPOPPHPPHPPPOPPPPPPPPOPPPPPPPOOOPPHPPOOOOOOPOPOO
+aux: -
+solve: error: This game does not support this operation
+text:
+      *    
+      **   
+     *-*** 
+   *****-* 
+  **-**-***
+   ********
+   ******* 
+    **-**  
+      * *  
+9x9random#6
+desc: OOOOOPPOOOOOOPPPOOOOPPHPPPOOPPPPPPPOPPHPPPPPPPPPPPPPPOOPPOPPPPOOOOOOOOPOOOOOOOOPO
+aux: -
+solve: error: This game does not support this operation
+text:
+       **  
+      ***  
+    **-*** 
+   ******* 
+  **-******
+  ******** 
+   ** **** 
+         * 
+         * 
+9x9random#7
+desc: OOPPHPPOOOOOOPHPPOOOPPHPPPOPOPPPPPOOPPPPPPPPOPPPPPPPPPPOPPPPHPPOOOOOPPPOOOOOOOOPO
+aux: -
+solve: error: This game does not support this operation
+text:
+    **-**  
+      *-** 
+    **-*** 
+  * *****  
+  ******** 
+  *********
+  * ****-**
+       *** 
+         * 
+9x9random#8
+desc: OOOOPOOOOPOOOHOOOOPOPPPOPOOPPPPPPPPOPPHPHPHPPOPPPPOPOOOPPHPPHPOOOPPPPPPOOOOPPPPPP
+aux: -
+solve: error: This game does not support this operation
+text:
+      *    
+  *   -    
+  * *** *  
+  ******** 
+  **-*-*-**
+   **** *  
+   **-**-* 
+    ****** 
+     ******
+9x9random#9
+desc: OOOOOPOOOOOOPPPPPOOPPPPHPPOOPPHPPHPPPPPPHPPPOPPPPPOOPOPPHPPOOOOPOPPPHPPOOPPPPOOOO
+aux: -
+solve: error: This game does not support this operation
+text:
+       *   
+     ***** 
+   ****-** 
+   **-**-**
+  ****-*** 
+  *****  * 
+  **-**    
+  * ***-** 
+   ****

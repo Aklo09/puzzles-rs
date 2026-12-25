@@ -45,6 +45,13 @@ text_on_unmarked = "#27272a"
 text_on_blank = "#27272a"
 text_on_marked = "#ececec"
 
+# Pegs: softer blue pegs than Classic's. The cursor lightens a peg and
+# darkens a hole, which `highlight` would hide against the background.
+[game.pegs]
+peg = "#4e79a7"
+cursor_peg = "#93c5fd"
+cursor_hole = "#71717a"
+
 # Sixteen: the number on the tile under the cursor, which is filled with
 # `cursor`.
 [game.sixteen]

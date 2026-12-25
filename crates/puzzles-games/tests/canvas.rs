@@ -17,6 +17,7 @@
     feature = "flood",
     feature = "guess",
     feature = "mosaic",
+    feature = "pegs",
     feature = "sixteen",
     feature = "twiddle",
     feature = "unruly"
@@ -268,6 +269,43 @@ fn mosaic() {
 }
 
 #[test]
+fn pegs() {
+    let mut scene = Scene::id("Pegs", "7x7cross#1");
+    check("pegs-start", &scene.canvas);
+    // At 33 pixels, square (x, y) starts at (16 + 33x, 16 + 33y).
+    let at = |x: i32, y: i32| (32 + 33 * x, 32 + 33 * y);
+    let left = |action| Button::mouse(MouseButton::Left, action);
+    // Dragged off the board's edge, where it covers the bevel.
+    let ((x, y), (px, py)) = (at(3, 1), at(5, 1));
+    scene.press(x, y, left(MouseAction::Press));
+    scene.press(px, py, left(MouseAction::Drag));
+    check("pegs-dragging", &scene.canvas);
+    let (x, y) = at(3, 3);
+    scene.press(x, y, left(MouseAction::Release));
+    check("pegs-after-move", &scene.canvas);
+    check("pegs-icon", &Scene::icon("Pegs", 1.0).canvas);
+}
+
+/// The cursor on a hole, on a peg and on a peg chosen to jump.
+#[test]
+fn pegs_cursor() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("4x2:HPPHOPHO").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Pegs", setup, 1.0);
+        let key = |k| Button::cursor(k);
+        scene.press(0, 0, key(CursorKey::Select));
+        check(&format!("pegs-cursor-hole-{theme}"), &scene.canvas);
+        scene.press(0, 0, key(CursorKey::Right));
+        check(&format!("pegs-cursor-peg-{theme}"), &scene.canvas);
+        scene.press(0, 0, key(CursorKey::Select));
+        check(&format!("pegs-chosen-{theme}"), &scene.canvas);
+    }
+}
+
+#[test]
 fn sixteen() {
     let mut scene = Scene::id("Sixteen", "4x4#1");
     check("sixteen-start", &scene.canvas);
@@ -353,7 +391,7 @@ fn unruly() {
 fn themes() {
     for theme in ["light", "dark"] {
         for game in [
-            "Flip", "Fifteen", "Flood", "Guess", "Mosaic", "Sixteen", "Twiddle", "Unruly",
+            "Flip", "Fifteen", "Flood", "Guess", "Mosaic", "Pegs", "Sixteen", "Twiddle", "Unruly",
         ] {
             let scene = Scene::icon_in(theme, game, 1.0);
             check(&format!("{}-{theme}", game.to_lowercase()), &scene.canvas);

@@ -98,6 +98,16 @@ fn ported() -> Vec<Ported> {
             CGame::nullgame(),
         ),
         Ported {
+            c_colours: &[0, 1, 2, 3, 4, 2, 1],
+            // Pegs's holes, with and without the cursor (also in
+            // pegs_parity.rs).
+            ..game(
+                puzzles_games::pegs::Pegs::NAME,
+                puzzles_games::pegs::Pegs::PALETTE,
+                CGame::pegs(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 3, 1, 2, 3, 1],
             // Sixteen's arrow and cursor colours (also in
             // sixteen_parity.rs).

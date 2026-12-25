@@ -89,6 +89,11 @@ fn mosaic_corpus_is_cs() {
 }
 
 #[test]
+fn pegs_corpus_is_cs() {
+    check("pegs", CGame::pegs());
+}
+
+#[test]
 fn sixteen_corpus_is_cs() {
     check("sixteen", CGame::sixteen());
 }
