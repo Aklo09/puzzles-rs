@@ -78,7 +78,9 @@ proptest! {
     #[test]
     fn params_decode_encode_validate_match(
         s in prop_oneof![
-            "([0-9]{0,11}[xcsr +-]){0,6}[0-9]{0,9}([a-z,:#][a-z0-9,:#]{0,2})?",
+            // Digit runs that fit an int: beyond it C's `atoi` differs between
+            // systems (Windows saturates, Linux and macOS truncate).
+            "([0-9]{0,9}[xcsr +-]){0,6}[0-9]{0,9}([a-z,:#][a-z0-9,:#]{0,2})?",
             "[0-9]{1,2}(x[0-9]{1,2})?(c[0-9]{1,2})?(s[0-9])?r?",
             "[1-4]x[1-4]c[1-9]s[12]r?",
         ],
@@ -154,7 +156,9 @@ proptest! {
         cut in any::<prop::sample::Index>(),
         edit in 0..5_u8,
         ch in prop::sample::select(vec!['0', '1', '9', ',', ' ', 'a', '-', 'é']),
-        number in prop::sample::select(vec!["10", "007", "4294967297", "99999999999999999999"]),
+        // In place of a comma it joins the digits on both sides, and has to
+        // fit an int even then (see the parameters above).
+        number in prop::sample::select(vec!["10", "007", "257", "9999999"]),
     ) {
         let mut desc = rust_desc(&p, &seed, false);
         let at = cut.index(desc.len() + 1);
