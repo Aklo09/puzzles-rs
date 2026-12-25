@@ -94,6 +94,17 @@ pub fn settings_button(ui: &mut egui::Ui) -> egui::Response {
     icon_button(ui, icon::GEAR_SIX, "Settings", "Settings", true)
 }
 
+/// The button that enters full screen, or leaves it.
+pub fn full_screen_button(ui: &mut egui::Ui, full_screen: bool, mac: bool) -> egui::Response {
+    let glyph = if full_screen {
+        icon::CORNERS_IN
+    } else {
+        icon::CORNERS_OUT
+    };
+    let command = Command::FullScreen;
+    icon_button(ui, glyph, command.label(), &command.tooltip(mac), true)
+}
+
 /// The toolbar's buttons and menus, in a row.
 pub fn contents(
     ui: &mut egui::Ui,
@@ -134,6 +145,11 @@ pub fn contents(
                         clicked = Some(ToolbarAction::Command(c));
                     }
                 }
+                Tool::Command(Command::FullScreen) => {
+                    if full_screen_button(ui, state.full_screen, mac).clicked() {
+                        clicked = Some(ToolbarAction::Command(Command::FullScreen));
+                    }
+                }
                 Tool::Command(command) => {
                     let glyph = match command {
                         Command::Games => icon::SQUARES_FOUR,
@@ -142,8 +158,6 @@ pub fn contents(
                         Command::Undo => icon::ARROW_U_UP_LEFT,
                         Command::Redo => icon::ARROW_U_UP_RIGHT,
                         Command::Solve => icon::LIGHTBULB,
-                        Command::FullScreen if state.full_screen => icon::CORNERS_IN,
-                        Command::FullScreen => icon::CORNERS_OUT,
                         Command::Immersive if state.immersive => icon::ARROWS_IN,
                         Command::Immersive => icon::ARROWS_OUT,
                         _ => continue,

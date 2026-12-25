@@ -148,6 +148,39 @@ fn the_library_lists_every_game() {
     assert!(matches!(h.state().screen, Screen::Library));
 }
 
+/// Whether the last frame asked to enter (`true`) or leave full screen.
+fn full_screen_request(h: &Harness<'_, PuzzlesApp>) -> Option<bool> {
+    h.output().viewport_output[&egui::ViewportId::ROOT]
+        .commands
+        .iter()
+        .find_map(|c| match c {
+            egui::ViewportCommand::Fullscreen(on) => Some(*on),
+            _ => None,
+        })
+}
+
+/// macOS may not show the window's own buttons in full screen, so the
+/// library needs a way out, as the toolbar over a game has.
+#[test]
+fn the_library_enters_and_leaves_full_screen() {
+    let mut h = app();
+    h.run_steps(2);
+    for full in [false, true] {
+        h.input_mut()
+            .viewports
+            .entry(egui::ViewportId::ROOT)
+            .or_default()
+            .fullscreen = Some(full);
+        h.run_steps(2);
+        assert_eq!(full_screen_request(&h), None);
+        h.get_by_label("Full screen").click();
+        h.step();
+        assert_eq!(full_screen_request(&h), Some(!full));
+        h.step();
+    }
+    assert!(matches!(h.state().screen, Screen::Library));
+}
+
 #[test]
 fn a_game_opens_and_plays_with_the_mouse() {
     let mut h = app();
