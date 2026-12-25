@@ -532,7 +532,9 @@ impl PuzzlesApp {
     }
 
     fn library(&mut self, ui: &mut egui::Ui) {
+        let full = ui.ctx().input(|i| i.viewport().fullscreen).unwrap_or(false);
         let mut chosen = None;
+        let mut full_screen = false;
         let mut settings = false;
         let mut load = false;
         let tooltip = Command::Load.tooltip(self.mac);
@@ -540,7 +542,9 @@ impl PuzzlesApp {
             egui::Sides::new().show(
                 ui,
                 |_| {},
+                // From the right edge.
                 |ui| {
+                    full_screen = toolbar::full_screen_button(ui, full, self.mac).clicked();
                     settings = toolbar::settings_button(ui).clicked();
                     load = toolbar::icon_button(ui, icon::FOLDER_OPEN, "Load…", &tooltip, true)
                         .clicked();
@@ -566,6 +570,8 @@ impl PuzzlesApp {
         });
         if settings {
             self.open_settings();
+        } else if full_screen {
+            self.run(ui.ctx(), Command::FullScreen);
         } else if load {
             self.run(ui.ctx(), Command::Load);
         } else if let Some(info) = chosen {
