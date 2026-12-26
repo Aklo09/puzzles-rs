@@ -226,6 +226,12 @@ fn samegame() {
     check::<puzzles_games::samegame::SameGame>();
 }
 
+#[cfg(feature = "signpost")]
+#[test]
+fn signpost() {
+    check::<puzzles_games::signpost::Signpost>();
+}
+
 #[cfg(feature = "sixteen")]
 #[test]
 fn sixteen() {

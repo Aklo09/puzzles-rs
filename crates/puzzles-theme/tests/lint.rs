@@ -4,7 +4,7 @@
 //! readable against the background (WCAG contrast). Classic is C's
 //! palette and is exempt from the contrast check.
 
-use puzzles_core::palette::{ColourSpec, PaletteEntry, Role};
+use puzzles_core::palette::{ColourRef, ColourSpec, DeriveOp, PaletteEntry, Role, Series};
 use puzzles_theme::{ROLES, Rgb, SERIES, ThemeSet, role_key, series_key};
 
 /// WCAG relative luminance of an sRGB colour.
@@ -175,5 +175,57 @@ fn guess_feedback_keeps_its_meaning() {
             c[0],
             c[1]
         );
+    }
+}
+
+/// Signpost writes on 16 colours, and mixes the text's colour into them. In
+/// Dark these mixes come from its own colours: mirroring Light's would give
+/// faded text on squares it doesn't belong to.
+#[test]
+fn signpost_chains_are_readable() {
+    let themes = ThemeSet::builtin();
+    let entry = |name, spec| PaletteEntry { name, spec };
+    let mix = |with, t| ColourSpec::Derived {
+        base: ColourRef(4),
+        op: DeriveOp::Mix {
+            with: ColourRef(with),
+            t,
+        },
+    };
+    for name in themes.names().into_iter().filter(|n| n != "Classic") {
+        for chain in 0..16 {
+            let palette = [
+                entry("Ink", ColourSpec::Role(Role::Ink)),
+                entry("Cursor", ColourSpec::Role(Role::Cursor)),
+                entry("Error", ColourSpec::Role(Role::Error)),
+                entry("Given", ColourSpec::Specific("given")),
+                entry("Chain", ColourSpec::Series(Series::Chains, chain)),
+                entry("Faded", mix(0, 0.5)),
+            ];
+            let c = themes
+                .resolve(&name, "signpost", &palette)
+                .expect("defined");
+            let ratio = |i: usize| contrast(c[i], c[4]);
+            assert!(
+                ratio(0) >= 4.5,
+                "{name}: ink on chain {chain}: {:.2}",
+                ratio(0)
+            );
+            assert!(
+                ratio(1) >= 3.0,
+                "{name}: cursor on chain {chain}: {:.2}",
+                ratio(1)
+            );
+            // Only chain 0, for real numbers, has these.
+            if chain == 0 {
+                assert!(ratio(2) >= 3.0, "{name}: error {:.2}", ratio(2));
+                assert!(ratio(3) >= 4.5, "{name}: given {:.2}", ratio(3));
+            }
+            let halfway = f32::midpoint(c[0].g, c[4].g);
+            assert!(
+                (c[5].g - halfway).abs() < 1e-5,
+                "{name}: mix on chain {chain}"
+            );
+        }
     }
 }

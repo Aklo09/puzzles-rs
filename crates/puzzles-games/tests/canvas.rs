@@ -26,6 +26,7 @@
     feature = "pegs",
     feature = "range",
     feature = "samegame",
+    feature = "signpost",
     feature = "sixteen",
     feature = "slant",
     feature = "twiddle",
@@ -1148,6 +1149,130 @@ fn samegame_marks() {
     }
 }
 
+/// The start of a puzzle, its first links and upstream's icon.
+#[test]
+fn signpost() {
+    let mut scene = Scene::id("Signpost", "4x4c#1");
+    check("signpost-start", &scene.canvas);
+    for link in signpost_path("4x4c", "4x4c#1").windows(2).take(3) {
+        signpost_drag(&mut scene, link[0], link[1], MouseButton::Left);
+        signpost_drop(&mut scene, link[1], MouseButton::Left);
+    }
+    check("signpost-after-move", &scene.canvas);
+    check("signpost-icon", &Scene::icon("Signpost", 1.0).canvas);
+}
+
+/// The squares of a puzzle in the order of its path.
+fn signpost_path(params: &str, id: &str) -> Vec<(i32, i32)> {
+    use puzzles_core::game::{Game, GameCtx};
+    use puzzles_games::signpost::{Move, Signpost};
+
+    let desc = {
+        let puzzle = Scene::id("Signpost", id).puzzle;
+        let id = puzzle.get_game_id().expect("a game");
+        id.split_once(':').expect("a descriptive ID").1.to_owned()
+    };
+    let mut p = Signpost::default_params();
+    Signpost::decode_params(&mut p, params);
+    let state = Signpost::new_game(&mut GameCtx::new(), &p, &desc);
+    let Ok(Move::Solve(squares)) = Signpost::solve(&state, &state, None) else {
+        panic!("{id} has a solution");
+    };
+    let mut path: Vec<_> = (0..).zip(squares).collect();
+    path.sort_by_key(|(_, (number, _))| *number);
+    path.into_iter().map(|(i, _)| (i % p.w, i / p.w)).collect()
+}
+
+/// The pixel in the middle of a square.
+fn signpost_pixel(scene: &Scene, (x, y): (i32, i32)) -> (i32, i32) {
+    let tilesize = scene.puzzle.tilesize();
+    (tilesize * x + tilesize, tilesize * y + tilesize)
+}
+
+/// Starts a drag, and leaves it over another square.
+fn signpost_drag(scene: &mut Scene, from: (i32, i32), to: (i32, i32), button: MouseButton) {
+    for (at, action) in [(from, MouseAction::Press), (to, MouseAction::Drag)] {
+        let (x, y) = signpost_pixel(scene, at);
+        scene.press(x, y, Button::mouse(button, action));
+    }
+}
+
+fn signpost_drop(scene: &mut Scene, at: (i32, i32), button: MouseButton) {
+    let (x, y) = signpost_pixel(scene, at);
+    scene.press(x, y, Button::mouse(button, MouseAction::Release));
+}
+
+/// A puzzle with chains of several colours, and given and found numbers,
+/// linked on one side, on both or not at all.
+fn signpost_marks_scene(theme: &str, scale: f64) -> Scene {
+    let id = "7x7c#3";
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id(id).expect("a valid ID");
+        p.new_game();
+    };
+    let mut scene = Scene::new_in(theme, "Signpost", setup, scale);
+    for (i, link) in signpost_path("7x7c", id).windows(2).enumerate() {
+        if i % 3 != 2 {
+            signpost_drag(&mut scene, link[0], link[1], MouseButton::Left);
+            signpost_drop(&mut scene, link[1], MouseButton::Left);
+        }
+    }
+    scene
+}
+
+/// Two squares with the number 3, of which one is given: the other's number
+/// is red.
+#[test]
+fn signpost_errors() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("4x2:1ccc3eagg8a").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Signpost", setup, 1.0);
+        for x in 0..2 {
+            signpost_drag(&mut scene, (x, 0), (x + 1, 0), MouseButton::Left);
+            signpost_drop(&mut scene, (x + 1, 0), MouseButton::Left);
+        }
+        check(&format!("signpost-errors-{theme}"), &scene.canvas);
+    }
+}
+
+/// Chains and numbers, drags forwards and backwards, and the cursor on a
+/// number, on a chain and dragging. At 144 pixels a tile, lines are wider than
+/// C's.
+#[test]
+fn signpost_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale, tilesize) in [("", 1.0, 48), ("large-", 3.0, 144)] {
+            let name = |look: &str| format!("signpost-{size}{look}-{theme}");
+            let mut scene = signpost_marks_scene(theme, scale);
+            assert_eq!(scene.puzzle.tilesize(), tilesize);
+            check(&name("marks"), &scene.canvas);
+
+            // From `b+2` to 16, which numbers its chain while the drag is over
+            // it; and back from 49 to `d+2`, which doesn't point to it.
+            signpost_drag(&mut scene, (4, 0), (3, 0), MouseButton::Left);
+            check(&name("drag"), &scene.canvas);
+            signpost_drop(&mut scene, (4, 0), MouseButton::Left);
+            signpost_drag(&mut scene, (6, 6), (5, 5), MouseButton::Right);
+            check(&name("drag-back"), &scene.canvas);
+            signpost_drop(&mut scene, (6, 6), MouseButton::Right);
+
+            for (keys, on) in [
+                (&[CursorKey::Down][..], "number"),
+                (&[CursorKey::Down], "chain"),
+                (&[CursorKey::Select, CursorKey::Right], "drag"),
+            ] {
+                for &key in keys {
+                    scene.press(0, 0, Button::cursor(key));
+                }
+                check(&name(&format!("cursor-{on}")), &scene.canvas);
+            }
+        }
+    }
+}
+
 #[test]
 fn sixteen() {
     let mut scene = Scene::id("Sixteen", "4x4#1");
@@ -1386,6 +1511,7 @@ fn themes() {
             "Pegs",
             "Range",
             "Same Game",
+            "Signpost",
             "Sixteen",
             "Slant",
             "Twiddle",

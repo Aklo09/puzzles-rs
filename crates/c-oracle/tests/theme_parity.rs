@@ -184,6 +184,11 @@ fn ported() -> Vec<Ported> {
                 CGame::samegame(),
             )
         },
+        game(
+            puzzles_games::signpost::Signpost::NAME,
+            puzzles_games::signpost::Signpost::PALETTE,
+            CGame::signpost(),
+        ),
         Ported {
             c_colours: &[0, 1, 2, 3, 3, 1, 2, 3, 1],
             // Sixteen's arrow and cursor colours (also in

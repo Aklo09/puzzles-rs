@@ -1,0 +1,1233 @@
+---
+source: crates/puzzles-games/tests/corpus.rs
+expression: "corpus::<puzzles_games::signpost::Signpost>()"
+---
+4x4c#0
+desc: 1ceef9ddbgcabhaab16a
+aux: -
+solve: S1c12e2e4f9d15d3b8g6c14a7b11h5a13a10b16a
+text:
+  E I S   S   SW  
+   1              
+  
+  SEI SE  NE  W   
+   9              
+  
+  E   N   NE  NW  
+                  
+  
+  N   N   NE  N I 
+              16  
+  
+4x4c#1
+desc: 1ccfedgeeecg4hc7ag16a
+aux: -
+solve: S1c8c9f2e11d10g5e3e14e12c13g4h15c7a6g16a
+text:
+  E I E   SW  S   
+   1              
+  
+  SE  W   S   S   
+                  
+  
+  S   E   W   NWI 
+               4  
+  
+  E   N I W   N I 
+       7      16  
+  
+4x4c#2
+desc: 1dcdeegffdbehaab16a
+aux: -
+solve: S1d7c8d15e3e2g13f9f5d14b10e12h4a6a11b16a
+text:
+  SEI E   SE  S   
+   1              
+  
+  S   W   SW  SW  
+                  
+  
+  SE  NE  S   NW  
+                  
+  
+  N   N   NE  N I 
+              16  
+  
+4x4c#3
+desc: 1ddefdbfedhbaaac16a
+aux: -
+solve: S1d11d3e7f14d2b12f5e9d13h4b6a8a10a15c16a
+text:
+  SEI SE  S   SW  
+   1              
+  
+  SE  NE  SW  S   
+                  
+  
+  SE  NW  NE  N   
+                  
+  
+  N   N   E   N I 
+              16  
+  
+4x4c#4
+desc: 1ccffe10gee6cacgcbg16a
+aux: -
+solve: S1c8c9f2f11e10g3e15e6c7a4c5g12c14b13g16a
+text:
+  E I E   SW  SW  
+   1              
+  
+  S   W I S   S   
+      10          
+  
+  E I N   E   W   
+   6              
+  
+  E   NE  W   N I 
+              16  
+  
+4x4c#5
+desc: 1ccfeeghfcdfgbhc16a
+aux: -
+solve: S1c7c2f8e4e3g6h9f12c14d10f13g5b11h15c16a
+text:
+  E I E   SW  S   
+   1              
+  
+  S   W   NW  SW  
+                  
+  
+  E   SE  SW  W   
+                  
+  
+  NE  NW  E   N I 
+              16  
+  
+4x4c#6
+desc: 1eeeedgeeebghcba16a
+aux: -
+solve: S1e7e11e15e9d8g12e5e2e14b13g6h3c4b10a16a
+text:
+  S I S   S   S   
+   1              
+  
+  SE  W   S   S   
+                  
+  
+  S   NE  W   NW  
+                  
+  
+  E   NE  N   N I 
+              16  
+  
+4x4c#7
+desc: 1edgecebgbdbgaac16a
+aux: -
+solve: S1e5d4g7e11c12e6b10g3b14d9b8g2a13a15c16a
+text:
+  S I SE  W   S   
+   1              
+  
+  E   S   NE  W   
+                  
+  
+  NE  SE  NE  W   
+                  
+  
+  N   N   E   N I 
+              16  
+  
+4x4c#8
+desc: 1cefg8deggbccabcg16a
+aux: -
+solve: S1c2e12f11g8d14e7g6g13b3c4c5a10b15c9g16a
+text:
+  E I S   SW  W   
+   1              
+  
+  SEI S   W   W   
+   8              
+  
+  NE  E   E   N   
+                  
+  
+  NE  E   W   N I 
+              16  
+  
+4x4c#9
+desc: 1cefgedcaabegchb16a
+aux: -
+solve: S1c11e2f10g14e3d8c9a13a7b4e6g15c12h5b16a
+text:
+  E I S   SW  W   
+   1              
+  
+  S   SE  E   N   
+                  
+  
+  N   NE  S   W   
+                  
+  
+  E   NW  NE  N I 
+              16  
+  
+4x4#0
+desc: d1eggece16aabge12ca13ba
+aux: -
+solve: S6d1e5g4g11e7c8e16a10a3b9g14e12c2a13b15a
+text:
+  SE  S I W   W   
+       1          
+  
+  S   E   S   N I 
+              16  
+  
+  N   NE  W   S   
+                  
+  
+  E I N   NEI N   
+  12      13      
+  
+4x4#1
+desc: dg5fecdaachbhbg1g16a
+aux: -
+solve: S15d14g5f12e8c9d4a11a6c7h10b13h3b2g1g16a
+text:
+  SE  W   SWI S   
+           5      
+  
+  E   SE  N   N   
+                  
+  
+  E   NW  NE  NW  
+                  
+  
+  NE  W   W I N I 
+           1  16  
+  
+4x4#2
+desc: cfefe16aegech1hbcga
+aux: -
+solve: S9c2f10e6f3e16a11e15g4e7c8h1h5b13c12g14a
+text:
+  E   SW  S   SW  
+                  
+  
+  S   N I S   W   
+      16          
+  
+  S   E   NW  NWI 
+               1  
+  
+  NE  E   W   N   
+                  
+  
+4x4#3
+desc: ec16afcad1faaegbhca
+aux: -
+solve: S4e15c16a11f5c14a6d1f3a13a8e7g12b2h9c10a
+text:
+  S   E   N I SW  
+          16      
+  
+  E   N   SE  SWI 
+               1  
+  
+  N   N   S   W   
+                  
+  
+  NE  NW  E   N   
+                  
+  
+4x4#4
+desc: cggecfge16ab1fabcag
+aux: -
+solve: S6c5g4g7e14c15f13g9e16a12b1f8a11b2c3a10g
+text:
+  E   W   W   S   
+                  
+  
+  E   SW  W   S   
+                  
+  
+  N I NE  SWI N   
+  16       1      
+  
+  NE  E   N   W   
+                  
+  
+4x4#5
+desc: ccegb1fg16acbfgcgba
+aux: -
+solve: S8c6c9e7g5b1f4g16a2c3b12f11g14c13g10b15a
+text:
+  E   E   S   W   
+                  
+  
+  NE  SWI W   N I 
+       1      16  
+  
+  E   NE  SW  W   
+                  
+  
+  E   W   NE  N   
+                  
+  
+4x4#6
+desc: dcefcagfbgf1gac16aa
+aux: -
+solve: S11d8c4e9f6c7a5g13f3b2g14f1g10a15c16a12a
+text:
+  SE  E   S   SW  
+                  
+  
+  E   N   W   SW  
+                  
+  
+  NE  W   SW  W I 
+               1  
+  
+  N   E   N I N   
+          16      
+  
+4x4#7
+desc: efegdf8d1gcbdhb16agh
+aux: -
+solve: S6e10f14e13g11d2f8d1g3c12b4d9h7b16a15g5h
+text:
+  S   SW  S   W   
+                  
+  
+  SE  SW  SEI W I 
+           8   1  
+  
+  E   NE  SE  NW  
+                  
+  
+  NE  N I W   NW  
+      16          
+  
+4x4#8
+desc: 1eeegecbechag16abgh
+aux: -
+solve: S1e13e5e12g15e10c11b8e2c14h4a3g16a7b6g9h
+text:
+  S I S   S   W   
+   1              
+  
+  S   E   NE  S   
+                  
+  
+  E   NW  N   W   
+                  
+  
+  N I NE  W   NW  
+  16              
+  
+4x4#9
+desc: eedg8ea1dg9bddgaa16aa
+aux: -
+solve: S6e13e10d5g8e12a1d11g9b15d3d2g7a14a16a4a
+text:
+  S   S   SE  W   
+                  
+  
+  S I N   SEI W   
+   8       1      
+  
+  NEI SE  SE  W   
+   9              
+  
+  N   N   N I N   
+          16      
+  
+5x5c#0
+desc: 1cde2egcg12fffcacegcbbd11hbacg25a
+aux: -
+solve: S1c10d6e2e5g20c19g12f3f21f17c18a15c23e16g13c14b22b24d11h4b9a7c8g25a
+text:
+  E I SE  S   S I W   
+   1           2      
+  
+  E   W   SWI SW  SW  
+          12          
+  
+  E   N   E   S   W   
+                      
+  
+  E   NE  NE  SE  NWI 
+                  11  
+  
+  NE  N   E   W   N I 
+                  25  
+  
+5x5c#1
+desc: 1e7egffedeehehhegcccf9abbag25a
+aux: -
+solve: S1e7e6g21f15f12e24d22e16e20h13e11h23h17e10g2c8c3c4f9a14b19b5a18g25a
+text:
+  S I S I W   SW  SW  
+   1   7              
+  
+  S   SE  S   S   NW  
+                      
+  
+  S   NW  NW  S   W   
+                      
+  
+  E   E   E   SW  N I 
+                   9  
+  
+  NE  NE  N   W   N I 
+                  25  
+  
+5x5c#2
+desc: 1cdgeeedafgbbgbfdbbggba20hh25a
+aux: -
+solve: S1c10d9g2e18e4e24d8a16f15g23b7b22g14b19f5d21b13b12g11g17b6a20h3h25a
+text:
+  E I SE  W   S   S   
+   1                  
+  
+  S   SE  N   SW  W   
+                      
+  
+  NE  NE  W   NE  SW  
+                      
+  
+  SE  NE  NE  W   W   
+                      
+  
+  NE  N   NWI NW  N I 
+          20      25  
+  
+5x5c#3
+desc: 1deefeedcagbdd9hgafec3hbagh25a
+aux: -
+solve: S1d4e19e13f7e16e23d10c12a11g18b14d24d9h8g17a5f20e2c3h6b22a21g15h25a
+text:
+  SEI S   S   SW  S   
+   1                  
+  
+  S   SE  E   N   W   
+                      
+  
+  NE  SE  SE  NWI W   
+               9      
+  
+  N   SW  S   E   NWI 
+                   3  
+  
+  NE  N   W   NW  N I 
+                  25  
+  
+5x5c#4
+desc: 1cddefb17ddfhbfeeechfbaaaag25a
+aux: -
+solve: S1c5d13d9e2f4b17d6d14f8h16b21f18e10e24e22c15h19f23b7a3a20a12a11g25a
+text:
+  E I SE  SE  S   SW  
+   1                  
+  
+  NE  SEI SE  SW  NW  
+      17              
+  
+  NE  SW  S   S   S   
+                      
+  
+  E   NW  SW  NE  N   
+                      
+  
+  N   N   N   W   N I 
+                  25  
+  
+5x5c#5
+desc: 1dfgceecdae13ecagfcaa16e21gabga25a
+aux: -
+solve: S1d11f10g19c20e12e23c3d18a24e13e5c2a4g6f15c22a9a16e21g14a8b7g17a25a
+text:
+  SEI SW  W   E   S   
+   1                  
+  
+  S   E   SE  N   S   
+                      
+  
+  S I E   N   W   SW  
+  13                  
+  
+  E   N   N   S I W I 
+              16  21  
+  
+  N   NE  W   N   N I 
+                  25  
+  
+5x5c#6
+desc: 1dcdcebcehfcdcbfehdggaaab25a
+aux: -
+solve: S1d22c4d23c24e21b2c7e3h10f13c14d8c9b5f19e12h15d18g17g20a11a6a16b25a
+text:
+  SEI E   SE  E   S   
+   1                  
+  
+  NE  E   S   NW  SW  
+                      
+  
+  E   SE  E   NE  SW  
+                      
+  
+  S   NW  SE  W   W   
+                      
+  
+  N   N   N   NE  N I 
+                  25  
+  
+5x5c#7
+desc: 1dddggeeheaebfcacfaggccgh25a
+aux: -
+solve: S1d5d11d10g9g14e2e4h12e8a15e3b20f6c7a16c21f19a18g17g22c24c23g13h25a
+text:
+  SEI SE  SE  W   W   
+   1                  
+  
+  S   S   NW  S   N   
+                      
+  
+  S   NE  SW  E   N   
+                      
+  
+  E   SW  N   W   W   
+                      
+  
+  E   E   W   NW  N I 
+                  25  
+  
+5x5c#8
+desc: 1cffefccbgfechgebe17gfaccah25a
+aux: -
+solve: S1c2f13f10e22f3c7c9b8g4f14e19c6h5g20e18b23e17g11f21a15c24c12a16h25a
+text:
+  E I SW  SW  S   SW  
+   1                  
+  
+  E   E   NE  W   SW  
+                      
+  
+  S   E   NW  W   S   
+                      
+  
+  NE  S   W I SW  N   
+          17          
+  
+  E   E   N   NW  N I 
+                  25  
+  
+5x5c#9
+desc: 1edfcgcdbgfacbgacchdfcgag25a
+aux: -
+solve: S1e14d20f12c13g22c23d11b10g7f21a5c9b8g6a2c3c4h24d15f18c17g19a16g25a
+text:
+  S I SE  SW  E   W   
+   1                  
+  
+  E   SE  NE  W   SW  
+                      
+  
+  N   E   NE  W   N   
+                      
+  
+  E   E   NW  SE  SW  
+                      
+  
+  E   W   N   W   N I 
+                  25  
+  
+5x5#0
+desc: 20ec1fefcc4cdg2ab25aggcgbhhcbcga
+aux: -
+solve: S20e15c1f10e16f3c6c4c7d5g2a9b25a24g8g18c17g23b19h14h21c22b12c11g13a
+text:
+  S I E   SWI S   SW  
+  20       1          
+  
+  E   E   E I SE  W   
+           4          
+  
+  N I NE  N I W   W   
+   2      25          
+  
+  E   W   NE  NW  NW  
+                      
+  
+  E   NE  E   W   N   
+                      
+  
+5x5#1
+desc: egcfgc22ecdgcdafeeba1cgcb25ag13h
+aux: -
+solve: S6e5g15c16f4g21c22e10c11d20g7c23d14a8f12e17e3b9a1c2g18c19b25a24g13h
+text:
+  S   W   E   SW  W   
+                      
+  
+  E   S I E   SE  W   
+      22              
+  
+  E   SE  N   SW  S   
+                      
+  
+  S   NE  N   E I W   
+               1      
+  
+  E   NE  N I W   NWI 
+          25      13  
+  
+5x5#2
+desc: eceegcac25aebdhf8haaa1cg20cahaa
+aux: -
+solve: S19e13c9e15e14g4c12a5c25a6e11b23d18h16f8h3a22a17a1c2g20c21a10h24a7a
+text:
+  S   E   S   S   W   
+                      
+  
+  E   N   E   N I S   
+              25      
+  
+  NE  SE  NW  SW  NWI 
+                   8  
+  
+  N   N   N   E I W   
+               1      
+  
+  E I N   NW  N   N   
+  20                  
+  
+5x5#3
+desc: ecc23f22gc1deggca2deec25afgh13agbhh
+aux: -
+solve: S4e20c21c23f22g5c1d8e7g6g14c19a2d17e15e24c25a11f10g16h13a12g9b18h3h
+text:
+  S   E   E   SWI W I 
+              23  22  
+  
+  E   SEI S   W   W   
+       1              
+  
+  E   N   SEI S   S   
+           2          
+  
+  E   N I SW  W   NW  
+      25              
+  
+  N I W   NE  NW  NW  
+  13                  
+  
+5x5#4
+desc: cdfefdaf1ehdcehaeafhgabcg25a
+aux: -
+solve: S13c18d14f11e6f22d17a3f1e10h15d4c7e2h5a20e16a8f12h19g21a9b24c23g25a
+text:
+  E   SE  SW  S   SW  
+                      
+  
+  SE  N   SW  S I NW  
+               1      
+  
+  SE  E   S   NW  N   
+                      
+  
+  S   N   SW  NW  W   
+                      
+  
+  N   NE  E   W   N I 
+                  25  
+  
+5x5#5
+desc: c7c10dgf25aehgedaggg1dcad4gabcaa
+aux: -
+solve: S9c7c10d8g19f25a15e6h24g3e21d14a13g12g11g1d16c5a17d4g20a2b22c23a18a
+text:
+  E   E I SEI W   SW  
+       7  10          
+  
+  N I S   NW  W   S   
+  25                  
+  
+  SE  N   W   W   W   
+                      
+  
+  SEI E   N   SE  W I 
+   1               4  
+  
+  N   NE  E   N   N   
+                      
+  
+5x5#6
+desc: e10deg20ge25afg1haebegc8ce23ahbcaga
+aux: -
+solve: S21e10d3e2g20g17e25a6f24g1h16a7e19b11e15g22c8c4e23a9h18b13c5a12g14a
+text:
+  S   SEI S   W   W I 
+      10          20  
+  
+  S   N I SW  W   NWI 
+      25           1  
+  
+  N   S   NE  S   W   
+                      
+  
+  E   E I S   N I NW  
+       8      23      
+  
+  NE  E   N   W   N   
+                      
+  
+5x5#7
+desc: d1ffced25adafcdaafbdgdgaabg23g
+aux: -
+solve: S6d1f8f12c13e2d25a17d11a14f9c3d7a10a21f16b19d15g22d18g5a24a20b4g23g
+text:
+  SE  SWI SW  E   S   
+       1              
+  
+  SE  N I SE  N   SW  
+      25              
+  
+  E   SE  N   N   SW  
+                      
+  
+  NE  SE  W   SE  W   
+                      
+  
+  N   N   NE  W   W I 
+                  23  
+  
+5x5#8
+desc: ccff25aedd1eaehcehbcaaacghgh
+aux: -
+solve: S15c16c12f17f25a19e13d22d1e24a20e18h10c3e11h21b8c9a2a23a6c5g7h4g14h
+text:
+  E   E   SW  SW  N I 
+                  25  
+  
+  S   SE  SE  S I N   
+               1      
+  
+  S   NW  E   S   NW  
+                      
+  
+  NE  E   N   N   N   
+                      
+  
+  E   W   NW  W   NW  
+                      
+  
+5x5#9
+desc: 16eee9ggcbd18eh20bfageachb25abca1ga
+aux: -
+solve: S16e10e22e9g15g7c21b24d18e8h20b5f23a19g13e6a11c4h12b25a17b2c3a1g14a
+text:
+  S I S   S   W I W   
+  16           9      
+  
+  E   NE  SE  S I NW  
+              18      
+  
+  NEI SW  N   W   S   
+  20                  
+  
+  N   E   NW  NE  N I 
+                  25  
+  
+  NE  E   N   W I N   
+               1      
+  
+6x6c#0
+desc: 1cddfffbd3aggfccb11d15fabdd17agfagafh21acbgaa36a
+aux: -
+solve: S1c20d4d2f8f22f19b35d3a18g34g27f25c14c7b11d15f26a13b9d29d17a12g5f24a23g28a30f6h21a32c16b31g10a33a36a
+text:
+  E I SE  SE  SW  SW  SW  
+   1                      
+  
+  NE  SE  N I W   W   SW  
+           3              
+  
+  E   E   NE  SEI SWI N   
+              11  15      
+  
+  NE  SE  SE  N I W   SW  
+              17          
+  
+  N   W   N   SW  NW  N I 
+                      21  
+  
+  E   NE  W   N   N   N I 
+                      36  
+  
+6x6c#1
+desc: 1dcedg22f10bfdfbe18cbccd24fa7cgfeabfca16hgcaahh36a
+aux: -
+solve: S1d11c13e20d12g22f10b17f26d30f21b35e18c19b32c23c33d24f9a7c8g2f27e34a31b4f14c29a16h15g5c3a25a6h28h36a
+text:
+  SEI E   S   SE  W   SWI 
+   1                  22  
+  
+  NEI SW  SE  SW  NE  S   
+  10                      
+  
+  E I NE  E   E   SE  SWI 
+  18                  24  
+  
+  N   E I W   SW  S   N   
+       7                  
+  
+  NE  SW  E   N   NWI W   
+                  16      
+  
+  E   N   N   NW  NW  N I 
+                      36  
+  
+6x6c#2
+desc: 1dcf9gef20caeecfdh27ceeg3cbagg13fcfaaagbacbb36a
+aux: -
+solve: S1d22c10f9g15e23f20c21a34e6e16c17f11d19h27c7e29e28g3c5b26a2g4g13f32c24f33a8a14a31g25b18a35c12b30b36a
+text:
+  SEI E   SW  W I S   SW  
+   1           9          
+  
+  E I N   S   S   E   SW  
+  20                      
+  
+  SE  NW  E I S   S   W   
+          27              
+  
+  E I NE  N   W   W   SWI 
+   3                  13  
+  
+  E   SW  N   N   N   W   
+                          
+  
+  NE  N   E   NE  NE  N I 
+                      36  
+  
+6x6c#3
+desc: 1d24cf16fcg6e34dg4gaedecehgcdcbhfaaagdgcbaca36a
+aux: -
+solve: S1d24c25f16f14c15g6e34d5g4g13a19e26d17e29c31e3h30g22c27d9c2b23h10f21a33a28a32g35d20g7c18b8a11c12a36a
+text:
+  SEI E I SW  SWI E   W   
+   1  24      16          
+  
+  S I SEI W   W I N   S   
+   6  34       4          
+  
+  SE  S   E   S   NW  W   
+                          
+  
+  E   SE  E   NE  NW  SW  
+                          
+  
+  N   N   N   W   SE  W   
+                          
+  
+  E   NE  N   E   N   N I 
+                      36  
+  
+6x6c#4
+desc: 1c2c3cefgcce12eafehhcagbcgdaecdc11a29hacaagh36a
+aux: -
+solve: S1c2c3c5e19f4g26c31c32e12e18a27f8e25h30h6c17a7g24b15c23g28d16a35e20c21d33c11a29h34a9c14a22a13g10h36a
+text:
+  E I E I E I S   SW  W   
+   1   2   3              
+  
+  E   E   S   S I N   SW  
+              12          
+  
+  S   NW  NW  E   N   W   
+                          
+  
+  NE  E   W   SE  N   S   
+                          
+  
+  E   SE  E   N I NWI N   
+              11  29      
+  
+  E   N   N   W   NW  N I 
+                      36  
+  
+6x6c#5
+desc: 1eeceefbddcgacbefaeddbedha4afheeag27aa26g36a
+aux: -
+solve: S1e14e28c29e24e9f13b15d33d7c12g8a20c32b16e10f23a21e3d5d11b30e34d22h2a4a17f31h25e35e19a18g27a6a26g36a
+text:
+  S I S   E   S   S   SW  
+   1                      
+  
+  NE  SE  SE  E   W   N   
+                          
+  
+  E   NE  S   SW  N   S   
+                          
+  
+  SE  SE  NE  S   SE  NW  
+                          
+  
+  N   N I SW  NW  S   S   
+       4                  
+  
+  N   W   N I N   W I N I 
+          27      26  36  
+  
+6x6c#6
+desc: 1ecfcce25dedcgfccgehfbcbadachcbg12hbcg8h21g36a
+aux: -
+solve: S1e13c14f33c34c35e25d15e6d30c24g31f28c26c27g7e29h18f5b16c23b32a11d17a2c4h9c10b3g12h22b20c19g8h21g36a
+text:
+  S I E   SW  E   E   S   
+   1                      
+  
+  SEI S   SE  E   W   SW  
+  25                      
+  
+  E   E   W   S   NW  SW  
+                          
+  
+  NE  E   NE  N   SE  N   
+                          
+  
+  E   NW  E   NE  W   NWI 
+                      12  
+  
+  NE  E   W   NWI W I N I 
+               8  21  36  
+  
+6x6c#7
+desc: 1e10ceeggcfddhfcf4hdeaeaha14facaa21cgfcbaag36a
+aux: -
+solve: S1e10c11e19e9g8g17c5f12d26d18h28f6c33f4h13d29e7a34e32a16h25a14f27a2c31a3a21c30g22f35c24b15a20a23g36a
+text:
+  S I E I S   S   W   W   
+   1  10                  
+  
+  E   SW  SE  SE  NW  SW  
+                          
+  
+  E   SW  NWI SE  S   N   
+           4              
+  
+  S   N   NW  N   SWI N   
+                  14      
+  
+  E   N   N   E I W   SW  
+              21          
+  
+  E   NE  N   N   W   N I 
+                      36  
+  
+6x6c#8
+desc: 1ccefgfcd33cega27ce9e30h20egaegcgebbgdf18aa6bbaa36a
+aux: -
+solve: S1c31c3e32f2g25f23c35d33c15e34g24a27c28e9e30h20e19g22a5e4g16c21g17e8b29b7g11d13f18a26a6b10b14a12a36a
+text:
+  E I E   S   SW  W   SW  
+   1                      
+  
+  E   SE  E I S   W   N   
+          33              
+  
+  E I S   S I NWI S I W   
+  27       9  30  20      
+  
+  N   S   W   E   W   S   
+                          
+  
+  NE  NE  W   SE  SW  N I 
+                      18  
+  
+  N   NEI NE  N   N   N I 
+       6              36  
+  
+6x6c#9
+desc: 1deede9fce32affgdbhbegacdedgaaff23ah11cbabc36a
+aux: -
+solve: S1d27e33e6d24e9f15c3e32a17f10f16g19d5b2h8b22e7g14a28c34d29e25d13g18a4a20f30f23a26h11c21b31a12b35c36a
+text:
+  SEI S   S   SE  S   SWI 
+   1                   9  
+  
+  E   S   N I SW  SW  W   
+          32              
+  
+  SE  NE  NW  NE  S   W   
+                          
+  
+  N   E   SE  S   SE  W   
+                          
+  
+  N   N   SW  SW  N I NW  
+                  23      
+  
+  E I NE  N   NE  E   N I 
+  11                  36  
+  
+7x7c#0
+desc: 1ccfecff7deacege16cgeedggdbb43d40fa33f35bhcaagfagfbch31acgagaa49a
+aux: -
+solve: S1c2c21f42e3c9f4f7d22e20a37c38e19g32e16c15g45e11e17d14g13g24d36b10b43d40f18a33f35b23h27c41a39a34g28f6a5g46f12b30c44h31a48c47g26a25g29a8a49a
+text:
+  E I E   SW  S   E   SW  SW  
+   1                          
+  
+  SEI S   N   E   S   W   S   
+   7                          
+  
+  E I W   S   S   SE  W   W   
+  16                          
+  
+  SE  NE  NE  SEI SWI N   SWI 
+              43  40      33  
+  
+  NEI NW  E   N   N   W   SW  
+  35                          
+  
+  N   W   SW  NE  E   NW  N I 
+                          31  
+  
+  E   W   N   W   N   N   N I 
+                          49  
+  
+7x7c#1
+desc: 1cdedecfbdc24begfcebg26fff6c8ad7geh46acdf18h12b32a42g40acadgggaacaba49a
+aux: -
+solve: S1c20d14e45d25e2c3f19b11d15c24b34e33g16f22c9e23b21g26f17f47f6c8a30d7g35e13h46a41c43d4f18h12b32a42g40a27c29a37d36g39g28g5a10a48c44a38b31a49a
+text:
+  E I SE  S   SE  S   E   SW  
+   1                          
+  
+  NE  SE  E   NEI S   W   SW  
+              24              
+  
+  E   S   NE  W   SWI SW  SW  
+                  26          
+  
+  E I N I SE  W I S   NW  N I 
+   6   8       7          46  
+  
+  E   SE  SW  NWI NEI N I W I 
+              18  12  32  42  
+  
+  N I E   N   SE  W   W   W   
+  40                          
+  
+  N   N   E   N   NE  N   N I 
+                          49  
+  
+7x7c#2
+desc: 1eee45e25geedc18ea39gh17gecf10gdaaba27fdfehb21bfabdhdacfahhbb32cgba49a
+aux: -
+solve: S1e15e26e45e25g22e37e40d16c18e44a39g24h17g11e3c13f10g4d23a36a2b14a27f48d42f6e38h12b21b19f43a35b8d5h28d20a30c31f41a34h9h47b29b32c46g33b7a49a
+text:
+  S I S   S   S I W I S   S   
+   1          45  25          
+  
+  SE  E   S I N   W I NW  W I 
+          18      39      17  
+  
+  S   E   SW  W I SE  N   N   
+              10              
+  
+  NE  N   SWI SE  SW  S   NW  
+          27                  
+  
+  NE  NEI SW  N   NE  SE  NW  
+      21                      
+  
+  SE  N   E   SW  N   NW  NW  
+                              
+  
+  NE  NE  E I W   NE  N   N I 
+          32              49  
+  
+7x7c#3
+desc: 1e7ec16dgff40c31e3de34cfgeedhgefbc9ddd23a21acbaghcgcbga10bhhacbgah49a
+aux: -
+solve: S1e7e14c16d15g24f28f40c31e3d41e34c36f35g38e19e48d6h37g17e22f2b20c9d29d4d23a21a46c8b13a45g47h11c12g25c27b26g44a10b30h5h39a32c43b42g33a18h49a
+text:
+  S I S I E   SEI W   SW  SW  
+   1   7      16              
+  
+  E I S I SEI S   E I SW  W   
+  40  31   3      34          
+  
+  S   S   SE  NW  W   S   SW  
+                              
+  
+  NE  E   SEI SE  SE  N I N I 
+           9          23  21  
+  
+  E   NE  N   W   NW  E   W   
+                              
+  
+  E   NE  W   N   NEI NW  NW  
+                  10          
+  
+  N   E   NE  W   N   NW  N I 
+                          49  
+  
+7x7c#4
+desc: 1ec10e20cf21fgeeddhefb27cheegab16ddca30caceedg5agcad8hcgab40acga12a49a
+aux: -
+solve: S1e41c10e20c43f21f42g2e15e4d44d19h6e33f9b27c14h28e45e13g32a3b16d11d29c18a30c31a38c39e47e34d46g5a37g22c26a23d8h35c7g36a25b40a48c24g17a12a49a
+text:
+  S I E   S I E I SW  SWI W   
+   1      10  20      21      
+  
+  S   S   SE  SE  NW  S   SW  
+                              
+  
+  NE  E I NW  S   S   W   N   
+      27                      
+  
+  NE  SEI SE  E   N   E I N   
+      16              30      
+  
+  E   S   S   SE  W   N I W   
+                       5      
+  
+  E   N   SE  NWI E   W   N   
+               8              
+  
+  NE  N I E   W   N   N I N I 
+      40              12  49  
+  
+7x7c#5
+desc: 1ddfecgecd35g5ffcge20cbcb31f48ebc33gdg26ageec19hgfaba45aa14ge23acbhbgh49a
+aux: -
+solve: S1d11d40f16e38c39g22e4c36d35g5f29f27c28g41e20c37b30c21b31f48e34b25c33g17d32g26a24g6e43e46c19h18g12f47a42b10a45a15a14g2e23a7c44b9h13b8g3h49a
+text:
+  SEI SE  SW  S   E   W   S   
+   1                          
+  
+  E   SE  W I SWI SW  E   W   
+          35   5              
+  
+  S   E I NE  E   NE  SWI S I 
+      20              31  48  
+  
+  NE  E   W I SE  W   N I W   
+          33          26      
+  
+  S   S   E   NWI W   SW  N   
+              19              
+  
+  NE  N   N I N   W I S   N I 
+          45      14      23  
+  
+  E   NE  NW  NE  W   NW  N I 
+                          49  
+  
+7x7c#6
+desc: 1c22d28ee46ee21g18eddee4gg19daa6c7gggedcfafgeabcdhaadhc33gaacb12hag17h49a
+aux: -
+solve: S1c22d28e42e46e2e21g18e9d5d40e47e4g39g19d8a27a6c7g26g25g15e36d29c10f45a31f30g13e35a20b43c48d44h24a14a11d34h32c33g3a23a16c38b12h41a37g17h49a
+text:
+  E I SEI S I S   S I S   W I 
+   1  22  28      46      21  
+  
+  S I SE  SE  S   S   W I W   
+  18                   4      
+  
+  SEI N   N   E I W I W   W   
+  19           6   7          
+  
+  S   SE  E   SW  N   SW  W   
+                              
+  
+  S   N   NE  E   SE  NW  N   
+                              
+  
+  N   SE  NW  E   W I N   N   
+                  33          
+  
+  E   NE  NWI N   W   NWI N I 
+          12          17  49  
+  
+7x7c#7
+desc: 1dcefdfeeachf15aaaageeefcd35cgcb11ebbbbahgcadd31gagaaa20g7ch49a
+aux: -
+solve: S1d24c45e25f14d16f48e41e23a46c44h34f15a47a40a22a39g5e30e3e37f26c28d35c27g10c36b11e43b33b29b9b13a4h12g17c32a19d6d31g2a18g42a21a38a20g7c8h49a
+text:
+  SEI E   S   SW  SE  SW  S   
+   1                          
+  
+  S   N   E   NW  SW  N I N   
+                      15      
+  
+  N   N   W   S   S   S   SW  
+                              
+  
+  E   SE  E I W   E   NE  S I 
+          35              11  
+  
+  NE  NE  NE  NE  N   NW  W   
+                              
+  
+  E   N   SE  SE  W I N   W   
+                  31          
+  
+  N   N   N   W I E I NW  N I 
+              20   7      49  
+  
+7x7c#8
+desc: 1cff33cef45fcdecefheeacehfccebfd23eea46c41ghehcg39behda20acba28hh49a
+aux: -
+solve: S1c2f17f33c34e26f45f3c43d38e4c27e5f25h18e9e37a31c35e32h14f21c22c12e44b40f15d23e19e42a46c41g36h47e16h7c6g39b29e8h48d24a20a10c13b30a28h11h49a
+text:
+  E I SW  SW  E I S   SW  SWI 
+   1          33          45  
+  
+  E   SE  S   E   S   SW  NW  
+                              
+  
+  S   S   N   E   S   NW  SW  
+                              
+  
+  E   E   S   NE  SW  SE  S I 
+                          23  
+  
+  S   N   E I W I NW  S   NW  
+          46  41              
+  
+  E   W   NEI S   NW  SE  N   
+          39                  
+  
+  N I E   NE  N   NWI NW  N I 
+  20              28      49  
+  
+7x7c#9
+desc: 1cddfffeca38ce44aggdeeg12d21cf14c27bedbgfc31bbfgaabbg47c19bgecaag35ch49a
+aux: -
+solve: S1c41d11d2f45f32f5e37c40a38c46e44a39g43g34d3e28e33g12d21c22f14c27b15e17d42b13g7f24c31b16b25f23g20a6a30b4b29g47c19b18g48e9c26a10a8g35c36h49a
+text:
+  E I SE  SE  SW  SW  SW  S   
+   1                          
+  
+  E   N   E I S   N I W   W   
+          38      44          
+  
+  SE  S   S   W   SEI E I SW  
+                  12  21      
+  
+  E I NEI S   SE  NE  W   SW  
+  14  27                      
+  
+  E   NEI NE  SW  W   N   N   
+      31                      
+  
+  NE  NE  W   E I NEI W   S   
+              47  19          
+  
+  E   N   N   W   E I NW  N I 
+                  35      49

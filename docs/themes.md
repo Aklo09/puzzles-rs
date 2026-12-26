@@ -57,7 +57,9 @@ not transparent) or three numbers from 0 to 1 (`[0.85, 0.87, 0.29]`).
   to every game whose palette uses that role.
 - **`[series]`** sets colour lists: `pieces` (Guess's pegs, Flood's
   and Same Game's squares, and later Map's regions), `numbers`, `binary`
-  (Unruly's white and black squares) and `chains`.
+  (Unruly's white and black squares) and `chains` (Signpost's squares: the
+  first colour is for squares with a number, the other 15 for chains without
+  one).
 - **`[game.<game>]`** sets a game's own colours: the ones marked "its
   own" in the tables below. For Mosaic these are `unmarked`, `blank`,
   `text_on_unmarked`, `text_on_blank` and `text_on_marked`. Themes that
@@ -88,8 +90,9 @@ or a game's own colour), it doesn't use it as it is: it mirrors its
 lightness around the background, keeping its hue, so a light grey on a
 light background becomes a dark grey on a dark one. Colours computed
 from others (the "×", "mixed" and "bevel" rows below) are computed as in
-the light theme and mirrored too. Series and anything the dark theme
-sets itself are used as written. Dark, for example, extends Light and
+the light theme and mirrored too, except mixes with a series colour,
+which use the dark theme's own colours. Series and anything the dark
+theme sets itself are used as written. Dark, for example, extends Light and
 sets every role and series itself.
 
 ## Each game's colours
@@ -348,6 +351,92 @@ square is black, and `cursor_error` if it is black and breaks a rule.
 | `cursor` | its own, under `[game.samegame]` |
 | `cursor_empty` | its own, under `[game.samegame]` |
 | `cursor_selected` | its own, under `[game.samegame]` |
+
+### Signpost
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `highlight` | role `highlight` |
+| `lowlight` | role `lowlight` |
+| `grid` | role `grid` |
+| `cursor` | role `cursor` |
+| `error` | role `error` |
+| `drag_origin` | its own, under `[game.signpost]` |
+| `arrow` | role `ink` |
+| `dim_arrow` | `background` mixed with `arrow` (0.1) |
+| `number` | role `ink` |
+| `given` | its own, under `[game.signpost]` |
+| `linked_given` | `square0` mixed with `given` (0.3) |
+| `square0` | series `chains`, colour 1 |
+| `square1` | series `chains`, colour 2 |
+| `square2` | series `chains`, colour 3 |
+| `square3` | series `chains`, colour 4 |
+| `square4` | series `chains`, colour 5 |
+| `square5` | series `chains`, colour 6 |
+| `square6` | series `chains`, colour 7 |
+| `square7` | series `chains`, colour 8 |
+| `square8` | series `chains`, colour 9 |
+| `square9` | series `chains`, colour 10 |
+| `square10` | series `chains`, colour 11 |
+| `square11` | series `chains`, colour 12 |
+| `square12` | series `chains`, colour 13 |
+| `square13` | series `chains`, colour 14 |
+| `square14` | series `chains`, colour 15 |
+| `square15` | series `chains`, colour 16 |
+| `linked0` | `square0` mixed with `number` (0.3) |
+| `linked1` | `square1` mixed with `number` (0.3) |
+| `linked2` | `square2` mixed with `number` (0.3) |
+| `linked3` | `square3` mixed with `number` (0.3) |
+| `linked4` | `square4` mixed with `number` (0.3) |
+| `linked5` | `square5` mixed with `number` (0.3) |
+| `linked6` | `square6` mixed with `number` (0.3) |
+| `linked7` | `square7` mixed with `number` (0.3) |
+| `linked8` | `square8` mixed with `number` (0.3) |
+| `linked9` | `square9` mixed with `number` (0.3) |
+| `linked10` | `square10` mixed with `number` (0.3) |
+| `linked11` | `square11` mixed with `number` (0.3) |
+| `linked12` | `square12` mixed with `number` (0.3) |
+| `linked13` | `square13` mixed with `number` (0.3) |
+| `linked14` | `square14` mixed with `number` (0.3) |
+| `linked15` | `square15` mixed with `number` (0.3) |
+| `dim0` | `square0` mixed with `number` (0.1) |
+| `dim1` | `square1` mixed with `number` (0.1) |
+| `dim2` | `square2` mixed with `number` (0.1) |
+| `dim3` | `square3` mixed with `number` (0.1) |
+| `dim4` | `square4` mixed with `number` (0.1) |
+| `dim5` | `square5` mixed with `number` (0.1) |
+| `dim6` | `square6` mixed with `number` (0.1) |
+| `dim7` | `square7` mixed with `number` (0.1) |
+| `dim8` | `square8` mixed with `number` (0.1) |
+| `dim9` | `square9` mixed with `number` (0.1) |
+| `dim10` | `square10` mixed with `number` (0.1) |
+| `dim11` | `square11` mixed with `number` (0.1) |
+| `dim12` | `square12` mixed with `number` (0.1) |
+| `dim13` | `square13` mixed with `number` (0.1) |
+| `dim14` | `square14` mixed with `number` (0.1) |
+| `dim15` | `square15` mixed with `number` (0.1) |
+| `dim_square0` | `background` mixed with `square0` (0.5) |
+| `dim_square1` | `background` mixed with `square1` (0.5) |
+| `dim_square2` | `background` mixed with `square2` (0.5) |
+| `dim_square3` | `background` mixed with `square3` (0.5) |
+| `dim_square4` | `background` mixed with `square4` (0.5) |
+| `dim_square5` | `background` mixed with `square5` (0.5) |
+| `dim_square6` | `background` mixed with `square6` (0.5) |
+| `dim_square7` | `background` mixed with `square7` (0.5) |
+| `dim_square8` | `background` mixed with `square8` (0.5) |
+| `dim_square9` | `background` mixed with `square9` (0.5) |
+| `dim_square10` | `background` mixed with `square10` (0.5) |
+| `dim_square11` | `background` mixed with `square11` (0.5) |
+| `dim_square12` | `background` mixed with `square12` (0.5) |
+| `dim_square13` | `background` mixed with `square13` (0.5) |
+| `dim_square14` | `background` mixed with `square14` (0.5) |
+| `dim_square15` | `background` mixed with `square15` (0.5) |
+
+`given` is for the puzzle's own numbers, and `drag_origin` for the arrow of
+the square a drag starts from. The `linked` colours are for arrows and
+numbers that need no more links, and the `dim` ones for squares that a drag
+can't end on. `highlight` and `lowlight` aren't used.
 
 ### Sixteen
 

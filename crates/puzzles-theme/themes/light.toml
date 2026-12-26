@@ -28,6 +28,9 @@ filled = "#27272a"
 pieces = ["#e15759", "#f2cf4a", "#59a14f", "#4e79a7", "#f28e2b", "#9d6bb5", "#9c755f", "#7ec8e3", "#a6dba0", "#f5a3c7"]
 # Unruly's squares: 0 white, 1 black.
 binary = ["#ffffff", "#27272a"]
+# Signpost's squares: 0 for real numbers, then its chains, about in Classic's
+# order. Dark text is readable on all of them.
+chains = ["#ffffff", "#fbc4ab", "#b5e8b0", "#a5ece0", "#d1bff4", "#fcd08a", "#b4dcfb", "#f7f08a", "#f5c6dc", "#dcd3a8", "#9fd3c0", "#b2c8ea", "#e4c0ac", "#d6cbb8", "#d7e79a", "#e3bdf0"]
 
 [ui]
 accent = "#2563eb"
@@ -130,6 +133,14 @@ selected = "#18181b"
 cursor = "#18181b"
 cursor_empty = "#18181b"
 cursor_selected = "#ffffff"
+
+# Signpost: the numbers of the puzzle are blue, as in Classic.
+[game.signpost]
+given = "#2563eb"
+drag_origin = "#16a34a"
+
+[game.signpost.overrides]
+linked_given = "#9bb8f8"
 
 # Sixteen: the number on the tile under the cursor, which is filled with
 # `cursor`.

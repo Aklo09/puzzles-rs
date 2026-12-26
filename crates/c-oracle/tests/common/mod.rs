@@ -119,6 +119,8 @@ pub struct Pair<G: Game> {
     /// Whether to compare a button's label: always, unless a test narrows
     /// it because C crashes on some.
     pub labels: fn(&G::Ui, Button) -> bool,
+    /// Whether to compare the text format.
+    text: bool,
 }
 
 impl<G: Game> Pair<G> {
@@ -143,6 +145,28 @@ impl<G: Game> Pair<G> {
         tilesize: i32,
         c_colours: &'static [usize],
     ) -> Result<Self, TestCaseError> {
+        Self::start(game, params, desc, tilesize, c_colours, true)
+    }
+
+    /// As [`new`](Self::new), but never asks for the text format, for
+    /// parameters with which C writes it wrong or outside its buffer.
+    pub fn without_text(
+        game: CGame,
+        params: &G::Params,
+        desc: &str,
+        tilesize: i32,
+    ) -> Result<Self, TestCaseError> {
+        Self::start(game, params, desc, tilesize, &[], false)
+    }
+
+    fn start(
+        game: CGame,
+        params: &G::Params,
+        desc: &str,
+        tilesize: i32,
+        c_colours: &'static [usize],
+        text: bool,
+    ) -> Result<Self, TestCaseError> {
         let encoded = G::encode_params(params, true);
         let mut rust = RustSession::new(params, desc, tilesize);
         rust.c_colours = c_colours;
@@ -152,6 +176,7 @@ impl<G: Game> Pair<G> {
             tilesize,
             animates: |_| true,
             labels: |_, _| true,
+            text,
         };
         prop_assert_eq!(
             G::compute_size(params, tilesize, &pair.rust.ui),
@@ -296,10 +321,12 @@ impl<G: Game> Pair<G> {
 
     fn compare_state(&mut self) -> Result<(), TestCaseError> {
         let params = &self.rust.params;
-        let rust_text = G::can_format_as_text_now(params)
-            .then(|| G::text_format(&self.rust.cur))
-            .flatten();
-        prop_assert_eq!(rust_text, self.c.text_format(), "text_format");
+        if self.text {
+            let rust_text = G::can_format_as_text_now(params)
+                .then(|| G::text_format(&self.rust.cur))
+                .flatten();
+            prop_assert_eq!(rust_text, self.c.text_format(), "text_format");
+        }
         prop_assert_eq!(status_code(G::status(&self.rust.cur)), self.c.status());
         let cursor = G::cursor_location(&self.rust.ui, &self.rust.ds, &self.rust.cur, params)
             .map(|r| (r.x, r.y, r.w, r.h));

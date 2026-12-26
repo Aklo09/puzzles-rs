@@ -11,11 +11,12 @@
 //! (themes decision): roles and `Specific` values found in the light
 //! theme, and every `Derived` entry (computed as in the light theme), are
 //! mirrored around the background in `OKLab` ([`Mirror`]). Its own values
-//! and overrides, and all series, are used as they are.
+//! and overrides, and all series, are used as they are, and so is a mix with
+//! a series colour, which lies between two colours of the dark theme.
 
 use std::collections::BTreeMap;
 
-use puzzles_core::palette::{ColourSpec, DeriveOp, PaletteEntry, Role, Series};
+use puzzles_core::palette::{ColourRef, ColourSpec, DeriveOp, PaletteEntry, Role, Series};
 
 use crate::adapt::Mirror;
 use crate::colour::{Rgb, bevel, mix};
@@ -285,7 +286,9 @@ impl<'a> Resolver<'a> {
                 self.adapted(index, c)
             }
             (None, ColourSpec::Derived { base, op }) => {
-                if let (Some((_, mirror)), Some(light)) = (self.adapt, light) {
+                if let (Some((_, mirror)), Some(light)) = (self.adapt, light)
+                    && !self.is_series_mix(base, op)
+                {
                     // As in the light parent, then mirrored.
                     let mut light_state = State {
                         done: std::mem::take(&mut state.light_done),
@@ -311,6 +314,15 @@ impl<'a> Resolver<'a> {
         visiting.pop();
         state.done[i] = Some(colour);
         Ok(colour)
+    }
+
+    /// Whether an entry mixes two colours of which one is of a series.
+    fn is_series_mix(&self, base: ColourRef, op: DeriveOp) -> bool {
+        let is_series = |ColourRef(i): ColourRef| {
+            let spec = self.palette.get(i).map(|entry| entry.spec);
+            matches!(spec, Some(ColourSpec::Series(..)))
+        };
+        matches!(op, DeriveOp::Mix { with, .. } if is_series(base) || is_series(with))
     }
 
     fn find_role(&self, role: Role) -> Result<(usize, Rgb), ResolveError> {

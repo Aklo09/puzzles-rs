@@ -28,6 +28,8 @@ pieces = ["#ef6b6d", "#f2d058", "#6cbf61", "#6f9bd1", "#f59a45", "#b58bcb", "#b0
 # Unruly's squares stay white (0) and black (1), as on paper; black is
 # darker than the background so it stands apart from it.
 binary = ["#d4d4d8", "#09090b"]
+# Signpost's squares: Light's hues, dark enough for light text.
+chains = ["#3f3f46", "#7c3a24", "#295d2e", "#145d52", "#55389a", "#76470e", "#1e5484", "#5b5210", "#7d2f55", "#5a5232", "#2b5b4c", "#3b4a80", "#6e4433", "#544b40", "#485918", "#6b3380"]
 
 [ui]
 accent = "#60a5fa"
@@ -151,6 +153,14 @@ selected = "#fafafa"
 cursor = "#09090b"
 cursor_empty = "#a1a1aa"
 cursor_selected = "#09090b"
+
+# Signpost: as in Light, on dark squares.
+[game.signpost]
+given = "#93c5fd"
+drag_origin = "#4ade80"
+
+[game.signpost.overrides]
+linked_given = "#6485b0"
 
 # Sixteen: dark on the light cursor colour.
 [game.sixteen]

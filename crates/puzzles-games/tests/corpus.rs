@@ -142,6 +142,12 @@ fn samegame() {
     insta::assert_snapshot!("samegame", corpus::<puzzles_games::samegame::SameGame>());
 }
 
+#[cfg(feature = "signpost")]
+#[test]
+fn signpost() {
+    insta::assert_snapshot!("signpost", corpus::<puzzles_games::signpost::Signpost>());
+}
+
 #[cfg(feature = "sixteen")]
 #[test]
 fn sixteen() {

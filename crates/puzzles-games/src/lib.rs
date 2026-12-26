@@ -40,6 +40,8 @@ pub mod pegs;
 pub mod range;
 #[cfg(feature = "samegame")]
 pub mod samegame;
+#[cfg(feature = "signpost")]
+pub mod signpost;
 #[cfg(feature = "sixteen")]
 pub mod sixteen;
 #[cfg(feature = "slant")]
@@ -167,6 +169,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<samegame::SameGame>(
         "Block-clearing puzzle",
         "Clear the grid by removing touching groups of the same colour squares.",
+    ),
+    #[cfg(feature = "signpost")]
+    GameInfo::of::<signpost::Signpost>(
+        "Square-connecting puzzle",
+        "Connect the squares into a path following the arrows.",
     ),
     #[cfg(feature = "sixteen")]
     GameInfo::of::<sixteen::Sixteen>(
