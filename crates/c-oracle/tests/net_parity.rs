@@ -32,6 +32,7 @@
 mod common;
 
 use std::fmt::Write as _;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use c_oracle::{CGame, CMidend};
 use c_oracle::{CMoveResult, CSession};
@@ -438,6 +439,31 @@ proptest! {
             prop_assert_eq!(String::from_utf8_lossy(&saved), String::from_utf8_lossy(&c_saved));
         }
     }
+}
+
+/// C's Net asks for a random seed whenever a game starts. The harness must not
+/// give it that of a mid-end another test is making at the same time.
+#[test]
+fn seeds_of_other_threads_dont_reach_c() {
+    let jumbled = || {
+        let mut c = CMidend::new(CGame::net(), b"", true);
+        c.game_id("4x3b1#c").expect("a valid ID");
+        c.new_game();
+        c.process_key(0, 0, i32::from(b'j'));
+        c.serialise()
+    };
+    let expected = jumbled();
+    let done = AtomicBool::new(false);
+    std::thread::scope(|scope| {
+        scope.spawn(|| {
+            while !done.load(Ordering::Relaxed) {
+                drop(CMidend::new(CGame::net(), b"other", true));
+            }
+        });
+        let same = (0..2000).all(|_| jumbled() == expected);
+        done.store(true, Ordering::Relaxed);
+        assert!(same, "a jumble took another mid-end's seed");
+    });
 }
 
 /// The scroll position and the source come back from a save file, unless
