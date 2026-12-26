@@ -156,6 +156,16 @@ fn ported() -> Vec<Ported> {
             )
         },
         Ported {
+            c_colours: &[0, 1, 2, 3, 1, 1, 1, 3, 1, 2],
+            // Range's black squares, numbers, dots, flash and cursor (also
+            // in range_parity.rs).
+            ..game(
+                puzzles_games::range::Range::NAME,
+                puzzles_games::range::Range::PALETTE,
+                CGame::range(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 12, 12, 13],
             // Same Game's cursor on each kind of square (also in
             // samegame_parity.rs).

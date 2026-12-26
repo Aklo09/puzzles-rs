@@ -124,6 +124,12 @@ fn pegs() {
     insta::assert_snapshot!("pegs", corpus::<puzzles_games::pegs::Pegs>());
 }
 
+#[cfg(feature = "range")]
+#[test]
+fn range() {
+    insta::assert_snapshot!("range", corpus::<puzzles_games::range::Range>());
+}
+
 #[cfg(feature = "samegame")]
 #[test]
 fn samegame() {

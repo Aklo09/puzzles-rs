@@ -119,6 +119,11 @@ fn pegs_corpus_is_cs() {
 }
 
 #[test]
+fn range_corpus_is_cs() {
+    check("range", CGame::range());
+}
+
+#[test]
 fn samegame_corpus_is_cs() {
     check("samegame", CGame::samegame());
 }

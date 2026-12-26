@@ -5,7 +5,7 @@
 //!   redraw, save): the same bytes or the same error, for upstream's
 //!   saves (`blackbox.sav`, `cube.sav`, `fifteen.sav`, `flip.sav`, `flood.sav`,
 //!   `guess.sav`, `inertia.sav`, `mosaic.sav`, `net.sav`, `netslide.sav`,
-//!   `pegs.sav`, `samegame.sav`, `sixteen.sav`, `slant.sav`, `twiddle.sav`,
+//!   `pegs.sav`, `range.sav`, `samegame.sav`, `sixteen.sav`, `slant.sav`, `twiddle.sav`,
 //!   `unruly.sav`), files saved by C after random play, and damaged copies.
 //! * `generate` against C's mid-end generating from the same seed IDs,
 //!   non-interactively as C's batch mode does.
@@ -31,6 +31,7 @@ fn c_fuzzpuzz(data: &[u8]) -> Result<Vec<u8>, String> {
         "Net" => CGame::net(),
         "Netslide" => CGame::netslide(),
         "Pegs" => CGame::pegs(),
+        "Range" => CGame::range(),
         "Same Game" => CGame::samegame(),
         "Sixteen" => CGame::sixteen(),
         "Slant" => CGame::slant(),
@@ -51,9 +52,10 @@ fn rust(data: &[u8]) -> Result<Vec<u8>, String> {
 
 /// Upstream's save files (its icon sources) for the ported games: the
 /// same output as `fuzzpuzz`, which is the file itself (line ends aside)
-/// but for `mosaic.sav`. That file comes from an older Mosaic: C reads
-/// its parameters `8x8a0h1` as `8x8` and writes them so, and drops its
-/// `TIME` line, since Mosaic has no timer now.
+/// but for two from older versions of their games. C reads the parameters
+/// `8x8a0h1` in `mosaic.sav` as `8x8` and writes them so, and drops the
+/// `TIME` line there, since Mosaic has no timer now, and the `UI` line in
+/// `range.sav`, since Range saves nothing about its UI now.
 #[test]
 fn upstream_saves_round_trip_like_fuzzpuzz() {
     let dir =
@@ -70,6 +72,7 @@ fn upstream_saves_round_trip_like_fuzzpuzz() {
         "net.sav",
         "netslide.sav",
         "pegs.sav",
+        "range.sav",
         "samegame.sav",
         "sixteen.sav",
         "slant.sav",
@@ -84,6 +87,9 @@ fn upstream_saves_round_trip_like_fuzzpuzz() {
             lf = lf
                 .replace(":7:8x8a0h1\n", ":3:8x8\n")
                 .replace("TIME    :7:214.795\n", "");
+        }
+        if name == "range.sav" {
+            lf = lf.replace("UI      :1:0\n", "");
         }
         assert_eq!(out.map(|o| String::from_utf8(o).unwrap()), Ok(lf), "{name}");
     }

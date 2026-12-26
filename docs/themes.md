@@ -292,6 +292,24 @@ the rolling solid.
 | `hole` | role `lowlight` |
 | `cursor_hole` | its own, under `[game.pegs]` |
 
+### Range
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `grid` | role `grid` |
+| `error` | role `error` |
+| `cursor` | its own, under `[game.range]` |
+| `black` | role `filled` |
+| `ink` | role `ink` |
+| `dot` | role `ink` |
+| `flash` | its own, under `[game.range]` |
+| `cursor_black` | its own, under `[game.range]` |
+| `cursor_error` | its own, under `[game.range]` |
+
+`cursor` fills the square under the cursor, `cursor_black` does if that
+square is black, and `cursor_error` if it is black and breaks a rule.
+
 ### Same Game
 
 | Colour | Default |

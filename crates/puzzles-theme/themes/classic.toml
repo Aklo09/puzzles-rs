@@ -133,6 +133,12 @@ peg = [0.0, 0.0, 1.0]
 [game.pegs.overrides]
 background = [0.8333334, 0.8333334, 0.8333334]
 
+[game.range]
+cursor = [0.7333333, 0.7333333, 0.7333333]
+cursor_black = [0.0, 0.0, 0.0]
+cursor_error = [1.0, 0.0, 0.0]
+flash = [0.7333333, 0.7333333, 0.7333333]
+
 [game.samegame]
 cursor = [1.0, 1.0, 1.0]
 cursor_empty = [1.0, 1.0, 1.0]

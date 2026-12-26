@@ -23,6 +23,7 @@
     feature = "net",
     feature = "netslide",
     feature = "pegs",
+    feature = "range",
     feature = "samegame",
     feature = "sixteen",
     feature = "slant",
@@ -36,6 +37,7 @@ use puzzles_canvas::Canvas;
 use puzzles_canvas::tiny_skia::Pixmap;
 use puzzles_core::button::{Button, CursorKey, Modifiers, MouseAction, MouseButton};
 use puzzles_core::erased::Puzzle;
+use puzzles_core::game::GameStatus;
 use puzzles_core::midend::MidendOptions;
 use puzzles_theme::{ThemeSet, game_key};
 
@@ -825,6 +827,142 @@ fn pegs_cursor() {
     }
 }
 
+/// The start of a puzzle, some squares coloured and upstream's icon.
+#[test]
+fn range() {
+    let mut scene = Scene::id("Range", "9x6#1");
+    check("range-start", &scene.canvas);
+    // Hints, which are black squares and dots.
+    for _ in 0..12 {
+        scene.press(0, 0, Button::key('h'));
+    }
+    check("range-after-move", &scene.canvas);
+    check("range-icon", &Scene::icon("Range", 1.0).canvas);
+}
+
+/// Black squares that touch, numbers that see too much and too little, a
+/// part cut off, and the cursor on every kind of square. At 128 pixels a
+/// tile, lines are wider than C's.
+#[test]
+fn range_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale, tilesize) in [("", 1.0, 32), ("large-", 4.0, 128)] {
+            let setup = |p: &mut dyn Puzzle| {
+                p.game_id("6x4:a7g2g5f").expect("a valid ID");
+                p.new_game();
+            };
+            let mut scene = Scene::new_in(theme, "Range", setup, scale);
+            assert_eq!(scene.puzzle.tilesize(), tilesize);
+            for (y, row) in ["  .#  ", ".## .#", "# ..  ", "     #"].iter().enumerate() {
+                for (x, c) in row.chars().enumerate() {
+                    let at = |n: usize| tilesize * n as i32 + tilesize;
+                    let button = match c {
+                        '#' => MouseButton::Left,
+                        '.' => MouseButton::Right,
+                        _ => continue,
+                    };
+                    scene.press(at(x), at(y), Button::mouse(button, MouseAction::Press));
+                }
+            }
+            check(&format!("range-{size}marks-{theme}"), &scene.canvas);
+            // The last click left the cursor in the bottom right corner.
+            for (key, on) in [
+                (CursorKey::Up, "black"),
+                (CursorKey::Up, "number"),
+                (CursorKey::Left, "empty"),
+                (CursorKey::Up, "dot"),
+                (CursorKey::Left, "wrong-number"),
+                (CursorKey::Left, "wrong-black"),
+            ] {
+                scene.press(0, 0, Button::cursor(key));
+                check(&format!("range-{size}cursor-{on}-{theme}"), &scene.canvas);
+            }
+        }
+    }
+}
+
+/// A plain and a dark frame of the flash.
+#[test]
+fn range_flash() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("5x4#1").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Range", setup, 1.0);
+        // Hints up to the one that wins.
+        while scene.puzzle.status() == GameStatus::Ongoing {
+            scene.puzzle.stop_anim();
+            scene.puzzle.process_key(0, 0, Button::key('h'));
+        }
+        for frame in ["won", "flash"] {
+            scene.puzzle.redraw(&mut scene.canvas);
+            check(&format!("range-{frame}-{theme}"), &scene.canvas);
+            scene.puzzle.timer(0.2);
+        }
+    }
+}
+
+/// Drawing only what changed leaves the picture that drawing everything
+/// gives: nothing of an error, the cursor or the flash stays behind.
+#[test]
+fn range_leaves_nothing_behind() {
+    // 32, 64, 144 and 240 pixels a tile.
+    for (theme, scale) in ["classic", "light", "dark"]
+        .into_iter()
+        .flat_map(|theme| [1.0, 2.0, 4.5, 7.5].map(|scale| (theme, scale)))
+    {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("4x3#3").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Range", setup, scale);
+        let script = [
+            Button::cursor(CursorKey::Right),
+            Button::cursor(CursorKey::Select),
+            Button::cursor(CursorKey::Down),
+            Button::cursor(CursorKey::Select),
+            Button::cursor(CursorKey::Right),
+            Button::cursor(CursorKey::Select),
+            Button::cursor(CursorKey::Select2),
+            Button::cursor(CursorKey::Down).with(Modifiers::SHIFT),
+            Button::cursor(CursorKey::Left).with(Modifiers::SHIFT),
+            Button::cursor(CursorKey::Select),
+            Button::key('u'),
+            Button::cursor(CursorKey::Up),
+            Button::cursor(CursorKey::Up),
+            Button::cursor(CursorKey::Left),
+        ];
+        for (i, button) in script.into_iter().cycle().take(40).enumerate() {
+            if i == 38 {
+                scene.puzzle.solve().expect("a solution");
+            }
+            scene.press(0, 0, button);
+
+            let colours = ThemeSet::builtin()
+                .resolve(theme, "Range", scene.puzzle.palette())
+                .expect("built-in themes cover every game");
+            let (w, h) = (scene.canvas.width(), scene.canvas.height());
+            let mut fresh = Canvas::new(w, h, &colours).expect("a size");
+            scene.puzzle.force_redraw();
+            scene.puzzle.redraw(&mut fresh);
+            // At 32 pixels, the lines are C's polygons, whose anti-aliased
+            // corners get stronger when drawn again. Leave those out.
+            let near_line = |v: usize| scale < 1.5 && (v + 17) % 32 <= 2;
+            let is_corner = |i: usize| near_line(i % w as usize) && near_line(i / w as usize);
+            let same = scene
+                .canvas
+                .pixmap()
+                .pixels()
+                .iter()
+                .zip(fresh.pixmap().pixels())
+                .enumerate()
+                .all(|(i, (a, b))| a == b || is_corner(i));
+            assert!(same, "{theme}, step {i} at scale {scale}");
+        }
+    }
+}
+
 #[test]
 fn samegame() {
     let mut scene = Scene::id("Same Game", "7x5c4s2#1");
@@ -1106,6 +1244,7 @@ fn themes() {
             "Net",
             "Netslide",
             "Pegs",
+            "Range",
             "Same Game",
             "Sixteen",
             "Slant",
