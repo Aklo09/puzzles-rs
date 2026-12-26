@@ -56,7 +56,7 @@ not transparent) or three numbers from 0 to 1 (`[0.85, 0.87, 0.29]`).
   `selected`, `faint` and `filled` (shaded, "black" squares). They apply
   to every game whose palette uses that role.
 - **`[series]`** sets colour lists: `pieces` (Guess's pegs, Flood's
-  and Same Game's squares, and later Map's regions), `numbers`, `binary`
+  and Same Game's squares, and Map's regions), `numbers`, `binary`
   (Unruly's white and black squares) and `chains` (Signpost's squares: the
   first colour is for squares with a number, the other 15 for chains without
   one).
@@ -243,6 +243,28 @@ the outline in the square under the cursor.
 
 `outline` is for the ball, the gems and the arrow that shows a solution;
 `stop` is for the circles that hold the ball.
+
+### Map
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `grid` | its own, under `[game.map]` |
+| `colour0` | series `pieces`, colour 1 |
+| `colour1` | series `pieces`, colour 2 |
+| `colour2` | series `pieces`, colour 3 |
+| `colour3` | series `pieces`, colour 4 |
+| `error` | its own, under `[game.map]` |
+| `error_text` | its own, under `[game.map]` |
+| `number` | role `ink` |
+| `coloured_number` | its own, under `[game.map]` |
+| `cursor` | role `cursor` |
+| `coloured_cursor` | its own, under `[game.map]` |
+| `coloured_grid` | its own, under `[game.map]` |
+
+The colours that start with `coloured_` are for drawing on or next to coloured
+regions, and the others for regions without a colour. `error` can be on a
+region of any colour, also on a red one.
 
 ### Mosaic
 

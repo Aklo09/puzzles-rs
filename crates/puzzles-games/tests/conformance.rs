@@ -184,6 +184,12 @@ fn inertia() {
     check::<puzzles_games::inertia::Inertia>();
 }
 
+#[cfg(feature = "map")]
+#[test]
+fn map() {
+    check::<puzzles_games::map::Map>();
+}
+
 #[cfg(feature = "mosaic")]
 #[test]
 fn mosaic() {

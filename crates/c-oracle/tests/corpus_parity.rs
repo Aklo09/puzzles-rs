@@ -104,6 +104,11 @@ fn inertia_corpus_is_cs() {
 }
 
 #[test]
+fn map_corpus_is_cs() {
+    check("map", CGame::map());
+}
+
+#[test]
 fn mosaic_corpus_is_cs() {
     check("mosaic", CGame::mosaic());
 }

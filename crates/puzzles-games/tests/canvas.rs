@@ -20,6 +20,7 @@
     feature = "flood",
     feature = "guess",
     feature = "inertia",
+    feature = "map",
     feature = "mosaic",
     feature = "net",
     feature = "netslide",
@@ -680,6 +681,103 @@ fn inertia_looks() {
         scene.puzzle.timer(0.25);
         scene.puzzle.redraw(&mut scene.canvas);
         check(&format!("inertia-won-{theme}"), &scene.canvas);
+    }
+}
+
+/// 14 regions, of which 3, 4, 6, 10 and 11 have no colour.
+const MAP: &str = "9x7n14:bcaacacabbagbbafbacaacbbbcaaidaaaaaaacaaaabbfbaaaacaaab,231b2a312b00";
+
+fn map_scene(theme: &str, scale: f64) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id(MAP).expect("a valid ID");
+        p.new_game();
+    };
+    Scene::new_in(theme, "Map", setup, scale)
+}
+
+/// Drags from a square to another, but doesn't drop yet.
+fn map_drag(scene: &mut Scene, from: (i32, i32), to: (i32, i32), button: MouseButton) {
+    for (at, action) in [(from, MouseAction::Press), (to, MouseAction::Drag)] {
+        map_mouse(scene, at, Button::mouse(button, action));
+    }
+}
+
+fn map_drop(scene: &mut Scene, from: (i32, i32), to: (i32, i32), button: MouseButton) {
+    map_drag(scene, from, to, button);
+    map_mouse(scene, to, Button::mouse(button, MouseAction::Release));
+}
+
+fn map_mouse(scene: &mut Scene, (x, y): (i32, i32), button: Button) {
+    let tilesize = scene.puzzle.tilesize();
+    let pixel = |square: i32| tilesize * (square + 1) + tilesize / 2;
+    scene.press(pixel(x), pixel(y), button);
+}
+
+/// A square in a region of each colour, from 0 to 3.
+const MAP_COLOURED: [(i32, i32); 4] = [(8, 6), (8, 3), (8, 0), (0, 3)];
+
+#[test]
+fn map() {
+    let mut scene = map_scene("classic", 1.0);
+    check("map-start", &scene.canvas);
+    map_drop(&mut scene, MAP_COLOURED[1], (4, 0), MouseButton::Left);
+    map_drop(&mut scene, MAP_COLOURED[2], (5, 3), MouseButton::Right);
+    check("map-after-move", &scene.canvas);
+    check("map-icon", &Scene::icon("Map", 1.0).canvas);
+    // At 150 pixels a tile, lines are four pixels wide, and the halves of
+    // divided squares must still fill them.
+    check("map-huge", &map_scene("classic", 7.5).canvas);
+}
+
+/// Errors on every colour, with the regions' numbers. At 60 pixels a tile, lines
+/// are wider than C's, here and in `map_looks`.
+#[test]
+fn map_errors() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 3.0)] {
+            let mut scene = map_scene(theme, scale);
+            for (from, to) in MAP_COLOURED
+                .into_iter()
+                .zip([(4, 5), (5, 2), (4, 0), (2, 1)])
+            {
+                map_drop(&mut scene, from, to, MouseButton::Left);
+            }
+            scene.press(0, 0, Button::new(ButtonKind::Key('l')));
+            check(&format!("map-{size}errors-{theme}"), &scene.canvas);
+        }
+    }
+}
+
+/// Marks of every colour, drags of a colour and of marks, and the cursor on a
+/// region with and without a colour.
+#[test]
+fn map_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 3.0)] {
+            let name = |look: &str| format!("map-{size}{look}-{theme}");
+            let mut scene = map_scene(theme, scale);
+            for (i, from) in MAP_COLOURED.into_iter().enumerate() {
+                map_drop(&mut scene, from, (4, 5), MouseButton::Right);
+                if i % 2 == 0 {
+                    map_drop(&mut scene, from, (4, 0), MouseButton::Right);
+                }
+            }
+            map_drag(&mut scene, MAP_COLOURED[0], (5, 2), MouseButton::Left);
+            check(&name("drag"), &scene.canvas);
+            map_drop(
+                &mut scene,
+                MAP_COLOURED[0],
+                MAP_COLOURED[0],
+                MouseButton::Left,
+            );
+            map_drag(&mut scene, (4, 5), (5, 2), MouseButton::Left);
+            check(&name("drag-marks"), &scene.canvas);
+            map_drop(&mut scene, (0, 0), (0, 0), MouseButton::Left);
+            scene.press(0, 0, Button::cursor(CursorKey::Right));
+            check(&name("cursor-on-colour"), &scene.canvas);
+            scene.press(0, 0, Button::cursor(CursorKey::Down));
+            check(&name("cursor"), &scene.canvas);
+        }
     }
 }
 
@@ -1638,6 +1736,7 @@ fn themes() {
             "Flood",
             "Guess",
             "Inertia",
+            "Map",
             "Mosaic",
             "Net",
             "Netslide",

@@ -122,6 +122,15 @@ fn ported() -> Vec<Ported> {
             )
         },
         Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 1, 1, 1, 1, 1],
+            // Map's numbers, cursor and coloured borders (also in map_parity.rs).
+            ..game(
+                puzzles_games::map::Map::NAME,
+                puzzles_games::map::Map::PALETTE,
+                CGame::map(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 3, 3, 4, 5],
             // Mosaic's clue text colours (also in mosaic_parity.rs).
             ..game(

@@ -24,6 +24,8 @@ pub mod flood;
 pub mod guess;
 #[cfg(feature = "inertia")]
 pub mod inertia;
+#[cfg(feature = "map")]
+pub mod map;
 #[cfg(feature = "mosaic")]
 pub mod mosaic;
 #[cfg(feature = "net")]
@@ -141,6 +143,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<inertia::Inertia>(
         "Gem-collecting puzzle",
         "Collect all the gems without running into any of the mines.",
+    ),
+    #[cfg(feature = "map")]
+    GameInfo::of::<map::Map>(
+        "Map-colouring puzzle",
+        "Colour the map so that adjacent regions are never the same colour.",
     ),
     #[cfg(feature = "mosaic")]
     GameInfo::of::<mosaic::Mosaic>(

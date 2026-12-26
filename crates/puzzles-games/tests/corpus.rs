@@ -106,6 +106,12 @@ fn inertia() {
     insta::assert_snapshot!("inertia", corpus::<puzzles_games::inertia::Inertia>());
 }
 
+#[cfg(feature = "map")]
+#[test]
+fn map() {
+    insta::assert_snapshot!("map", corpus::<puzzles_games::map::Map>());
+}
+
 #[cfg(feature = "mosaic")]
 #[test]
 fn mosaic() {

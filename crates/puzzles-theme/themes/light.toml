@@ -81,6 +81,16 @@ wall_light = "#dcdce2"
 wall_dark = "#8a8a94"
 grid = "#d4d4d8"
 
+# Map: borders, numbers and the cursor on coloured regions, which are all
+# light enough for dark ones.
+[game.map]
+grid = "#18181b"
+error = "#dc2626"
+error_text = "#ffffff"
+coloured_number = "#18181b"
+coloured_cursor = "#18181b"
+coloured_grid = "#18181b"
+
 # Mosaic: clue text in the colour of the opposite square, black
 # (`filled`) on white and undecided squares, white on black ones.
 [game.mosaic]
