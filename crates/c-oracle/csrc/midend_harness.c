@@ -47,12 +47,19 @@ void deactivate_timer(frontend *fe)
 }
 
 /*
- * The seed the next midend_new gets (set by oracle_midend_new). Global,
- * as C's front-end interface is; Rust callers hold a lock around every
- * call that creates a mid-end (ffi::C_GLOBALS).
+ * The seed that get_random_seed returns: the one oracle_midend_new was
+ * given while it runs, and otherwise an empty one. C's interface has
+ * nowhere to put it but a global. Each thread has its own, since tests run
+ * in parallel and games may ask for a seed in any call (Net does in
+ * new_ui).
  */
-static const char *next_seed = "";
-static int next_seed_len = 0;
+#ifdef _MSC_VER
+#define THREAD_LOCAL __declspec(thread)
+#else
+#define THREAD_LOCAL _Thread_local
+#endif
+static THREAD_LOCAL const char *next_seed = "";
+static THREAD_LOCAL int next_seed_len = 0;
 
 void get_random_seed(void **randseed, int *randseedsize)
 {
