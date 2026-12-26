@@ -104,6 +104,11 @@ fn mosaic_corpus_is_cs() {
 }
 
 #[test]
+fn net_corpus_is_cs() {
+    check("net", CGame::net());
+}
+
+#[test]
 fn netslide_corpus_is_cs() {
     check("netslide", CGame::netslide());
 }

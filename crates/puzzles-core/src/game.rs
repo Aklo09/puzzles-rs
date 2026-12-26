@@ -204,6 +204,17 @@ pub trait Game: 'static {
     /// through one before or without a game.
     fn new_ui(state: Option<&Self::State>) -> Self::Ui;
 
+    /// Gives a fresh UI a random seed, for moves that are random (C's
+    /// `new_ui` calling `get_random_seed`; only Net, whose J key jumbles
+    /// the tiles).
+    ///
+    /// The mid-end calls it after [`new_ui`](Self::new_ui) for each new or
+    /// loaded game, with the seed it was made with.
+    #[doc(alias = "get_random_seed")]
+    fn seed_ui(ui: &mut Self::Ui, seed: &[u8]) {
+        let _ = (ui, seed);
+    }
+
     /// The user preferences this game has, filled from `ui` (C's
     /// `get_prefs`).
     #[doc(alias = "get_prefs")]

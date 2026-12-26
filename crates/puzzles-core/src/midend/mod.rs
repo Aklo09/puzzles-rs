@@ -223,6 +223,8 @@ pub struct Midend<G: Game> {
     owner: u64,
     job_epoch: u64,
     rng: RandomState,
+    /// The seed [`new`](Self::new) got, for [`Game::seed_ui`].
+    seed_bytes: Vec<u8>,
     interactive: bool,
     options: MidendOptions,
     presets: Option<Presets<G::Params>>,
@@ -297,6 +299,7 @@ impl<G: Game> Midend<G> {
             owner: generate::next_owner_id(),
             job_epoch: 0,
             rng: RandomState::new(seed),
+            seed_bytes: seed.to_vec(),
             interactive,
             options,
             presets: None,
@@ -807,6 +810,7 @@ impl<G: Game> Midend<G> {
         self.anim_pos = 0.0;
         self.anim_time = 0.0;
         let mut ui = G::new_ui(Some(&self.states[0].state));
+        G::seed_ui(&mut ui, &self.seed_bytes);
         self.apply_prefs(&mut ui);
         self.ui = Some(ui);
         self.set_timer();

@@ -98,6 +98,18 @@ text_on_unmarked = "#d4d4d8"
 text_on_blank = "#d4d4d8"
 text_on_marked = "#212121"
 
+# Net: as Netslide, whose colours these are. The cursor is a frame in a
+# lighter grey than the tile.
+[game.net]
+powered = "#22d3ee"
+endpoint = "#2563eb"
+barrier = "#ef4444"
+powered_outline = "#0e7490"
+error_outline = "#7f1d1d"
+barrier_outline = "#991b1b"
+box_outline = "#09090b"
+cursor_locked = "#a1a1aa"
+
 # Netslide: powered wires and barriers have outlines in a darker shade of
 # their own colour, to stand out from unpowered wires, which are light.
 # Mirroring would turn `powered` nearly black and the outlines white.

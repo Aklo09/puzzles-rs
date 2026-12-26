@@ -77,6 +77,17 @@ text_on_unmarked = "#27272a"
 text_on_blank = "#27272a"
 text_on_marked = "#ececec"
 
+# Net: as Netslide, whose colours these are.
+[game.net]
+powered = "#22d3ee"
+endpoint = "#1d4ed8"
+barrier = "#dc2626"
+powered_outline = "#18181b"
+error_outline = "#18181b"
+barrier_outline = "#18181b"
+box_outline = "#18181b"
+cursor_locked = "#fafafa"
+
 # Netslide: softer than Classic's, with dark outlines as there.
 [game.netslide]
 powered = "#22d3ee"

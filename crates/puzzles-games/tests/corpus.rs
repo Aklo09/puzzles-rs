@@ -106,6 +106,12 @@ fn mosaic() {
     insta::assert_snapshot!("mosaic", corpus::<puzzles_games::mosaic::Mosaic>());
 }
 
+#[cfg(feature = "net")]
+#[test]
+fn net() {
+    insta::assert_snapshot!("net", corpus::<puzzles_games::net::Net>());
+}
+
 #[cfg(feature = "netslide")]
 #[test]
 fn netslide() {

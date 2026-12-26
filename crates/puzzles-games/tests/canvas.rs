@@ -20,6 +20,7 @@
     feature = "guess",
     feature = "inertia",
     feature = "mosaic",
+    feature = "net",
     feature = "netslide",
     feature = "pegs",
     feature = "samegame",
@@ -32,7 +33,7 @@ use std::path::PathBuf;
 
 use puzzles_canvas::Canvas;
 use puzzles_canvas::tiny_skia::Pixmap;
-use puzzles_core::button::{Button, CursorKey, MouseAction, MouseButton};
+use puzzles_core::button::{Button, CursorKey, Modifiers, MouseAction, MouseButton};
 use puzzles_core::erased::Puzzle;
 use puzzles_core::midend::MidendOptions;
 use puzzles_theme::{ThemeSet, game_key};
@@ -565,6 +566,104 @@ fn mosaic() {
     check("mosaic-icon", &Scene::icon("Mosaic", 1.0).canvas);
 }
 
+/// The start of a puzzle, a turned tile and upstream's icon.
+#[test]
+fn net() {
+    let mut scene = Scene::id("Net", "7x7#1");
+    check("net-start", &scene.canvas);
+    // At 32 pixels, square (x, y) starts at (16 + 32x, 16 + 32y).
+    scene.click(32, 32);
+    check("net-after-move", &scene.canvas);
+    check("net-icon", &Scene::icon("Net", 1.0).canvas);
+}
+
+/// Powered and unpowered wires and endpoints, barriers and locked tiles with
+/// and without errors; the cursor on both kinds of tile; and a tile partway
+/// through its turn. At 147 pixels a tile, wires are wider than C's: 19
+/// pixels instead of 15.
+#[test]
+fn net_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale, tilesize) in [("", 1.0, 32), ("large-", 4.0, 147)] {
+            let name = |what: &str| format!("net-{size}{what}-{theme}");
+            let id = |id: &'static str| {
+                move |p: &mut dyn Puzzle| {
+                    p.game_id(id).expect("a valid ID");
+                    p.new_game();
+                }
+            };
+            let mut scene = Scene::new_in(theme, "Net", id("5x5b0.3#3"), scale);
+            assert_eq!(scene.puzzle.tilesize(), tilesize);
+            let cursor = |key| Button::cursor(key);
+            for key in [CursorKey::Up, CursorKey::Left, CursorKey::Select2] {
+                scene.press(0, 0, cursor(key));
+            }
+            for _ in 0..3 {
+                scene.press(0, 0, cursor(CursorKey::Up));
+                scene.press(0, 0, cursor(CursorKey::Select2));
+            }
+            check(&name("cursor-locked"), &scene.canvas);
+            scene.press(0, 0, cursor(CursorKey::Right));
+            check(&name("cursor"), &scene.canvas);
+            scene.puzzle.process_key(0, 0, Button::key('d'));
+            scene.puzzle.timer(0.05);
+            scene.puzzle.redraw(&mut scene.canvas);
+            check(&name("turning"), &scene.canvas);
+        }
+    }
+}
+
+/// Drawing only what changed leaves the picture that drawing everything
+/// gives: nothing of a turn, a lock, the cursor or the flash stays behind.
+#[test]
+fn net_leaves_nothing_behind() {
+    // 32, 72, 172 and 292 pixels a tile.
+    for (theme, scale) in ["classic", "light", "dark"]
+        .into_iter()
+        .flat_map(|theme| [1.0, 2.0, 4.5, 7.5].map(|scale| (theme, scale)))
+    {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("4x4wb0.3#3").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Net", setup, scale);
+        let shift_right = Button::cursor(CursorKey::Right).with(Modifiers::SHIFT);
+        let script = [
+            Button::cursor(CursorKey::Right),
+            Button::key('a'),
+            Button::key('s'),
+            Button::cursor(CursorKey::Down),
+            Button::key('f'),
+            shift_right,
+            Button::key('u'),
+        ];
+        for (i, button) in script.into_iter().cycle().take(28).enumerate() {
+            if i == 25 {
+                scene.puzzle.solve().expect("a solution");
+            }
+            scene.puzzle.process_key(0, 0, button);
+            for _ in 0..3 {
+                scene.puzzle.timer(0.05);
+                scene.puzzle.redraw(&mut scene.canvas);
+            }
+            scene.puzzle.stop_anim();
+            scene.puzzle.redraw(&mut scene.canvas);
+
+            let colours = ThemeSet::builtin()
+                .resolve(theme, "Net", scene.puzzle.palette())
+                .expect("built-in themes cover every game");
+            let (w, h) = (scene.canvas.width(), scene.canvas.height());
+            let mut fresh = Canvas::new(w, h, &colours).expect("a size");
+            scene.puzzle.force_redraw();
+            scene.puzzle.redraw(&mut fresh);
+            assert!(
+                scene.canvas.pixmap() == fresh.pixmap(),
+                "{theme}, step {i} at scale {scale}"
+            );
+        }
+    }
+}
+
 #[test]
 fn netslide() {
     let mut scene = Scene::id("Netslide", "4x4b1#1");
@@ -865,6 +964,7 @@ fn themes() {
             "Guess",
             "Inertia",
             "Mosaic",
+            "Net",
             "Netslide",
             "Pegs",
             "Same Game",
