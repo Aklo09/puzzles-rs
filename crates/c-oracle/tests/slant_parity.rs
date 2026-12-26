@@ -58,10 +58,11 @@ fn presets_match() {
 }
 
 proptest! {
-    /// Digit runs of at most 9 digits (see flip_parity.rs).
+    /// Digit runs of at most 9 digits (see flip_parity.rs), so what follows
+    /// the last one doesn't start with a digit.
     #[test]
     fn params_decode_encode_validate_match(
-        s in "([0-9]{0,9}[xdeh +-]){0,4}[0-9]{0,9}(d[ -~]?)?[a-z0-9,:#]{0,2}",
+        s in "([0-9]{0,9}[xdeh +-]){0,4}[0-9]{0,9}(d[ -~]?)?([a-z,:#][a-z0-9,:#]?)?",
         full: bool,
     ) {
         let c = CGame::slant();
