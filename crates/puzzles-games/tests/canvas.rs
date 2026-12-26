@@ -25,6 +25,7 @@
     feature = "pegs",
     feature = "samegame",
     feature = "sixteen",
+    feature = "slant",
     feature = "twiddle",
     feature = "unruly"
 ))]
@@ -895,6 +896,144 @@ fn sixteen_cursor() {
     }
 }
 
+/// The start of a puzzle, some lines and upstream's icon.
+#[test]
+fn slant() {
+    let mut scene = Scene::id("Slant", "8x8#1");
+    check("slant-start", &scene.canvas);
+    // At 32 pixels, square (x, y) starts at (32 + 32x, 32 + 32y).
+    scene.click(48, 48).click(80, 48).click(80, 48);
+    check("slant-after-move", &scene.canvas);
+    check("slant-icon", &Scene::icon("Slant", 1.0).canvas);
+}
+
+/// Loops, wrong numbers and lines connected to the border, which fade if
+/// the player likes; and the cursor on an empty square, a line and a line in
+/// a loop. At 128 pixels a tile, lines are wider than C's.
+#[test]
+fn slant_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale, tilesize) in [("", 1.0, 32), ("large-", 4.0, 128)] {
+            let name = |what: &str| format!("slant-{size}{what}-{theme}");
+            let setup = |prefs: &'static str| {
+                move |p: &mut dyn Puzzle| {
+                    p.load_prefs(&mut prefs.as_bytes()).expect("valid");
+                    p.game_id("5x4#1").expect("a valid ID");
+                    p.new_game();
+                }
+            };
+            for (prefs, lines) in [("", "lines"), ("fade-grounded=true\n", "faded")] {
+                let mut scene = Scene::new_in(theme, "Slant", setup(prefs), scale);
+                assert_eq!(scene.puzzle.tilesize(), tilesize);
+                // Along the first row, then down and back.
+                let rows = ["/\\/\\/", "\\/ /\\", " \\/  ", "/ \\/\\"];
+                for (y, row) in rows.into_iter().enumerate() {
+                    for (x, c) in row.chars().enumerate() {
+                        let (x, y) = (x as i32, y as i32);
+                        let at = |n| tilesize + tilesize * n + tilesize / 2;
+                        let button = match c {
+                            '\\' => MouseButton::Left,
+                            '/' => MouseButton::Right,
+                            _ => continue,
+                        };
+                        scene.press(at(x), at(y), Button::mouse(button, MouseAction::Press));
+                    }
+                }
+                check(&name(lines), &scene.canvas);
+                if lines == "faded" {
+                    continue;
+                }
+                scene.press(0, 0, Button::cursor(CursorKey::Select));
+                check(&name("cursor-loop"), &scene.canvas);
+                for _ in 0..2 {
+                    scene.press(0, 0, Button::cursor(CursorKey::Right));
+                }
+                check(&name("cursor-line"), &scene.canvas);
+                scene.press(0, 0, Button::cursor(CursorKey::Down));
+                check(&name("cursor-empty"), &scene.canvas);
+            }
+        }
+    }
+}
+
+/// The first frame of the flash, and the solved puzzle.
+#[test]
+fn slant_flash() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("2x2:c13b1a").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Slant", setup, 1.0);
+        let press = |button| Button::mouse(button, MouseAction::Press);
+        scene.press(48, 48, press(MouseButton::Left));
+        scene.press(80, 48, press(MouseButton::Right));
+        scene.press(48, 80, press(MouseButton::Left));
+        scene.puzzle.process_key(80, 80, press(MouseButton::Left));
+        for frame in ["flash", "won"] {
+            scene.puzzle.timer(0.05);
+            scene.puzzle.redraw(&mut scene.canvas);
+            check(&format!("slant-{frame}-{theme}"), &scene.canvas);
+            scene.puzzle.stop_anim();
+        }
+    }
+}
+
+/// Drawing only what changed leaves the picture that drawing everything
+/// gives: nothing of a line, the cursor or the flash stays behind.
+#[test]
+fn slant_leaves_nothing_behind() {
+    // 32, 64, 144 and 240 pixels a tile.
+    for (theme, scale) in ["classic", "light", "dark"]
+        .into_iter()
+        .flat_map(|theme| [1.0, 2.0, 4.5, 7.5].map(|scale| (theme, scale)))
+    {
+        let setup = |p: &mut dyn Puzzle| {
+            p.load_prefs(&mut &b"fade-grounded=true\n"[..])
+                .expect("valid");
+            p.game_id("3x3#3").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Slant", setup, scale);
+        let script = [
+            Button::key('/'),
+            Button::cursor(CursorKey::Right),
+            Button::key('\\'),
+            Button::cursor(CursorKey::Down),
+            Button::key('/'),
+            Button::cursor(CursorKey::Left),
+            Button::key('\\'),
+            Button::cursor(CursorKey::Select),
+            Button::cursor(CursorKey::Down),
+            Button::cursor(CursorKey::Select2),
+            Button::cursor(CursorKey::Right),
+            Button::cursor(CursorKey::Up),
+            Button::key('\u{8}'),
+            Button::key('u'),
+            Button::cursor(CursorKey::Up),
+            Button::cursor(CursorKey::Left),
+        ];
+        for (i, button) in script.into_iter().cycle().take(40).enumerate() {
+            if i == 38 {
+                scene.puzzle.solve().expect("a solution");
+            }
+            scene.press(0, 0, button);
+
+            let colours = ThemeSet::builtin()
+                .resolve(theme, "Slant", scene.puzzle.palette())
+                .expect("built-in themes cover every game");
+            let (w, h) = (scene.canvas.width(), scene.canvas.height());
+            let mut fresh = Canvas::new(w, h, &colours).expect("a size");
+            scene.puzzle.force_redraw();
+            scene.puzzle.redraw(&mut fresh);
+            assert!(
+                scene.canvas.pixmap() == fresh.pixmap(),
+                "{theme}, step {i} at scale {scale}"
+            );
+        }
+    }
+}
+
 #[test]
 fn twiddle() {
     let mut scene = Scene::id("Twiddle", "3x3n2#1");
@@ -969,6 +1108,7 @@ fn themes() {
             "Pegs",
             "Same Game",
             "Sixteen",
+            "Slant",
             "Twiddle",
             "Unruly",
         ] {

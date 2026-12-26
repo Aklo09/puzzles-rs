@@ -159,6 +159,15 @@ background = [0.8333334, 0.8333334, 0.8333334]
 cursor_arrow = [1.0, 1.0, 1.0]
 cursor_tile = [0.67901236, 0.67901236, 0.67901236]
 
+[game.slant]
+cursor = [1.0, 1.0, 1.0]
+
+[game.slant.overrides]
+background = [0.8333334, 0.8333334, 0.8333334]
+filled_square = [0.8333334, 0.8333334, 0.8333334]
+grid = [0.5833334, 0.5833334, 0.5833334]
+grounded = [0.6666667, 0.6666667, 0.6666667]
+
 [game.twiddle]
 highlight_gentle = [0.91666675, 0.91666675, 0.91666675]
 lowlight_gentle = [0.75, 0.75, 0.75]

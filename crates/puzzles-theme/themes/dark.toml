@@ -142,6 +142,10 @@ cursor_selected = "#09090b"
 [game.sixteen]
 text_on_cursor = "#09090b"
 
+# Slant: a dark blue behind light and red lines.
+[game.slant]
+cursor = "#1e3a8a"
+
 # Twiddle: as in Light. Mirroring would swap the two edge shades.
 [game.twiddle]
 highlight_gentle = "#242428"

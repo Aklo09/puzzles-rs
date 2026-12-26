@@ -38,6 +38,8 @@ pub mod pegs;
 pub mod samegame;
 #[cfg(feature = "sixteen")]
 pub mod sixteen;
+#[cfg(feature = "slant")]
+pub mod slant;
 #[cfg(feature = "twiddle")]
 pub mod twiddle;
 #[cfg(feature = "unruly")]
@@ -156,6 +158,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<sixteen::Sixteen>(
         "Toroidal sliding block puzzle",
         "Slide a row at a time to arrange the tiles into order.",
+    ),
+    #[cfg(feature = "slant")]
+    GameInfo::of::<slant::Slant>(
+        "Maze-drawing puzzle",
+        "Draw a maze of slanting lines that matches the clues.",
     ),
     #[cfg(feature = "twiddle")]
     GameInfo::of::<twiddle::Twiddle>(
