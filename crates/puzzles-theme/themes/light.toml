@@ -104,6 +104,15 @@ peg = "#4e79a7"
 cursor_peg = "#93c5fd"
 cursor_hole = "#71717a"
 
+# Range: the square under the cursor is filled with it, behind dark numbers
+# and dots, or red ones where a rule is broken. Classic's cursor doesn't show
+# on black squares.
+[game.range]
+cursor = "#bfdbfe"
+cursor_black = "#1d4ed8"
+cursor_error = "#7f1d1d"
+flash = "#d4d4d8"
+
 # Same Game: dark marks on squares of all nine colours, and a dark rim
 # around selected squares, since a light one would merge with the
 # background.

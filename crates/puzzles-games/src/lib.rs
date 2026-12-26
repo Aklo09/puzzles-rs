@@ -34,6 +34,8 @@ mod network;
 pub mod nullgame;
 #[cfg(feature = "pegs")]
 pub mod pegs;
+#[cfg(feature = "range")]
+pub mod range;
 #[cfg(feature = "samegame")]
 pub mod samegame;
 #[cfg(feature = "sixteen")]
@@ -148,6 +150,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<pegs::Pegs>(
         "Peg solitaire puzzle",
         "Jump pegs over each other to remove all but one.",
+    ),
+    #[cfg(feature = "range")]
+    GameInfo::of::<range::Range>(
+        "Visible-distance puzzle",
+        "Place black squares to limit the visible distance from each numbered cell.",
     ),
     #[cfg(feature = "samegame")]
     GameInfo::of::<samegame::SameGame>(

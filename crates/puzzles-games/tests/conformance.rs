@@ -208,6 +208,12 @@ fn pegs() {
     check::<puzzles_games::pegs::Pegs>();
 }
 
+#[cfg(feature = "range")]
+#[test]
+fn range() {
+    check::<puzzles_games::range::Range>();
+}
+
 #[cfg(feature = "samegame")]
 #[test]
 fn samegame() {

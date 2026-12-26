@@ -39,7 +39,8 @@ mod oracle {
     /// `thegame`.
     const C_GAMES: &[&str] = &[
         "blackbox", "cube", "fifteen", "flip", "flood", "guess", "inertia", "mosaic", "net",
-        "netslide", "nullgame", "pegs", "samegame", "sixteen", "slant", "twiddle", "unruly",
+        "netslide", "nullgame", "pegs", "range", "samegame", "sixteen", "slant", "twiddle",
+        "unruly",
     ];
 
     pub fn build() {
