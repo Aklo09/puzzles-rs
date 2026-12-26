@@ -144,6 +144,23 @@ the rolling solid.
 | `highlight` | role `highlight` |
 | `lowlight` | role `lowlight` |
 
+### Filling
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `grid` | role `grid` |
+| `selected` | its own, under `[game.filling]` |
+| `complete` | its own, under `[game.filling]` |
+| `wrong` | its own, under `[game.filling]` |
+| `user` | role `user_entry` |
+| `cursor` | its own, under `[game.filling]` |
+| `clue` | role `clue` |
+
+`selected`, `complete` and `wrong` fill squares: selected ones, regions of
+the right size, and regions that are too large or can't grow. `cursor` is
+the outline in the square under the cursor.
+
 ### Flip
 
 | Colour | Default |

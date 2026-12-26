@@ -76,6 +76,12 @@ fn fifteen() {
     insta::assert_snapshot!("fifteen", corpus::<puzzles_games::fifteen::Fifteen>());
 }
 
+#[cfg(feature = "filling")]
+#[test]
+fn filling() {
+    insta::assert_snapshot!("filling", corpus::<puzzles_games::filling::Filling>());
+}
+
 #[cfg(feature = "flip")]
 #[test]
 fn flip() {

@@ -79,6 +79,11 @@ fn fifteen_corpus_is_cs() {
 }
 
 #[test]
+fn filling_corpus_is_cs() {
+    check("filling", CGame::filling());
+}
+
+#[test]
 fn flip_corpus_is_cs() {
     check("flip", CGame::flip());
 }

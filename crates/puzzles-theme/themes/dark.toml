@@ -49,6 +49,13 @@ blue = "#1d4ed8"
 face = "#52525b"
 blue_face = "#60a5fa"
 
+# Filling: as in Light, behind light and green numbers.
+[game.filling]
+selected = "#1e3a8a"
+complete = "#35353b"
+wrong = "#641d1d"
+cursor = "#60a5fa"
+
 # Flip: lights that are on stay light and lights that are off stay dark
 # (mirroring alone would swap them).
 [game.flip]
