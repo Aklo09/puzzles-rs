@@ -376,6 +376,7 @@ impl<G: Game> Midend<G> {
         }
 
         let mut ui = G::new_ui(Some(&states[0].state));
+        G::seed_ui(&mut ui, &self.seed_bytes);
         self.apply_prefs(&mut ui);
         if let Some(uistr) = &uistr {
             G::decode_ui(&mut ui, uistr, &states[statepos as usize - 1].state);

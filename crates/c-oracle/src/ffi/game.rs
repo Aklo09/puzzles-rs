@@ -31,6 +31,7 @@ unsafe extern "C" {
     static guess: GameC;
     static inertia: GameC;
     static mosaic: GameC;
+    static net: GameC;
     static netslide: GameC;
     static nullgame: GameC;
     static pegs: GameC;
@@ -195,6 +196,13 @@ impl CGame {
     pub fn mosaic() -> Self {
         // SAFETY: a constant struct defined by mosaic.c.
         Self(unsafe { &mosaic })
+    }
+
+    /// `net.c`.
+    #[must_use]
+    pub fn net() -> Self {
+        // SAFETY: a constant struct defined by net.c.
+        Self(unsafe { &net })
     }
 
     /// `netslide.c`.

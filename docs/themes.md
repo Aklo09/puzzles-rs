@@ -241,6 +241,26 @@ the rolling solid.
 | `text_on_marked` | its own, under `[game.mosaic]` |
 | `solved_on_marked` | role `done` |
 
+### Net
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `locked` | `background` × 0.75 |
+| `border` | `background` × 0.5 |
+| `wire` | role `ink` |
+| `endpoint` | its own, under `[game.net]` |
+| `powered` | its own, under `[game.net]` |
+| `barrier` | its own, under `[game.net]` |
+| `error` | role `error` |
+| `powered_outline` | its own, under `[game.net]` |
+| `error_outline` | its own, under `[game.net]` |
+| `barrier_outline` | its own, under `[game.net]` |
+| `box_outline` | its own, under `[game.net]` |
+| `source` | role `ink` |
+| `cursor` | role `cursor` |
+| `cursor_locked` | its own, under `[game.net]` |
+
 ### Netslide
 
 | Colour | Default |

@@ -122,6 +122,15 @@ fn ported() -> Vec<Ported> {
             )
         },
         Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 3, 3, 3, 3, 3, 1, 0],
+            // Net's outlines, source and cursor (also in net_parity.rs).
+            ..game(
+                puzzles_games::net::Net::NAME,
+                puzzles_games::net::Net::PALETTE,
+                CGame::net(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 5, 3, 3, 3, 3],
             // Netslide's cursor, outlines and centre (also in
             // netslide_parity.rs).
