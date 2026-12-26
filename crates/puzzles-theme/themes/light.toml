@@ -119,6 +119,11 @@ cursor_selected = "#ffffff"
 [game.sixteen]
 text_on_cursor = "#ffffff"
 
+# Slant: the square under the cursor is filled with it, behind dark and red
+# lines. Classic's white would hardly show on the background.
+[game.slant]
+cursor = "#bfdbfe"
+
 # Twiddle: the triangle that shows which way up a tile is, clearer than
 # the shades its edges take while a block turns, which lie halfway from
 # the background to `highlight` and to `lowlight`.

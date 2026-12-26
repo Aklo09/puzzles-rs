@@ -220,6 +220,12 @@ fn sixteen() {
     check::<puzzles_games::sixteen::Sixteen>();
 }
 
+#[cfg(feature = "slant")]
+#[test]
+fn slant() {
+    check::<puzzles_games::slant::Slant>();
+}
+
 #[cfg(feature = "twiddle")]
 #[test]
 fn twiddle() {

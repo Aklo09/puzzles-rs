@@ -328,6 +328,20 @@ the rolling solid.
 | `cursor_tile` | role `cursor` |
 | `text_on_cursor` | its own, under `[game.sixteen]` |
 
+### Slant
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `grid` | role `grid` |
+| `ink` | role `ink` |
+| `slant1` | role `ink` |
+| `slant2` | role `ink` |
+| `error` | role `error` |
+| `cursor` | its own, under `[game.slant]` |
+| `filled_square` | role `background` |
+| `grounded` | `background` mixed with `ink` (0.3) |
+
 ### Twiddle
 
 | Colour | Default |

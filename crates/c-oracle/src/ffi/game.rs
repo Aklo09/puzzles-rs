@@ -37,6 +37,7 @@ unsafe extern "C" {
     static pegs: GameC;
     static samegame: GameC;
     static sixteen: GameC;
+    static slant: GameC;
     static twiddle: GameC;
     static unruly: GameC;
 
@@ -238,6 +239,13 @@ impl CGame {
     pub fn sixteen() -> Self {
         // SAFETY: a constant struct defined by sixteen.c.
         Self(unsafe { &sixteen })
+    }
+
+    /// `slant.c`.
+    #[must_use]
+    pub fn slant() -> Self {
+        // SAFETY: a constant struct defined by slant.c.
+        Self(unsafe { &slant })
     }
 
     /// `twiddle.c`.
