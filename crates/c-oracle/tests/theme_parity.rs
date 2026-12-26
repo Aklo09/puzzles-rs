@@ -155,6 +155,15 @@ fn ported() -> Vec<Ported> {
             CGame::nullgame(),
         ),
         Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 2, 2],
+            // Palisade's clues and cursor (also in palisade_parity.rs).
+            ..game(
+                puzzles_games::palisade::Palisade::NAME,
+                puzzles_games::palisade::Palisade::PALETTE,
+                CGame::palisade(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 4, 2, 1],
             // Pegs's holes, with and without the cursor (also in
             // pegs_parity.rs).

@@ -124,6 +124,12 @@ fn netslide() {
     insta::assert_snapshot!("netslide", corpus::<puzzles_games::netslide::Netslide>());
 }
 
+#[cfg(feature = "palisade")]
+#[test]
+fn palisade() {
+    insta::assert_snapshot!("palisade", corpus::<puzzles_games::palisade::Palisade>());
+}
+
 #[cfg(feature = "pegs")]
 #[test]
 fn pegs() {

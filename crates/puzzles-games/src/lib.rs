@@ -34,6 +34,8 @@ pub mod netslide;
 mod network;
 #[cfg(feature = "nullgame")]
 pub mod nullgame;
+#[cfg(feature = "palisade")]
+pub mod palisade;
 #[cfg(feature = "pegs")]
 pub mod pegs;
 #[cfg(feature = "range")]
@@ -154,6 +156,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<netslide::Netslide>(
         "Toroidal sliding network puzzle",
         "Slide a row at a time to reassemble the network.",
+    ),
+    #[cfg(feature = "palisade")]
+    GameInfo::of::<palisade::Palisade>(
+        "Grid-division puzzle",
+        "Divide the grid into equal-sized areas in accordance with the clues.",
     ),
     #[cfg(feature = "pegs")]
     GameInfo::of::<pegs::Pegs>(

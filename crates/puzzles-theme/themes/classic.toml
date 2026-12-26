@@ -132,6 +132,13 @@ cursor_arrow = [0.0, 1.0, 1.0]
 
 [game.nullgame]
 
+[game.palisade]
+undecided = [0.80999994, 0.80999994, 0.0]
+
+[game.palisade.overrides]
+cursor = [0.0, 0.0, 0.0]
+flash = [0.7333333, 0.7333333, 0.7333333]
+
 [game.pegs]
 cursor_hole = [1.0, 1.0, 1.0]
 cursor_peg = [0.5, 0.5, 1.0]

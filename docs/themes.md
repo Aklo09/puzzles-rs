@@ -300,6 +300,19 @@ the outline in the square under the cursor.
 | `box_outline` | its own, under `[game.netslide]` |
 | `centre` | role `ink` |
 
+### Palisade
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `flash` | role `lowlight` |
+| `wall` | role `ink` |
+| `undecided` | its own, under `[game.palisade]` |
+| `no_wall` | `background` × 0.9 |
+| `error` | role `error` |
+| `clue` | role `clue` |
+| `cursor` | role `cursor` |
+
 ### Pegs
 
 | Colour | Default |

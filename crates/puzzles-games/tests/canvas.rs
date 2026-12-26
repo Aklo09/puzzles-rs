@@ -23,6 +23,7 @@
     feature = "mosaic",
     feature = "net",
     feature = "netslide",
+    feature = "palisade",
     feature = "pegs",
     feature = "range",
     feature = "samegame",
@@ -37,7 +38,9 @@ use std::path::PathBuf;
 
 use puzzles_canvas::Canvas;
 use puzzles_canvas::tiny_skia::Pixmap;
-use puzzles_core::button::{Button, CursorKey, Modifiers, MouseAction, MouseButton};
+use puzzles_core::button::{
+    Button, ButtonKind, CursorKey, Modifiers, MouseAction, MouseButton, UiAction,
+};
 use puzzles_core::erased::Puzzle;
 use puzzles_core::game::GameStatus;
 use puzzles_core::midend::MidendOptions;
@@ -931,6 +934,136 @@ fn netslide_leaves_nothing_behind() {
 }
 
 #[test]
+fn palisade() {
+    let mut scene = Scene::id("Palisade", "5x5n5#1");
+    check("palisade-start", &scene.canvas);
+    palisade_marks(&mut scene);
+    check("palisade-after-move", &scene.canvas);
+    check("palisade-icon", &Scene::icon("Palisade", 1.0).canvas);
+}
+
+/// Clicks the edge between two squares.
+fn palisade_click(scene: &mut Scene, (x, y): (i32, i32), side: (i32, i32), button: MouseButton) {
+    let ts = scene.puzzle.tilesize();
+    let at = |square: i32, step: i32| ts / 2 + ts * square + ts / 2 + step * (ts / 2 - 2);
+    let press = Button::mouse(button, MouseAction::Press);
+    scene.press(at(x, side.0), at(y, side.1), press);
+}
+
+/// Walls from the solution around the first squares and marks on the other
+/// edges there; then some mistakes.
+fn palisade_marks(scene: &mut Scene) {
+    for (square, side, is_wall) in palisade_solution(scene) {
+        if square.1 < 3 {
+            let button = [MouseButton::Right, MouseButton::Left][usize::from(is_wall)];
+            palisade_click(scene, square, side, button);
+        }
+    }
+    // Too many walls for the 2, a wall inside a region, and one around a
+    // single square.
+    for (square, side) in [
+        ((0, 4), (1, 0)),
+        ((1, 4), (1, 0)),
+        ((4, 4), (-1, 0)),
+        ((4, 4), (0, -1)),
+    ] {
+        palisade_click(scene, square, side, MouseButton::Left);
+    }
+}
+
+/// An edge, as a square and the step to the next one, and whether the solution
+/// has a wall there.
+type PalisadeEdge = ((i32, i32), (i32, i32), bool);
+
+/// Every edge between two squares.
+fn palisade_solution(scene: &Scene) -> Vec<PalisadeEdge> {
+    use puzzles_core::game::{Game, GameCtx};
+    use puzzles_games::palisade::{Move, Palisade};
+
+    let id = scene.puzzle.get_game_id().expect("a game");
+    let (params, desc) = id.split_once(':').expect("a descriptive ID");
+    let mut p = Palisade::default_params();
+    Palisade::decode_params(&mut p, params);
+    let state = Palisade::new_game(&mut GameCtx::new(), &p, desc);
+    let Ok(Move::Solve(walls)) = Palisade::solve(&state, &state, None) else {
+        panic!("{id} has a solution");
+    };
+    let mut edges = Vec::new();
+    for ((x, y), around) in (0..p.h)
+        .flat_map(|y| (0..p.w).map(move |x| (x, y)))
+        .zip(walls)
+    {
+        if x + 1 < p.w {
+            edges.push(((x, y), (1, 0), around & 2 != 0));
+        }
+        if y + 1 < p.h {
+            edges.push(((x, y), (0, 1), around & 4 != 0));
+        }
+    }
+    edges
+}
+
+/// Walls, marks and errors; the cursor on a wall, on an edge without one, in
+/// the corner of four squares and in a square, and in one while it moves by
+/// whole squares; and the flash. At 143 pixels a tile, the cursor's lines are
+/// wider than C's.
+#[test]
+fn palisade_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale, tilesize) in [("", 1.0, 48), ("large-", 3.0, 143)] {
+            let name = |look: &str| format!("palisade-{size}{look}-{theme}");
+            let scene = |prefs: &str| {
+                let setup = |p: &mut dyn Puzzle| {
+                    p.load_prefs(&mut prefs.as_bytes()).expect("valid");
+                    p.game_id("5x5n5#1").expect("a valid ID");
+                    p.new_game();
+                };
+                let mut scene = Scene::new_in(theme, "Palisade", setup, scale);
+                assert_eq!(scene.puzzle.tilesize(), tilesize);
+                palisade_marks(&mut scene);
+                // From the last click to the first square.
+                for key in [CursorKey::Left, CursorKey::Up].repeat(10) {
+                    scene.press(0, 0, Button::cursor(key));
+                }
+                scene
+            };
+            let mut half = scene("");
+            check(&name("cursor-square"), &half.canvas);
+            for (key, on) in [
+                (CursorKey::Right, "edge"),
+                (CursorKey::Down, "corner"),
+                (CursorKey::Left, "edge-below"),
+            ] {
+                half.press(0, 0, Button::cursor(key));
+                check(&name(&format!("cursor-{on}")), &half.canvas);
+            }
+            let full = scene("cursor-mode=full\nclear-complete-regions=true\n");
+            check(&name("cursor-full"), &full.canvas);
+        }
+
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("5x5n5#1").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Palisade", setup, 1.0);
+        for (square, side, is_wall) in palisade_solution(&scene) {
+            if is_wall {
+                palisade_click(&mut scene, square, side, MouseButton::Left);
+            }
+        }
+        assert_eq!(scene.puzzle.status(), GameStatus::Won);
+        // Undone and done again, it flashes: the second of its five frames.
+        scene.press(0, 0, Button::new(ButtonKind::Ui(UiAction::Undo)));
+        scene
+            .puzzle
+            .process_key(0, 0, Button::new(ButtonKind::Ui(UiAction::Redo)));
+        scene.puzzle.timer(0.2);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("palisade-flash-{theme}"), &scene.canvas);
+    }
+}
+
+#[test]
 fn pegs() {
     let mut scene = Scene::id("Pegs", "7x7cross#1");
     check("pegs-start", &scene.canvas);
@@ -1508,6 +1641,7 @@ fn themes() {
             "Mosaic",
             "Net",
             "Netslide",
+            "Palisade",
             "Pegs",
             "Range",
             "Same Game",

@@ -130,6 +130,13 @@ powered_outline = "#0e7490"
 barrier_outline = "#991b1b"
 box_outline = "#09090b"
 
+# Palisade: dark enough for the light walls to stand out.
+[game.palisade]
+undecided = "#7a6a1e"
+
+[game.palisade.overrides]
+no_wall = "#3a3a40"
+
 # Pegs: the cursor lightens both pegs and holes. Mirroring would darken
 # them.
 [game.pegs]

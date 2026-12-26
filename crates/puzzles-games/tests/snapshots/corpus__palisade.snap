@@ -1,0 +1,864 @@
+---
+source: crates/puzzles-games/tests/corpus.rs
+expression: "corpus::<puzzles_games::palisade::Palisade>()"
+---
+5x5n5#0
+desc: a2b22b12c33a2a3a22b2
+aux: SICKICLBJHFKNJNKHCLGJLFMEF
+solve: SICKICLBJHFKNJNKHCLGJLFMEF
+text:
+  +---+---+---+---+---+
+  |     2           2 |
+  +   +   +   +   +   +
+  | 2           1   2 |
+  +   +   +   +   +   +
+  |             3   3 |
+  +   +   +   +   +   +
+  |     2       3     |
+  +   +   +   +   +   +
+  | 2   2           2 |
+  +---+---+---+---+---+
+5x5n5#1
+desc: d21c1a3d3c2
+aux: SICKICHFJLBNMDGNKMEECLEEGN
+solve: SICKICHFJLBNMDGNKMEECLEEGN
+text:
+  +---+---+---+---+---+
+  |                 2 |
+  +   +   +   +   +   +
+  | 1               1 |
+  +   +   +   +   +   +
+  |     3             |
+  +   +   +   +   +   +
+  |     3             |
+  +   +   +   +   +   +
+  | 2                 |
+  +---+---+---+---+---+
+5x5n5#2
+desc: b1c23b2d33a2e2
+aux: SMEAGKICNIFLBMFKKNKIBLEFLF
+solve: SMEAGKICNIFLBMFKKNKIBLEFLF
+text:
+  +---+---+---+---+---+
+  |         1         |
+  +   +   +   +   +   +
+  |     2   3         |
+  +   +   +   +   +   +
+  | 2                 |
+  +   +   +   +   +   +
+  | 3   3       2     |
+  +   +   +   +   +   +
+  |                 2 |
+  +---+---+---+---+---+
+5x5n5#3
+desc: c1d3d2a1a1e32
+aux: SKMEAGLAGNKKNICJHCHFJLFNMF
+solve: SKMEAGLAGNKKNICJHCHFJLFNMF
+text:
+  +---+---+---+---+---+
+  |             1     |
+  +   +   +   +   +   +
+  |             3     |
+  +   +   +   +   +   +
+  |             2     |
+  +   +   +   +   +   +
+  | 1       1         |
+  +   +   +   +   +   +
+  |             3   2 |
+  +---+---+---+---+---+
+5x5n5#4
+desc: e1c1h3a2c2
+aux: SICKICHFJLBNKLCNIBKNKLFLEF
+solve: SICKICHFJLBNKLCNIBKNKLFLEF
+text:
+  +---+---+---+---+---+
+  |                   |
+  +   +   +   +   +   +
+  | 1               1 |
+  +   +   +   +   +   +
+  |                   |
+  +   +   +   +   +   +
+  |             3     |
+  +   +   +   +   +   +
+  | 2               2 |
+  +---+---+---+---+---+
+5x5n5#5
+desc: d33a2a131a2a2d22a1
+aux: SIEEGKNICIBMDFLFIAGICLFMDF
+solve: SIEEGKNICIBMDFLFIAGICLFMDF
+text:
+  +---+---+---+---+---+
+  |                 3 |
+  +   +   +   +   +   +
+  | 3       2       1 |
+  +   +   +   +   +   +
+  | 3   1       2     |
+  +   +   +   +   +   +
+  | 2                 |
+  +   +   +   +   +   +
+  | 2   2       1     |
+  +---+---+---+---+---+
+5x5n5#6
+desc: b1c232a2d33g2
+aux: SMEAGKICNIFLBMFKKNKIBLEFLF
+solve: SMEAGKICNIFLBMFKKNKIBLEFLF
+text:
+  +---+---+---+---+---+
+  |         1         |
+  +   +   +   +   +   +
+  |     2   3   2     |
+  +   +   +   +   +   +
+  | 2                 |
+  +   +   +   +   +   +
+  | 3   3             |
+  +   +   +   +   +   +
+  |                 2 |
+  +---+---+---+---+---+
+5x5n5#7
+desc: 2d32b1b1e3d1
+aux: SIEEGKNICMBKLDGJHEGKNNMEDG
+solve: SIEEGKNICMBKLDGJHEGKNNMEDG
+text:
+  +---+---+---+---+---+
+  | 2                 |
+  +   +   +   +   +   +
+  | 3   2           1 |
+  +   +   +   +   +   +
+  |         1         |
+  +   +   +   +   +   +
+  |             3     |
+  +   +   +   +   +   +
+  |             1     |
+  +---+---+---+---+---+
+5x5n5#8
+desc: 2b1a1e2221
+aux: SICIAGHFLFKNICIBMDFLFMEEEG
+solve: SICIAGHFLFKNICIBMDFLFMEEEG
+text:
+  +---+---+---+---+---+
+  | 2           1     |
+  +   +   +   +   +   +
+  | 1                 |
+  +   +   +   +   +   +
+  |     2   2   2   1 |
+  +   +   +   +   +   +
+  |                   |
+  +   +   +   +   +   +
+  |                   |
+  +---+---+---+---+---+
+5x5n5#9
+desc: g133d2b22c13
+aux: SKMEECJIAGNJLFICJICLBNLDGN
+solve: SKMEECJIAGNJLFICJICLBNLDGN
+text:
+  +---+---+---+---+---+
+  |                   |
+  +   +   +   +   +   +
+  |         1   3   3 |
+  +   +   +   +   +   +
+  |                 2 |
+  +   +   +   +   +   +
+  |         2   2     |
+  +   +   +   +   +   +
+  |         1   3     |
+  +---+---+---+---+---+
+8x6n6#0
+desc: a1d1b3b121a1g22j12a12c1a2
+aux: SMAEEGMACKNMEACHFHAGKLFNKLFMDEEGJIACIACIBLDFLDFLF
+solve: SMAEEGMACKNMEACHFHAGKLFNKLFMDEEGJIACIACIBLDFLDFLF
+text:
+  +---+---+---+---+---+---+---+---+
+  |     1                   1     |
+  +   +   +   +   +   +   +   +   +
+  |     3           1   2   1     |
+  +   +   +   +   +   +   +   +   +
+  | 1                             |
+  +   +   +   +   +   +   +   +   +
+  | 2   2                         |
+  +   +   +   +   +   +   +   +   +
+  |                 1   2       1 |
+  +   +   +   +   +   +   +   +   +
+  | 2               1       2     |
+  +---+---+---+---+---+---+---+---+
+8x6n6#1
+desc: i2d1b1b32c2221e3a212b12a3232
+aux: SIEGIAGIGJICHFIBKJHBNKLFJNLFIBICJICMDFHFJLDEGMFMF
+solve: SIEGIAGIGJICHFIBKJHBNKLFJNLFIBICJICMDFHFJLDEGMFMF
+text:
+  +---+---+---+---+---+---+---+---+
+  |                               |
+  +   +   +   +   +   +   +   +   +
+  |     2                   1     |
+  +   +   +   +   +   +   +   +   +
+  |     1           3   2         |
+  +   +   +   +   +   +   +   +   +
+  |     2   2   2   1             |
+  +   +   +   +   +   +   +   +   +
+  |         3       2   1   2     |
+  +   +   +   +   +   +   +   +   +
+  |     1   2       3   2   3   2 |
+  +---+---+---+---+---+---+---+---+
+8x6n6#2
+desc: a331c2a33a3a2c1s33b31
+aux: SIGMAECICJKKNKNLBJJHCLECJJJHFKKJNNJNIBJNKMFMDFLEF
+solve: SIGMAECICJKKNKNLBJJHCLECJJJHFKKJNNJNIBJNKMFMDFLEF
+text:
+  +---+---+---+---+---+---+---+---+
+  |     3   3   1               2 |
+  +   +   +   +   +   +   +   +   +
+  |     3   3       3       2     |
+  +   +   +   +   +   +   +   +   +
+  |         1                     |
+  +   +   +   +   +   +   +   +   +
+  |                               |
+  +   +   +   +   +   +   +   +   +
+  |                         3   3 |
+  +   +   +   +   +   +   +   +   +
+  |         3   1                 |
+  +---+---+---+---+---+---+---+---+
+8x6n6#3
+desc: a2b231a1d21a3c2g1c12f2e13
+aux: SICMECMACHDGKLCHFNICHCNNKKLBLBIEBHCLGNNKNLDGMEEDG
+solve: SICMECMACHDGKLCHFNICHCNNKKLBLBIEBHCLGNNKNLDGMEEDG
+text:
+  +---+---+---+---+---+---+---+---+
+  |     2           2   3   1     |
+  +   +   +   +   +   +   +   +   +
+  | 1                   2   1     |
+  +   +   +   +   +   +   +   +   +
+  | 3               2             |
+  +   +   +   +   +   +   +   +   +
+  |                 1             |
+  +   +   +   +   +   +   +   +   +
+  | 1   2                         |
+  +   +   +   +   +   +   +   +   +
+  | 2                       1   3 |
+  +---+---+---+---+---+---+---+---+
+8x6n6#4
+desc: 2c1c23b33b3a1a32e32c1a31e23
+aux: SIECMAECKJKNKNKNJNLAFKLEFICNKLEECHBMDEEGNLFMEEEEG
+solve: SIECMAECKJKNKNKNJNLAFKLEFICNKLEECHBMDEEGNLFMEEEEG
+text:
+  +---+---+---+---+---+---+---+---+
+  | 2               1             |
+  +   +   +   +   +   +   +   +   +
+  | 2   3           3   3         |
+  +   +   +   +   +   +   +   +   +
+  | 3       1       3   2         |
+  +   +   +   +   +   +   +   +   +
+  |             3   2             |
+  +   +   +   +   +   +   +   +   +
+  | 1       3   1                 |
+  +   +   +   +   +   +   +   +   +
+  |     2   3                     |
+  +---+---+---+---+---+---+---+---+
+8x6n6#5
+desc: b22b1c1a1a1a1h33b121b3b23a31b2a3
+aux: SKICICIACJLBHBLDFHGJLFKICJKNMEBLBNJMECLGJMDEGLEGN
+solve: SKICICIACJLBHBLDFHGJLFKICJKNMEBLBNJMECLGJMDEGLEGN
+text:
+  +---+---+---+---+---+---+---+---+
+  |         2   2           1     |
+  +   +   +   +   +   +   +   +   +
+  |         1       1       1     |
+  +   +   +   +   +   +   +   +   +
+  | 1                             |
+  +   +   +   +   +   +   +   +   +
+  |     3   3           1   2   1 |
+  +   +   +   +   +   +   +   +   +
+  |         3           2   3     |
+  +   +   +   +   +   +   +   +   +
+  | 3   1           2       3     |
+  +---+---+---+---+---+---+---+---+
+8x6n6#6
+desc: e12g1b1k2d30b1a22c12
+aux: SIEAGMACKNKNMCLBJKHCKHCNJJHFJLFKJJNM@GIBJLEGNMDFN
+solve: SIEAGMACKNKNMCLBJKHCKHCNJJHFJLFKJJNM@GIBJLEGNMDFN
+text:
+  +---+---+---+---+---+---+---+---+
+  |                     1   2     |
+  +   +   +   +   +   +   +   +   +
+  |                         1     |
+  +   +   +   +   +   +   +   +   +
+  |     1                         |
+  +   +   +   +   +   +   +   +   +
+  |                     2         |
+  +   +   +   +   +   +   +   +   +
+  |         3   0           1     |
+  +   +   +   +   +   +   +   +   +
+  | 2   2               1   2     |
+  +---+---+---+---+---+---+---+---+
+8x6n6#7
+desc: d2a1d22a12i3h2233e23213
+aux: SKMEACIACLAGLFLDFKJMCMEECJNKLECKJLEFIGNJNMEEFMEDG
+solve: SKMEACIACLAGLFLDFKJMCMEECJNKLECKJLEFIGNJNMEEFMEDG
+text:
+  +---+---+---+---+---+---+---+---+
+  |                 2       1     |
+  +   +   +   +   +   +   +   +   +
+  |             2   2       1   2 |
+  +   +   +   +   +   +   +   +   +
+  |                               |
+  +   +   +   +   +   +   +   +   +
+  |     3                         |
+  +   +   +   +   +   +   +   +   +
+  |         2   2   3   3         |
+  +   +   +   +   +   +   +   +   +
+  |             2   3   2   1   3 |
+  +---+---+---+---+---+---+---+---+
+8x6n6#8
+desc: f12e22a1c3f23a2d1b2a2a222312
+aux: SKKMCMEACJLCLECLFHCLEGNIGLFMCMAFKIACHCNIBLDFLFMDF
+solve: SKKMCMEACJLCLECLFHCLEGNIGLFMCMAFKIACHCNIBLDFLFMDF
+text:
+  +---+---+---+---+---+---+---+---+
+  |                         1   2 |
+  +   +   +   +   +   +   +   +   +
+  |                     2   2     |
+  +   +   +   +   +   +   +   +   +
+  | 1               3             |
+  +   +   +   +   +   +   +   +   +
+  |             2   3       2     |
+  +   +   +   +   +   +   +   +   +
+  |             1           2     |
+  +   +   +   +   +   +   +   +   +
+  | 2       2   2   2   3   1   2 |
+  +---+---+---+---+---+---+---+---+
+8x6n6#9
+desc: a22d211d23d2f33d22d1212a2b3
+aux: SICICIEECHBLBNICNLFKJIDFKMEBNNKIBICLGIBLBLDEGLDGN
+solve: SICICIEECHBLBNICNLFKJIDFKMEBNNKIBICLGIBLBLDEGLDGN
+text:
+  +---+---+---+---+---+---+---+---+
+  |     2   2                   2 |
+  +   +   +   +   +   +   +   +   +
+  | 1   1                   2   3 |
+  +   +   +   +   +   +   +   +   +
+  |                 2             |
+  +   +   +   +   +   +   +   +   +
+  |             3   3             |
+  +   +   +   +   +   +   +   +   +
+  |     2   2                   1 |
+  +   +   +   +   +   +   +   +   +
+  | 2   1   2       2           3 |
+  +---+---+---+---+---+---+---+---+
+10x8n8#0
+desc: a2a1d1c3222b1a13d3b2c2d121c1a0b132a2131d213232
+aux: SKIEAAGMEACJNKLFIEGHBHGLEEFMCLFJMCIAGKLACHGJHBM@CLBNIBLDGHBKNKLDGIGLFHCLEEEFMEEDF
+solve: SKIEAAGMEACJNKLFIEGHBHGLEEFMCLFJMCIAGKLACHGJHBM@CLBNIBLDGHBKNKLDGIGLFHCLEEEFMEEDF
+text:
+  +---+---+---+---+---+---+---+---+---+---+
+  |     2       1                   1     |
+  +   +   +   +   +   +   +   +   +   +   +
+  |         3   2   2   2           1     |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 1   3                   3           2 |
+  +   +   +   +   +   +   +   +   +   +   +
+  |             2                   1   2 |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 1               1       0           1 |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 3   2       2   1   3   1             |
+  +   +   +   +   +   +   +   +   +   +   +
+  |     2   1   3   2   3   2             |
+  +   +   +   +   +   +   +   +   +   +   +
+  |                                       |
+  +---+---+---+---+---+---+---+---+---+---+
+10x8n8#1
+desc: b12b211d2b22a2b1a21b33220b21e2c0m122a2f22a1
+aux: SIAACKMEAACLDDFHACLDFKIACLDDGKKJL@BKIACJJJKLFJL@BJJJLEEDGLFJJHCIACMEEFJLFLDDEGMEF
+solve: SIAACKMEAACLDDFHACLDFKIACLDDGKKJL@BKIACJJJKLFJL@BJJJLEEDGLFJJHCIACMEEFJLFLDDEGMEF
+text:
+  +---+---+---+---+---+---+---+---+---+---+
+  |         1   2           2   1   1     |
+  +   +   +   +   +   +   +   +   +   +   +
+  |             2           2   2       2 |
+  +   +   +   +   +   +   +   +   +   +   +
+  |         1       2   1           3   3 |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 2   2   0           2   1             |
+  +   +   +   +   +   +   +   +   +   +   +
+  |         2               0             |
+  +   +   +   +   +   +   +   +   +   +   +
+  |                                       |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 1   2   2       2                     |
+  +   +   +   +   +   +   +   +   +   +   +
+  |     2   2       1                     |
+  +---+---+---+---+---+---+---+---+---+---+
+10x8n8#2
+desc: a2e21a1c0e12b0a1i11l21c1a22a23332a1b1c1d2
+aux: SICIGKMEEACHBJI@CICHFHFJL@FHBNKJM@GNMDDGJNKNMEEEACJIDAGIACLFJJKNKLDDCIBNLEDEEGNLF
+solve: SICIGKMEEACHBJI@CICHFHFJL@FHBNKJM@GNMDDGJNKNMEEEACJIDAGIACLFJJKNKLDDCIBNLEDEEGNLF
+text:
+  +---+---+---+---+---+---+---+---+---+---+
+  |     2                       2   1     |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 1               0                     |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 1   2           0       1             |
+  +   +   +   +   +   +   +   +   +   +   +
+  |                         1   1         |
+  +   +   +   +   +   +   +   +   +   +   +
+  |                                       |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 2   1               1       2   2     |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 2   3   3   3   2       1           1 |
+  +   +   +   +   +   +   +   +   +   +   +
+  |             1                   2     |
+  +---+---+---+---+---+---+---+---+---+---+
+10x8n8#3
+desc: a112a1h312a0a222a3c2c10b20g223g2i2a1b2b11a2a1
+aux: SMAACMACIACKLDDGHFL@BLCICMBICLFKJH@CNL@ECJJLDFICNKNJLEGKLDEDGHAGI@CIAACLFMDDFLDDF
+solve: SMAACMACIACKLDDGHFL@BLCICMBICLFKJH@CNL@ECJJLDFICNKNJLEGKLDEDGHAGI@CIAACLFMDDFLDDF
+text:
+  +---+---+---+---+---+---+---+---+---+---+
+  |     1   1   2       1                 |
+  +   +   +   +   +   +   +   +   +   +   +
+  |                 3   1   2       0     |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 2   2   2       3               2     |
+  +   +   +   +   +   +   +   +   +   +   +
+  |         1   0           2   0         |
+  +   +   +   +   +   +   +   +   +   +   +
+  |                     2   2   3         |
+  +   +   +   +   +   +   +   +   +   +   +
+  |                     2                 |
+  +   +   +   +   +   +   +   +   +   +   +
+  |                     2       1         |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 2           1   1       2       1     |
+  +---+---+---+---+---+---+---+---+---+---+
+10x8n8#4
+desc: 2a1a2c2b12b1320b2b2a33a3a12331d2b222a1b21a2f2a21d0a321
+aux: SIAAGIAEGICHDFKHBME@FNIEFLFKKJKIBIGMABJNJLFJICLBHEFIAFLDCJNICLFIACJNI@BMEDDFLGLDF
+solve: SIAAGIAEGICHDFKHBME@FNIEFLFKKJKIBIGMABJNJLFJICLBHEFIAFLDCJNICLFIACJNI@BMEDDFLGLDF
+text:
+  +---+---+---+---+---+---+---+---+---+---+
+  | 2       1       2               2     |
+  +   +   +   +   +   +   +   +   +   +   +
+  |     1   2           1   3   2   0     |
+  +   +   +   +   +   +   +   +   +   +   +
+  |     2           2       3   3       3 |
+  +   +   +   +   +   +   +   +   +   +   +
+  |     1   2   3   3   1                 |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 2           2   2   2       1         |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 2   1       2                         |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 2       2   1                   0     |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 3   2   1                             |
+  +---+---+---+---+---+---+---+---+---+---+
+10x8n8#5
+desc: e1f311g3a33e23a21a1b122a232d1121c11b3b2b23h2
+aux: SIAGIAAGIACLBMDDFIDDFKJMCKKNICKJLGJJHEDFJHCIBJNIGIBHBHFHCJMDBLFNMDFLECNMEEEEEEGLG
+solve: SIAGIAAGIACLBMDDFIDDFKJMCKKNICKJLGJJHEDFJHCIBJNIGIBHBHFHCJMDBLFNMDFLECNMEEEEEEGLG
+text:
+  +---+---+---+---+---+---+---+---+---+---+
+  |                     1                 |
+  +   +   +   +   +   +   +   +   +   +   +
+  |         3   1   1                     |
+  +   +   +   +   +   +   +   +   +   +   +
+  |         3       3   3                 |
+  +   +   +   +   +   +   +   +   +   +   +
+  |     2   3       2   1       1         |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 1   2   2       2   3   2             |
+  +   +   +   +   +   +   +   +   +   +   +
+  |     1   1   2   1               1   1 |
+  +   +   +   +   +   +   +   +   +   +   +
+  |         3           2           2   3 |
+  +   +   +   +   +   +   +   +   +   +   +
+  |                                 2     |
+  +---+---+---+---+---+---+---+---+---+---+
+10x8n8#6
+desc: 3b1d1232a3g2a3a1b22132312f1a121j31b11c1b12a1d1
+aux: SMEEAEEGIACKICNIACL@BJLBMDDDGLFHGJMACIACKJMDGHFHDFJLEGMBMFMABIAACNIACLBLDDFMDDDGN
+solve: SMEEAEEGIACKICNIACL@BJLBMDDDGLFHGJMACIACKJMDGHFHDFJLEGMBMFMABIAACNIACLBLDDFMDDDGN
+text:
+  +---+---+---+---+---+---+---+---+---+---+
+  | 3           1                   1   2 |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 3   2       3                         |
+  +   +   +   +   +   +   +   +   +   +   +
+  |     2       3       1           2   2 |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 1   3   2   3   1   2                 |
+  +   +   +   +   +   +   +   +   +   +   +
+  |         1       1   2   1             |
+  +   +   +   +   +   +   +   +   +   +   +
+  |                             3   1     |
+  +   +   +   +   +   +   +   +   +   +   +
+  |     1   1               1           1 |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 2       1                   1         |
+  +---+---+---+---+---+---+---+---+---+---+
+10x8n8#7
+desc: 22a22222c1c3a211e3b3b1a21c1a1a1a2c23a22c1b3a122e22a1c1a1
+aux: SICMEEECIACLDEEEGJLDBICMAAGLGKJHBKLBIEEBNHBHCJNICLGLFLBNMD@EGIACLEGKNICLDDEGMDEDF
+solve: SICMEEECIACLDEEEGJLDBICMAAGLGKJHBKLBIEEBNHBHCJNICLGLFLBNMD@EGIACLEGKNICLDDEGMDEDF
+text:
+  +---+---+---+---+---+---+---+---+---+---+
+  | 2   2       2   2   2   2   2         |
+  +   +   +   +   +   +   +   +   +   +   +
+  |     1               3       2   1   1 |
+  +   +   +   +   +   +   +   +   +   +   +
+  |                     3           3     |
+  +   +   +   +   +   +   +   +   +   +   +
+  |     1       2   1               1     |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 1       1       2               2   3 |
+  +   +   +   +   +   +   +   +   +   +   +
+  |     2   2               1           3 |
+  +   +   +   +   +   +   +   +   +   +   +
+  |     1   2   2                       2 |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 2       1               1       1     |
+  +---+---+---+---+---+---+---+---+---+---+
+10x8n8#8
+desc: 33b11e3a2f1a3d3c3333b0d1d22c1b21f112221f12b2
+aux: SKMEEAAGIACJMECLFMD@FHEGHEEGKNKJKKNMCI@EFJJHCKJLFICNJHBJLACHBIBLBHCLFHBLDGNLDEGLF
+solve: SKMEEAAGIACJMECLFMD@FHEGHEEGKNKJKKNMCI@EFJJHCKJLFICNJHBJLACHBIBLBHCLFHBLDGNLDEGLF
+text:
+  +---+---+---+---+---+---+---+---+---+---+
+  | 3   3           1   1                 |
+  +   +   +   +   +   +   +   +   +   +   +
+  |     3       2                         |
+  +   +   +   +   +   +   +   +   +   +   +
+  | 1       3                   3         |
+  +   +   +   +   +   +   +   +   +   +   +
+  |     3   3   3   3           0         |
+  +   +   +   +   +   +   +   +   +   +   +
+  |         1                   2   2     |
+  +   +   +   +   +   +   +   +   +   +   +
+  |         1           2   1             |
+  +   +   +   +   +   +   +   +   +   +   +
+  |             1   1   2   2   2   1     |
+  +   +   +   +   +   +   +   +   +   +   +
+  |                     1   2           2 |
+  +---+---+---+---+---+---+---+---+---+---+
+10x8n8#9
+desc: 33a1a1c2c23a31a3m01a1d1c1a2f2a221c1a3b33h322
+aux: SKKIAEAGIECJJLFKNMBKNJHGIBICJJKJJM@BHBNJJJHGLFHBIBJJNIECLFLBJJIBKNIAGNJNLFLEDFMEF
+solve: SKKIAEAGIECJJLFKNMBKNJHGIBICJJKJJM@BHBNJJJHGLFHBIBJJNIECLFLBJJIBKNIAGNJNLFLEDFMEF
+text:
+  +---+---+---+---+---+---+---+---+---+---+
+  | 3   3       1       1               2 |
+  +   +   +   +   +   +   +   +   +   +   +
+  |             2   3       3   1       3 |
+  +   +   +   +   +   +   +   +   +   +   +
+  |                                       |
+  +   +   +   +   +   +   +   +   +   +   +
+  |             0   1       1             |
+  +   +   +   +   +   +   +   +   +   +   +
+  |     1               1       2         |
+  +   +   +   +   +   +   +   +   +   +   +
+  |                 2       2   2   1     |
+  +   +   +   +   +   +   +   +   +   +   +
+  |         1       3           3   3     |
+  +   +   +   +   +   +   +   +   +   +   +
+  |                             3   2   2 |
+  +---+---+---+---+---+---+---+---+---+---+
+15x12n10#0
+desc: 33f123a3a2a1f1b0a1b1a0b12g1211d1a122e3a2a0a121a2d1a2a21c213221022a1e0f2213c2a310c223c2h1d0b11a1b2211b3a112b11
+aux: SKMEECMEAAEGKMACHAGKLACHBIE@CHBHBI@CLBLFNKLBLBHFHDDGNIACHCJKJJMFMECM@@BLBNJJNMAACJKLDFKJIBNICH@FJHAEEFJH@GHBLBIFLBKMEFLBKH@CNJICNHAACKNJLDFMFH@CLD@FHABIAAACLDDEGNMDDFLDDDFMEEEEEEEEG
+solve: SKMEECMEAAEGKMACHAGKLACHBIE@CHBHBI@CLBLFNKLBLBHFHDDGNIACHCJKJJMFMECM@@BLBNJJNMAACJKLDFKJIBNICH@FJHAEEFJH@GHBLBIFLBKMEFLBKH@CNJICNHAACKNJLDFMFH@CLD@FHABIAAACLDDEGNMDDFLDDDFMEEEEEEEEG
+text:
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+  | 3   3                           1   2   3       3       2 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     1                           1           0       1     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     1       0           1   2                             |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 1   2   1   1                   1       1   2   2         |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |             3       2       0       1   2   1       2     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |             1       2       2   1               2   1   3 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 2   2   1   0   2   2       1                       0     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |                     2   2   1   3               2       3 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 1   0               2   2   3               2             |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |                     1                   0           1   1 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     1           2   2   1   1           3       1   1   2 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |         1   1                                             |
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+15x12n10#1
+desc: c1a2b2a1b2b11b1c0a2e3a1121a321b12a3d3d02b01d0c2c2c0d1a3c3d2c012c3a0f321b1a1j1c2c001a3b233g2b11a22a11j1
+aux: SIAAAGIGKIAAAGICHDDFIBIBL@DFM@BNKMEDBLDCNIACLBIBMECLGKLCL@@CJH@AGJMA@GLGLDFJLDFI@CHFIACMECNMACLDFJMD@DEGHCKH@GIGLGKNIACHBJHBIFIACJIDDBLBJLFJM@@BJNICLGNHACLCLDFLEDDGICLDDGLEGMEEEEEDF
+solve: SIAAAGIGKIAAAGICHDDFIBIBL@DFM@BNKMEDBLDCNIACLBIBMECLGKLCL@@CJH@AGJMA@GLGLDFJLDFI@CHFIACMECNMACLDFJMD@DEGHCKH@GIGLGKNIACHBJHBIFIACJIDDBLBJLFJM@@BJNICLGNHACLCLDFLEDDGICLDDGLEGMEEEEEDF
+text:
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+  |             1       2           2       1           2     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     1   1           1               0       2             |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |         3       1   1   2   1       3   2   1           1 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 2       3                   3                   0   2     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     0   1                   0               2             |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 2               0                   1       3             |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 3                   2               0   1   2             |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 3       0                           3   2   1           1 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     1                                           1         |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     2               0   0   1       3           2   3   3 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |                             2           1   1       2   2 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     1   1                                           1     |
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+15x12n10#2
+desc: a1m22c12a1b1a1g2b13a12b2c2a212a203c101d1d1a323a1a221a1302b1c31a3b2d3e33a3d3d11a3g1b3c03c11a2b3a21c1a23a21d2d22
+aux: SIAEEEEEGKMEEEACLFIAAACIBMEACHBICLDDDFH@AGHBLFHFIAACKLDFKL@GKJMD@DFLEAAFKNIBJMCNMAECLBIBM@FLCHECJKHGNHDCJKKJNKJJJNKMBKNJJJNKJJNHAFKNJMFJHABJLGHBI@GHCMBHDFHAGLFHFIDDGJNMEDFMEEFMFMEEF
+solve: SIAEEEEEGKMEEEACLFIAAACIBMEACHBICLDDDFH@AGHBLFHFIAACKLDFKL@GKJMD@DFLEAAFKNIBJMCNMAECLBIBM@FLCHECJKHGNHDCJKKJNKJJJNKMBKNJJJNKJJNHAFKNJMFJHABJLGHBI@GHCMBHDFHAGLFHFIDDGJNMEDFMEEFMFMEEF
+text:
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+  |     1                                                     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 2   2               1   2       1           1       1     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |                         2           1   3       1   2     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     2               2       2   1   2       2   0   3     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |         1   0   1                   1                   1 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     3   2   3       1       2   2   1       1   3   0   2 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |         1               3   1       3           2         |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |         3                       3   3       3             |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     3                   1   1       3                     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |         1           3               0   3               1 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 1       2           3       2   1               1       2 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 3       2   1                   2                   2   2 |
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+15x12n10#3
+desc: 213b3b1g22a1b31a3g22b2211b3d2b21332b11e1c21a22111a01d3a12a2a0a1b22a211a121b213a203b11c1e1g1e2b223112111a323c1c2e1232c1
+aux: SIAGICMEEACMAAACHFIDDEEGHBKLD@FJMFICMACLBHEGNKLECLDCLBKNJMEABICNICHCJLEBICLBHBM@BHFJKKNHFKJH@GHBNIFJLABIBJHFKLDGNI@GLFHBNNIBMEECHBMEEDFKMDDEECJLDGICMABIAAACNJMEA@DGHBLDDDFMDEGLFMEDF
+solve: SIAGICMEEACMAAACHFIDDEEGHBKLD@FJMFICMACLBHEGNKLECLDCLBKNJMEABICNICHCJLEBICLBHBM@BHFJKKNHFKJH@GHBNIFJLABIBJHFKLDGNI@GLFHBNNIBMEECHBMEEDFKMDDEECJLDGICMABIAAACNJMEA@DGHBLDDDFMDEGLFMEDF
+text:
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+  | 2   1   3           3           1                         |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     2   2       1           3   1       3                 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |             2   2           2   2   1   1           3     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |             2           2   1   3   3   2           1   1 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |                     1               2   1       2   2   1 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 1   1       0   1                   3       1   2       2 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     0       1           2   2       2   1   1       1   2 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 1           2   1   3       2   0   3           1   1     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |         1                       1                         |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     1                       2           2   2   3   1   1 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 2   1   1   1       3   2   3               1             |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 2                       1   2   3   2               1     |
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+15x12n10#4
+desc: a1a3a1a23a1b2a1a1d3a1a32b32b322122a1h0b132d1c11a31a3221b13a3231a13i13a1b02c3k0a2b0f1b0c222f03d3a1111c221c1a223
+aux: SIACMAAAEGIAEACKHDDCHDFKMDFKLFJNICJNICHCIEDEEFI@FNI@BLBNIEEACHBMEDDFKHCNICHBLDGKMCMBLDGHBLFIEEFKHGHAGI@FICJMAABJMDBMDFI@BLCH@FLECNIACL@BKJLFIACLGH@@GLFJNKMDDDAGLDFIACLEDEEEGNMEEEDDF
+solve: SIACMAAAEGIAEACKHDDCHDFKMDFKLFJNICJNICHCIEDEEFI@FNI@BLBNIEEACHBMEDDFKHCNICHBLDGKMCMBLDGHBLFIEEFKHGHAGI@FICJMAABJMDBMDFI@BLCH@FLECNIACL@BKJLFIACLGH@@GLFJNKMDDDAGLDFIACLEDEEEGNMEEEDDF
+text:
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+  |     1       3       1       2   3       1           2     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 1       1                   3       1       3   2         |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 3   2           3   2   2   1   2   2       1             |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |                     0           1   3   2                 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 1               1   1       3   1       3   2   2   1     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     1   3       3   2   3   1       1   3                 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |                     1   3       1           0   2         |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     3                                               0     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 2           0                           1           0     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |         2   2   2                           0   3         |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |         3       1   1   1   1               2   2   1     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |         1       2   2   3                                 |
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+15x12n10#5
+desc: k1g1b1a301a1111a1b2a1223g122c3d11a3b20f1221a10g3d11a1c30c10a2g1b3c3b23b12a1h2a112b131f22b2b3a13e111b2
+aux: SMEEEEEEEEGIACICICKIACIACM@DBHBHBJH@BLDDCJKNHFHBJHDFIACJNLEFKHBJNICL@BJIEEEBLFHCH@CLBNNIAGJICLBHDDGLGM@BKJH@CJNIAEAGKHBJNHDFNM@FKNIBLFHCJIAEGNIFIDDEGHBNHBMAABMFIAACHBMDDGLDFMEDDDFLF
+solve: SMEEEEEEEEGIACICICKIACIACM@DBHBHBJH@BLDDCJKNHFHBJHDFIACJNLEFKHBJNICL@BJIEEEBLFHCH@CLBNNIAGJICLBHDDGLGM@BKJH@CJNIAEAGKHBJNHDFNM@FKNIBLFHCJIAEGNIFIDDEGHBNHBMAABMFIAACHBMDDGLDFMEDDDFLF
+text:
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+  |                                             1             |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |                 1           1       3   0   1       1   1 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 1   1       1           2       1   2   2   3             |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |                 1   2   2               3                 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 1   1       3           2   0                           1 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 2   2   1       1   0                               3     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |             1   1       1               3   0             |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 1   0       2                               1           3 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |             3           2   3           1   2       1     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |                             2       1   1   2           1 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 3   1                           2   2           2         |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 3       1   3                       1   1   1           2 |
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+15x12n10#6
+desc: b1a2d22b1c0a20b1a1e11a22c3a11f1c221a23112c1c2a0b3122a01b1a3g232a3b2a20d2c1a11d2a1232b12a3c222a3c01c3d2a0c1101a12a2a1b22e2
+aux: SKIACIAAGMECMEACJH@FL@BMAGHACLBJHBICLDGJKLDDGJJLFHDEECJLAACMBHCKNIACJHCL@BKNHFLE@DFNHFKLFHCJKMCNIGKNKLEE@FNHCLEBMDEDAEGNKI@DEGLCIACNMEEBLFIAGKNL@BIAAGJIA@FI@ACHBH@BIBLDFMDDDFLFLDFLF
+solve: SKIACIAAGMECMEACJH@FL@BMAGHACLBJHBICLDGJKLDDGJJLFHDEECJLAACMBHCKNIACJHCL@BKNHFLE@DFNHFKLFHCJKMCNIGKNKLEE@FNHCLEBMDEDAEGNKI@DEGLCIACNMEEBLFIAGKNL@BIAAGJIA@FI@ACHBH@BIBLDFMDDDFLFLDFLF
+text:
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+  |         1       2                   2   2           1     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |         0       2   0           1       1                 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     1   1       2   2               3       1   1         |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |                 1               2   2   1       2   3   1 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 1   2               1               2       0           3 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 1   2   2       0   1           1       3                 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |             2   3   2       3           2       2   0     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |             2               1       1   1                 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 2       1   2   3   2           1   2       3             |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 2   2   2       3               0   1               3     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |             2       0               1   1   0   1       1 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 2       2       1           2   2                       2 |
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+15x12n10#7
+desc: b321a232f1a321c21b20b0e210c02b1d3113e3a1a1c3a11c3a1233g322122a322e11a2e2d1c2a221a2c12d201b22b20a3a0d0b2c2a1d2a11a2
+aux: SICMEAACMEEEAGICHBMCH@FKIACJI@BL@CJLFIFH@FJH@FKLBHCIBMDBMFLFKHGNHBHDEGNIAAAFJKMDFNMEECLDDFKJLAEEEGICJMEAABHGJKMAA@FJMCLDBJMFHCLDFIBKLACNJICL@AGKLFHCL@CNH@CLBI@ACL@CLFMDDDGNLDDDGLDEG
+solve: SICMEAACMEEEAGICHBMCH@FKIACJI@BL@CJLFIFH@FJH@FKLBHCIBMDBMFLFKHGNHBHDEGNIAAAFJKMDFNMEECLDDFKJLAEEEGICJMEAABHGJKMAA@FJMCLDBJMFHCLDFIBKLACNJICL@AGKLFHCL@CNH@CLBI@ACL@CLFMDDDGNLDDDGLDEG
+text:
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+  |         3   2   1       2   3   2                         |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 1       3   2   1               2   1           2   0     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     0                       2   1   0               0   2 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |         1                   3   1   1   3                 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     3       1       1               3       1   1         |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     3       1   2   3   3                               3 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 2   2   1   2   2       3   2   2                       1 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 1       2                       2                   1     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |         2       2   2   1       2               1   2     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |             2   0   1           2   2           2   0     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 3       0                   0           2               2 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     1                   2       1   1       2             |
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+15x12n10#8
+desc: a3122b1231b13c11a3b2b22b1f1c2b1h1a1a11e0013a12b2a2a22f1e13e0a1a23a1c2c0a220c3c13e1b11c220d1c2a12a2e0b31a13a1d2
+aux: SKMACICMACMAEAAGHCHBH@GH@CJKLFKHBHFHFMDDFNJIABHFJIFICMEAABLDBJMFNM@@AGLDFMCJJIAECLDFICMACJJNHBKNIECH@CHFJNKHFHEFKJL@BJI@CJNKNKMBNKLFJLDFHADGJKLE@CIFIACHFIABLACLFNM@@BNMDDDGLDEEEGLDF
+solve: SKMACICMACMAEAAGHCHBH@GH@CJKLFKHBHFHFMDDFNJIABHFJIFICMEAABLDBJMFNM@@AGLDFMCJJIAECLDFICMACJJNHBKNIECH@CHFJNKHFHEFKJL@BJI@CJNKNKMBNKLFJLDFHADGJKLE@CIFIACHFIABLACLFNM@@BNMDDDGLDEEEGLDF
+text:
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+  |     3   1   2   2           1   2   3   1           1   3 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |             1   1       3           2           2   2     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     1                           1               2         |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 1                                   1       1       1   1 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |                     0   0   1   3       1   2           2 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     2       2   2                           1             |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |         1   3                       0       1       2   3 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     1               2               0       2   2   0     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |         3               1   3                       1     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     1   1               2   2   0                   1     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |         2       1   2       2                       0     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     3   1       1   3       1                   2         |
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+15x12n10#9
+desc: a1a21a22c3a222d021c0a2a2e2d11c212b1a12b23d2b2e2c2b10e2c12c1a1a1231c2g2231j2c1a2a001c2a10a31c2a1a23b12a0g321d1
+aux: SIACIAACICIGKMECLDBLD@FHFJI@ACJIGLECJIBIBLDDBJJIACNNHBHFIECNJJH@FICLFJKJKLCJJLBKH@GMFJJLCNJHCJJLBMAEBLGHCJHFNLCLCNKLEGHFNNIACLCNKLACMBICM@@DGLCLCH@CNHBKLFIACLGJLDFI@BLEEDDFMEDEEGLDF
+solve: SIACIAACICIGKMECLDBLD@FHFJI@ACJIGLECJIBIBLDDBJJIACNNHBHFIECNJJH@FICLFJKJKLCJJLBKH@GMFJJLCNJHCJJLBMAEBLGHCJHFNLCLCNKLEGHFNNIACLCNKLACMBICM@@DGLCLCH@CNHBKLFIACLGJLDFI@BLEEDDFMEDEEGLDF
+text:
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+  |     1       2   1       2   2               3       2   2 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 2                   0   2   1               0       2     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 2                       2                   1   1         |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     2   1   2           1       1   2           2   3     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |             2           2                       2         |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     2           1   0                       2             |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  | 1   2               1       1       1   2   3   1         |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     2                               2   2   3   1         |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |                                 2               1       2 |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |     0   0   1               2       1   0       3   1     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |         2       1       2   3           1   2       0     |
+  +   +   +   +   +   +   +   +   +   +   +   +   +   +   +   +
+  |                         3   2   1                   1     |
+  +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+

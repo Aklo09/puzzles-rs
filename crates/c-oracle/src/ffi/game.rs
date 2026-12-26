@@ -35,6 +35,7 @@ unsafe extern "C" {
     static net: GameC;
     static netslide: GameC;
     static nullgame: GameC;
+    static palisade: GameC;
     static pegs: GameC;
     static range: GameC;
     static samegame: GameC;
@@ -228,6 +229,13 @@ impl CGame {
     pub fn nullgame() -> Self {
         // SAFETY: a constant struct defined by nullgame.c.
         Self(unsafe { &nullgame })
+    }
+
+    /// `palisade.c`.
+    #[must_use]
+    pub fn palisade() -> Self {
+        // SAFETY: a constant struct defined by palisade.c.
+        Self(unsafe { &palisade })
     }
 
     /// `pegs.c`.

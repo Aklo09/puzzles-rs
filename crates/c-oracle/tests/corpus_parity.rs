@@ -119,6 +119,11 @@ fn netslide_corpus_is_cs() {
 }
 
 #[test]
+fn palisade_corpus_is_cs() {
+    check("palisade", CGame::palisade());
+}
+
+#[test]
 fn pegs_corpus_is_cs() {
     check("pegs", CGame::pegs());
 }

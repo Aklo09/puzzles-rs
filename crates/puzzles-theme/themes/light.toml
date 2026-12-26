@@ -108,6 +108,10 @@ powered_outline = "#18181b"
 barrier_outline = "#18181b"
 box_outline = "#18181b"
 
+# Palisade: softer than Classic's yellow.
+[game.palisade]
+undecided = "#e8cf5a"
+
 # Pegs: softer blue pegs than Classic's. The cursor lightens a peg and
 # darkens a hole, which `highlight` would hide against the background.
 [game.pegs]
