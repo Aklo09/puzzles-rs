@@ -14,6 +14,8 @@ pub mod blackbox;
 pub mod cube;
 #[cfg(feature = "fifteen")]
 pub mod fifteen;
+#[cfg(feature = "filling")]
+pub mod filling;
 #[cfg(feature = "flip")]
 pub mod flip;
 #[cfg(feature = "flood")]
@@ -110,6 +112,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<fifteen::Fifteen>(
         "Sliding block puzzle",
         "Slide the tiles around to arrange them into order.",
+    ),
+    #[cfg(feature = "filling")]
+    GameInfo::of::<filling::Filling>(
+        "Polyomino puzzle",
+        "Mark every square with the area of its containing region.",
     ),
     #[cfg(feature = "flip")]
     GameInfo::of::<flip::Flip>(

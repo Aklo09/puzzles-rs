@@ -49,6 +49,14 @@ blue = "#60a5fa"
 face = "#ffffff"
 blue_face = "#1d4ed8"
 
+# Filling: soft colours behind dark and green numbers. The selection is blue,
+# as Classic's grey would hide the green ones.
+[game.filling]
+selected = "#bfdbfe"
+complete = "#dedee3"
+wrong = "#fecaca"
+cursor = "#2563eb"
+
 # Flood: the cursor and the dot on the next move's squares are drawn on
 # squares of all ten colours, so both are dark.
 [game.flood]

@@ -44,6 +44,12 @@ face = [0.9, 0.9, 0.9]
 [game.fifteen.overrides]
 background = [0.8333334, 0.8333334, 0.8333334]
 
+[game.filling]
+complete = [0.80999994, 0.80999994, 0.80999994]
+cursor = [0.45, 0.45, 0.45]
+selected = [0.63, 0.63, 0.63]
+wrong = [1.0, 0.765, 0.765]
+
 [game.flip]
 right = [1.0, 1.0, 1.0]
 

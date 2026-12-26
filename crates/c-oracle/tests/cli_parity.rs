@@ -3,7 +3,7 @@
 //!
 //! * `roundtrip` against C's `fuzzpuzz` (load, size to `INT_MAX`,
 //!   redraw, save): the same bytes or the same error, for upstream's
-//!   saves (`blackbox.sav`, `cube.sav`, `fifteen.sav`, `flip.sav`, `flood.sav`,
+//!   saves (`blackbox.sav`, `cube.sav`, `fifteen.sav`, `filling.sav`, `flip.sav`, `flood.sav`,
 //!   `guess.sav`, `inertia.sav`, `mosaic.sav`, `net.sav`, `netslide.sav`,
 //!   `pegs.sav`, `range.sav`, `samegame.sav`, `sixteen.sav`, `slant.sav`, `twiddle.sav`,
 //!   `unruly.sav`), files saved by C after random play, and damaged copies.
@@ -23,6 +23,7 @@ fn c_fuzzpuzz(data: &[u8]) -> Result<Vec<u8>, String> {
         "Black Box" => CGame::blackbox(),
         "Cube" => CGame::cube(),
         "Fifteen" => CGame::fifteen(),
+        "Filling" => CGame::filling(),
         "Flip" => CGame::flip(),
         "Flood" => CGame::flood(),
         "Guess" => CGame::guess(),
@@ -64,6 +65,7 @@ fn upstream_saves_round_trip_like_fuzzpuzz() {
         "blackbox.sav",
         "cube.sav",
         "fifteen.sav",
+        "filling.sav",
         "flip.sav",
         "flood.sav",
         "guess.sav",

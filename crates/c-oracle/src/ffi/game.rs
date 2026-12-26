@@ -26,6 +26,7 @@ unsafe extern "C" {
     static blackbox: GameC;
     static cube: GameC;
     static fifteen: GameC;
+    static filling: GameC;
     static flip: GameC;
     static flood: GameC;
     static guess: GameC;
@@ -163,6 +164,13 @@ impl CGame {
     pub fn fifteen() -> Self {
         // SAFETY: a constant struct defined by fifteen.c.
         Self(unsafe { &fifteen })
+    }
+
+    /// `filling.c`.
+    #[must_use]
+    pub fn filling() -> Self {
+        // SAFETY: a constant struct defined by filling.c.
+        Self(unsafe { &filling })
     }
 
     /// `flip.c`.

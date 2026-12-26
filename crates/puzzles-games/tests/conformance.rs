@@ -154,6 +154,12 @@ fn fifteen() {
     check::<puzzles_games::fifteen::Fifteen>();
 }
 
+#[cfg(feature = "filling")]
+#[test]
+fn filling() {
+    check::<puzzles_games::filling::Filling>();
+}
+
 #[cfg(feature = "flip")]
 #[test]
 fn flip() {

@@ -15,6 +15,7 @@
     feature = "blackbox",
     feature = "cube",
     feature = "fifteen",
+    feature = "filling",
     feature = "flip",
     feature = "flood",
     feature = "guess",
@@ -234,6 +235,144 @@ fn blackbox_marks() {
             scene.puzzle.redraw(&mut scene.canvas);
             check(&format!("blackbox-{frame}-{theme}"), &scene.canvas);
             scene.puzzle.timer(0.1);
+        }
+    }
+}
+
+/// The start of a puzzle, some squares filled in and upstream's icon.
+#[test]
+fn filling() {
+    let mut scene = Scene::id("Filling", "9x7#1");
+    check("filling-start", &scene.canvas);
+    // At 32 pixels, square (x, y) starts at (16 + 32x, 16 + 32y). The first
+    // two squares get the 2 they can't have, as there is a 5 beside them.
+    scene.click(32, 32).press(64, 32, FILLING_DRAG);
+    scene.press(0, 0, Button::key('2'));
+    check("filling-after-move", &scene.canvas);
+    check("filling-icon", &Scene::icon("Filling", 1.0).canvas);
+}
+
+const FILLING_DRAG: Button = Button::mouse(MouseButton::Left, MouseAction::Drag);
+
+/// Clues and the player's numbers in regions that are right, too small, too
+/// large and without room, selected squares, and the cursor on each kind. At
+/// 128 pixels a tile, lines are wider than C's.
+#[test]
+fn filling_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale, tilesize) in [("", 1.0, 32), ("large-", 4.0, 128)] {
+            let mut scene = filling_marks(theme, scale);
+            assert_eq!(scene.puzzle.tilesize(), tilesize);
+            check(&format!("filling-{size}marks-{theme}"), &scene.canvas);
+            let (right, down) = (CursorKey::Right, CursorKey::Down);
+            for (keys, on) in [
+                (vec![right], "complete"),
+                (vec![right, right], "selected"),
+                (vec![down], "wrong"),
+                (vec![down], "clue"),
+            ] {
+                for key in keys {
+                    scene.press(0, 0, Button::cursor(key));
+                }
+                check(&format!("filling-{size}cursor-{on}-{theme}"), &scene.canvas);
+            }
+        }
+    }
+}
+
+fn filling_marks(theme: &str, scale: f64) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id("6x4:2a3c14c2c5b11c3").expect("a valid ID");
+        p.new_game();
+    };
+    let mut scene = Scene::new_in(theme, "Filling", setup, scale);
+    let tilesize = scene.puzzle.tilesize();
+    let at = |n: i32| tilesize * n + tilesize;
+    let numbers = ["-2-3--", "---22-", "-4---3", "------"];
+    for (y, row) in (0..).zip(numbers) {
+        for (x, c) in (0..).zip(row.chars()) {
+            if c != '-' {
+                scene.click(at(x), at(y));
+                scene.press(0, 0, Button::key(c));
+            }
+        }
+    }
+    scene.click(at(3), at(0));
+    for (x, y) in [(4, 0), (5, 0)] {
+        scene.press(at(x), at(y), FILLING_DRAG);
+    }
+    scene
+}
+
+/// A frame of the flash, which only shows the numbers and the borders, and
+/// the picture it leaves.
+#[test]
+fn filling_flash() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("4x3#1").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Filling", setup, 1.0);
+        for (y, row) in (0..).zip(["2244", "3344", "3122"]) {
+            for (x, c) in (0..).zip(row.chars()) {
+                scene.click(32 * x + 32, 32 * y + 32);
+                // Without ending the flash.
+                scene.puzzle.process_key(0, 0, Button::key(c));
+            }
+        }
+        assert_eq!(scene.puzzle.status(), GameStatus::Won);
+        scene.puzzle.timer(0.05);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("filling-flash-{theme}"), &scene.canvas);
+        scene.puzzle.timer(1.0);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("filling-won-{theme}"), &scene.canvas);
+    }
+}
+
+/// Drawing only what changed leaves the picture that drawing everything
+/// gives: nothing of a selection, a border, the cursor or the flash stays
+/// behind.
+#[test]
+fn filling_leaves_nothing_behind() {
+    // 32, 64, 144 and 240 pixels a tile.
+    for (theme, scale) in ["classic", "light", "dark"]
+        .into_iter()
+        .flat_map(|theme| [1.0, 2.0, 4.5, 7.5].map(|scale| (theme, scale)))
+    {
+        let mut scene = filling_marks(theme, scale);
+        let script = [
+            Button::cursor(CursorKey::Right),
+            Button::key('2'),
+            Button::cursor(CursorKey::Right),
+            Button::cursor(CursorKey::Select),
+            Button::cursor(CursorKey::Down),
+            Button::cursor(CursorKey::Left),
+            Button::key('4'),
+            Button::cursor(CursorKey::Select2),
+            Button::key('u'),
+            Button::cursor(CursorKey::Right),
+            Button::cursor(CursorKey::Select2),
+            Button::key('\u{1b}'),
+            Button::cursor(CursorKey::Down),
+            Button::key('1'),
+        ];
+        for (i, button) in script.into_iter().cycle().take(40).enumerate() {
+            if i == 38 {
+                scene.puzzle.solve().expect("Solve never fails");
+            }
+            scene.press(0, 0, button);
+
+            let colours = ThemeSet::builtin()
+                .resolve(theme, "Filling", scene.puzzle.palette())
+                .expect("built-in themes cover every game");
+            let (w, h) = (scene.canvas.width(), scene.canvas.height());
+            let mut fresh = Canvas::new(w, h, &colours).expect("a size");
+            scene.puzzle.force_redraw();
+            scene.puzzle.redraw(&mut fresh);
+            let same = scene.canvas.pixmap().data() == fresh.pixmap().data();
+            assert!(same, "{theme}, step {i} at scale {scale}");
         }
     }
 }
@@ -1235,6 +1374,7 @@ fn themes() {
         for game in [
             "Black Box",
             "Cube",
+            "Filling",
             "Flip",
             "Fifteen",
             "Flood",

@@ -116,6 +116,9 @@ pub struct Pair<G: Game> {
     /// Whether to compare a move's animation frames: always, unless a
     /// test narrows it because C asserts while drawing some of them.
     pub animates: fn(&G::Move) -> bool,
+    /// Whether to compare a button's label: always, unless a test narrows
+    /// it because C crashes on some.
+    pub labels: fn(&G::Ui, Button) -> bool,
 }
 
 impl<G: Game> Pair<G> {
@@ -148,6 +151,7 @@ impl<G: Game> Pair<G> {
             c: CSession::new(game, &encoded, desc, tilesize),
             tilesize,
             animates: |_| true,
+            labels: |_, _| true,
         };
         prop_assert_eq!(
             G::compute_size(params, tilesize, &pair.rust.ui),
@@ -172,12 +176,14 @@ impl<G: Game> Pair<G> {
 
     fn input(&mut self, x: i32, y: i32, raw: i32) -> Result<(), TestCaseError> {
         let button = Button::from_raw(raw).expect("scripts use valid buttons");
-        prop_assert_eq!(
-            G::current_key_label(&self.rust.ui, &self.rust.cur, button).unwrap_or(""),
-            self.c.key_label(raw),
-            "key label for {:?}",
-            button
-        );
+        if (self.labels)(&self.rust.ui, button) {
+            prop_assert_eq!(
+                G::current_key_label(&self.rust.ui, &self.rust.cur, button).unwrap_or(""),
+                self.c.key_label(raw),
+                "key label for {:?}",
+                button
+            );
+        }
         let r = G::interpret_move(
             &self.rust.cur,
             &mut self.rust.ui,
