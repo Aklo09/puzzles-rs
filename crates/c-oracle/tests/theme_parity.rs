@@ -84,8 +84,8 @@ fn ported() -> Vec<Ported> {
             CGame::fifteen(),
         ),
         Ported {
-            c_colours: &[0, 1, 2, 3, 4, 5, 6, 1],
-            // Filling's clues (also in filling_parity.rs).
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 1, 1],
+            // Filling's clues and borders (also in filling_parity.rs).
             ..game(
                 puzzles_games::filling::Filling::NAME,
                 puzzles_games::filling::Filling::PALETTE,

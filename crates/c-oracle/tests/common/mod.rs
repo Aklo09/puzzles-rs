@@ -13,7 +13,7 @@ use c_oracle::{CGame, CMoveResult, CSession};
 use proptest::prelude::*;
 use puzzles_core::button::Button;
 use puzzles_core::drawing::{
-    Align, Blitter, ColourIdx, Drawing, DrawingApi, FontType, RecordingDrawing,
+    Align, Blitter, ColourIdx, DrawCall, Drawing, DrawingApi, FontType, RecordingDrawing,
 };
 use puzzles_core::game::{Game, GameCtx, GameStatus, MoveResult};
 
@@ -29,6 +29,9 @@ pub struct RustSession<G: Game> {
     /// C's palette index for each of the port's ([`CColours`]); empty
     /// when they are the same.
     pub c_colours: &'static [usize],
+    /// Turns the port's drawing calls, already in C's colours, into C's;
+    /// does nothing unless a test sets it ([`Pair::with_c_calls`]).
+    pub c_calls: fn(&mut [DrawCall]),
 }
 
 impl<G: Game> RustSession<G> {
@@ -46,6 +49,7 @@ impl<G: Game> RustSession<G> {
             ds,
             status: None,
             c_colours: &[],
+            c_calls: |_| {},
         }
     }
 
@@ -76,6 +80,7 @@ impl<G: Game> RustSession<G> {
         if let Some(status) = dr.take_status() {
             self.status = Some(status);
         }
+        (self.c_calls)(&mut rec.calls);
         rec.to_string()
     }
 }
@@ -145,7 +150,24 @@ impl<G: Game> Pair<G> {
         tilesize: i32,
         c_colours: &'static [usize],
     ) -> Result<Self, TestCaseError> {
-        Self::start(game, params, desc, tilesize, c_colours, true)
+        Self::with_c_calls(game, params, desc, tilesize, c_colours, |_| {})
+    }
+
+    /// As [`with_c_colours`](Self::with_c_colours), for a port that gives
+    /// some calls other coordinates than C: `c_calls` changes each frame's
+    /// calls, already in C's colours, back to C's.
+    pub fn with_c_calls(
+        game: CGame,
+        params: &G::Params,
+        desc: &str,
+        tilesize: i32,
+        c_colours: &'static [usize],
+        c_calls: fn(&mut [DrawCall]),
+    ) -> Result<Self, TestCaseError> {
+        let mut rust = RustSession::new(params, desc, tilesize);
+        rust.c_colours = c_colours;
+        rust.c_calls = c_calls;
+        Self::start(game, rust, desc, tilesize, true)
     }
 
     /// As [`new`](Self::new), but never asks for the text format, for
@@ -156,20 +178,18 @@ impl<G: Game> Pair<G> {
         desc: &str,
         tilesize: i32,
     ) -> Result<Self, TestCaseError> {
-        Self::start(game, params, desc, tilesize, &[], false)
+        let rust = RustSession::new(params, desc, tilesize);
+        Self::start(game, rust, desc, tilesize, false)
     }
 
     fn start(
         game: CGame,
-        params: &G::Params,
+        rust: RustSession<G>,
         desc: &str,
         tilesize: i32,
-        c_colours: &'static [usize],
         text: bool,
     ) -> Result<Self, TestCaseError> {
-        let encoded = G::encode_params(params, true);
-        let mut rust = RustSession::new(params, desc, tilesize);
-        rust.c_colours = c_colours;
+        let encoded = G::encode_params(&rust.params, true);
         let mut pair = Self {
             rust,
             c: CSession::new(game, &encoded, desc, tilesize),
@@ -179,7 +199,7 @@ impl<G: Game> Pair<G> {
             text,
         };
         prop_assert_eq!(
-            G::compute_size(params, tilesize, &pair.rust.ui),
+            G::compute_size(&pair.rust.params, tilesize, &pair.rust.ui),
             pair.c.size(tilesize)
         );
         pair.compare_state()?;

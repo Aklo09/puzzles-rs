@@ -159,10 +159,13 @@ the rolling solid.
 | `user` | role `user_entry` |
 | `cursor` | its own, under `[game.filling]` |
 | `clue` | role `clue` |
+| `border` | role `ink` |
 
-`selected`, `complete` and `wrong` fill squares: selected ones, regions of
-the right size, and regions that are too large or can't grow. `cursor` is
-the outline in the square under the cursor.
+`grid` is for the thin lines between squares, `border` for the thick ones
+around the grid and between regions. `selected`, `complete` and `wrong`
+fill squares: selected ones, regions of the right size, and regions that
+are too large or can't grow. `cursor` is the outline in the square under
+the cursor.
 
 ### Flip
 

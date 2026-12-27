@@ -11,7 +11,8 @@
 //!   Escape with modifiers, solutions, raw moves (which may change clues) and
 //!   junk, on generated and on arbitrary clues, compared step by step by the
 //!   shared driver (`common/mod.rs`). Tiles are at most 48 pixels: above that
-//!   the port's lines are wider than C's.
+//!   the port's lines are wider than C's. The port's borders also cover the
+//!   line C draws them beside; [`c_borders`] takes that away again.
 //! * The picture's size and what clicks select, at larger tile sizes.
 //! * Winning by clicks and by the keyboard, with the completion flash.
 //! * The Custom dialog through both mid-ends.
@@ -31,15 +32,45 @@ use common::{Pair, Step, encode as encode_move};
 use proptest::prelude::*;
 use puzzles_core::button::{Button, ButtonKind, CursorKey};
 use puzzles_core::config::ConfigValue;
+use puzzles_core::drawing::DrawCall;
 use puzzles_core::game::{Game, GameCtx, GameError, GameStatus, MoveResult};
 use puzzles_core::midend::{ConfigKind, Midend, MidendOptions};
 use puzzles_core::random::RandomState;
 use puzzles_core::solver_log::SolverLog;
 use puzzles_games::filling::{Filling, Move, Params, State, Ui, solve};
 
-/// C's colour for each of the port's: clues are drawn in the grid's (also in
-/// `theme_parity.rs`).
-const C_COLOURS: &[usize] = &[0, 1, 2, 3, 4, 5, 6, 1];
+/// C's colour for each of the port's: clues and borders are drawn in the
+/// grid's (also in `theme_parity.rs`).
+const C_COLOURS: &[usize] = &[0, 1, 2, 3, 4, 5, 6, 1, 1];
+
+/// Moves the borders off the thin line on the left of a square and at its
+/// top. The port covers the line with them, as it has another colour; in C it
+/// has the same one, and the borders start beside it.
+fn c_borders(calls: &mut [DrawCall]) {
+    let mut square = None;
+    for call in calls {
+        match call {
+            DrawCall::Clip { x, y, .. } => square = Some((*x, *y)),
+            DrawCall::Unclip => square = None,
+            DrawCall::Rect {
+                x,
+                y,
+                w,
+                h,
+                colour: 1,
+            } => {
+                let Some((left, top)) = square else { continue };
+                if *x == left {
+                    (*x, *w) = (*x + 1, *w - 1);
+                }
+                if *y == top {
+                    (*y, *h) = (*y + 1, *h - 1);
+                }
+            }
+            _ => {}
+        }
+    }
+}
 
 /// C's verdict on a description. It writes its message about a wrong character
 /// to a static buffer, which only one test at a time may use.
@@ -329,7 +360,7 @@ fn run(pair: &mut Pair<Filling>, p: Params, steps: &[Step]) -> Result<(), TestCa
 }
 
 fn pair(p: Params, desc: &str, tilesize: i32) -> Result<Pair<Filling>, TestCaseError> {
-    let mut pair = Pair::with_c_colours(CGame::filling(), &p, desc, tilesize, C_COLOURS)?;
+    let mut pair = Pair::with_c_calls(CGame::filling(), &p, desc, tilesize, C_COLOURS, c_borders)?;
     // C reads through a null pointer for Space's label without a selection.
     pair.labels = |ui: &Ui, button| {
         ui.has_selection() || button.kind != ButtonKind::Cursor(CursorKey::Select2)
@@ -344,7 +375,9 @@ proptest! {
     fn play_matches(
         (p, desc, tilesize, steps) in (
             prop_oneof![1 => any_params(3), 4 => any_params(10)],
-            1..=48_i32,
+            // Not 1, where `c_borders` can't tell a square's right edge
+            // from its left one.
+            2..=48_i32,
         ).prop_flat_map(|(p, ts)| (Just(p), any_desc(p), Just(ts), steps(p, ts))),
     ) {
         run(&mut pair(p, &desc, tilesize)?, p, &steps)?;

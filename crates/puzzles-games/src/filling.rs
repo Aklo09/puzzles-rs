@@ -62,7 +62,7 @@ puzzles_core::palette! {
     /// Filling's colours.
     pub enum Col {
         Background => Role(Background),
-        /// The grid's lines and the borders between regions.
+        /// The grid's lines.
         Grid => Role(Grid),
         /// The background of a selected square.
         Selected => Specific("selected"),
@@ -76,6 +76,9 @@ puzzles_core::palette! {
         Cursor => Specific("cursor"),
         /// The clues. C draws them in `COL_GRID` (its alias `COL_CLUE`).
         Clue => Role(Clue),
+        /// The frame and the borders between regions. C draws them in
+        /// `COL_GRID`.
+        Border => Role(Ink),
     }
 }
 
@@ -666,7 +669,7 @@ impl Game for Filling {
                 margin - border,
                 w + 2 * border + 1,
                 h + 2 * border + 1,
-                Col::Grid,
+                Col::Border,
             );
             dr.update(0, 0, w + 2 * margin, h + 2 * margin);
             ds.started = true;
@@ -902,21 +905,26 @@ fn draw_square(dr: &mut Drawing<'_>, ds: &DrawState, (x, y): (i32, i32), look: L
         );
     }
 
-    // Inside the lines on the left and at the top.
-    let (x1, y1) = (left + 1, top + 1);
-    let (x2, y2) = (right - border, bottom - border);
-    let long = ts - 1;
+    // C's borders are beside the line on the left and at the top, which has
+    // their colour there. Here they cover it.
+    let (x, y) = (right - border, bottom - border);
+    let wide = border + 1;
     let sides = [
-        (x1, y1, border, long),
-        (x1, y1, long, border),
-        (x2, y1, border, long),
-        (x1, y2, long, border),
+        (left, top, wide, ts),
+        (left, top, ts, wide),
+        (x, top, border, ts),
+        (left, y, ts, border),
     ];
-    let corners = [(x1, y1), (x2, y1), (x1, y2), (x2, y2)].map(|(x, y)| (x, y, border, border));
+    let corners = [
+        (left, top, wide, wide),
+        (x, top, border, wide),
+        (left, y, wide, border),
+        (x, y, border, border),
+    ];
     let shown = look.sides.into_iter().chain(look.corners);
     for ((x, y, w, h), shown) in sides.into_iter().chain(corners).zip(shown) {
         if shown {
-            dr.rect(x, y, w, h, Col::Grid);
+            dr.rect(x, y, w, h, Col::Border);
         }
     }
 
