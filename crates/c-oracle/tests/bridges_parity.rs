@@ -81,7 +81,9 @@ fn start(p: Params, desc: &str) -> State {
 }
 
 fn pair(p: Params, desc: &str, tilesize: i32) -> Result<Pair<Bridges>, TestCaseError> {
-    Pair::with_c_calls(CGame::bridges(), &p, desc, tilesize, C_COLOURS, c_crosses)
+    Pair::with_c_calls(CGame::bridges(), &p, desc, tilesize, C_COLOURS, |calls| {
+        c_crosses(calls);
+    })
 }
 
 // ---------------------------------------------------------------------

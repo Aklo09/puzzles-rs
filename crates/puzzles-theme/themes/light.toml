@@ -64,6 +64,19 @@ blue = "#60a5fa"
 face = "#ffffff"
 blue_face = "#1d4ed8"
 
+# Dominosa: the highlighted numbers are orange and blue, so that neither looks
+# like the red of repeated dominoes.
+[game.dominosa]
+domino = "#27272a"
+clash = "#b91c1c"
+domino_text = "#ffffff"
+highlight1 = "#c2410c"
+highlight2 = "#1d4ed8"
+domino_highlight1 = "#fdba74"
+domino_highlight2 = "#93c5fd"
+cursor = "#2563eb"
+domino_cursor = "#ffffff"
+
 # Filling: soft colours behind dark and green numbers. The selection is blue,
 # as Classic's grey would hide the green ones.
 [game.filling]

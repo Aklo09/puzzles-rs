@@ -26,6 +26,7 @@ unsafe extern "C" {
     static blackbox: GameC;
     static bridges: GameC;
     static cube: GameC;
+    static dominosa: GameC;
     static fifteen: GameC;
     static filling: GameC;
     static flip: GameC;
@@ -168,6 +169,13 @@ impl CGame {
     pub fn cube() -> Self {
         // SAFETY: a constant struct defined by cube.c.
         Self(unsafe { &cube })
+    }
+
+    /// `dominosa.c`.
+    #[must_use]
+    pub fn dominosa() -> Self {
+        // SAFETY: a constant struct defined by dominosa.c.
+        Self(unsafe { &dominosa })
     }
 
     /// `fifteen.c`.

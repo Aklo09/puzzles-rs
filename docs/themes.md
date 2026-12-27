@@ -163,6 +163,29 @@ drawn.
 `border` is for the lines of the grid; `face`, `blue_face` and `edge` are
 the rolling solid.
 
+### Dominosa
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `text` | role `ink` |
+| `domino` | its own, under `[game.dominosa]` |
+| `clash` | its own, under `[game.dominosa]` |
+| `domino_text` | its own, under `[game.dominosa]` |
+| `line` | `background` × 0.6666667 |
+| `highlight1` | its own, under `[game.dominosa]` |
+| `highlight2` | its own, under `[game.dominosa]` |
+| `domino_highlight1` | its own, under `[game.dominosa]` |
+| `domino_highlight2` | its own, under `[game.dominosa]` |
+| `cursor` | its own, under `[game.dominosa]` |
+| `domino_cursor` | its own, under `[game.dominosa]` |
+
+`clash` fills dominoes that are there twice. Numbers without a domino are in
+`text`, or in `highlight1` and `highlight2` when highlighted, and the cursor
+there is in `cursor`. On dominoes, repeated ones too, these are `domino_text`,
+`domino_highlight1`, `domino_highlight2` and `domino_cursor`. The flash swaps
+`domino` and `domino_text`.
+
 ### Fifteen
 
 | Colour | Default |

@@ -14,6 +14,8 @@ pub mod blackbox;
 pub mod bridges;
 #[cfg(feature = "cube")]
 pub mod cube;
+#[cfg(feature = "dominosa")]
+pub mod dominosa;
 #[cfg(feature = "fifteen")]
 pub mod fifteen;
 #[cfg(feature = "filling")]
@@ -120,6 +122,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<cube::Cube>(
         "Rolling cube puzzle",
         "Pick up all the blue squares by rolling the cube over them.",
+    ),
+    #[cfg(feature = "dominosa")]
+    GameInfo::of::<dominosa::Dominosa>(
+        "Domino tiling puzzle",
+        "Tile the rectangle with a full set of dominoes.",
     ),
     #[cfg(feature = "fifteen")]
     GameInfo::of::<fifteen::Fifteen>(

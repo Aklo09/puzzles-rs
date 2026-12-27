@@ -107,8 +107,30 @@ fn wait_for_game(h: &mut Harness<'_, PuzzlesApp>) {
     h.run_steps(2);
 }
 
+/// Opens a game from the library, scrolling down to it first.
 fn open(h: &mut Harness<'_, PuzzlesApp>, name: &str) {
-    h.get_by_role_and_label(Role::Button, name).click();
+    let window = h.ctx.content_rect();
+    let start = Instant::now();
+    loop {
+        let row = h.get_by_role_and_label(Role::Button, name);
+        if row.rect().bottom() < window.bottom() {
+            row.click();
+            break;
+        }
+        assert!(
+            start.elapsed() < Duration::from_secs(20),
+            "can't scroll to {name}"
+        );
+        h.event(Event::PointerMoved(window.center()));
+        h.event(Event::MouseWheel {
+            unit: egui::MouseWheelUnit::Point,
+            delta: egui::vec2(0.0, -100.0),
+            phase: egui::TouchPhase::Move,
+            modifiers: Modifiers::NONE,
+        });
+        // The scrolling is animated.
+        h.run_steps(10);
+    }
     h.step();
     assert!(
         matches!(h.state().screen, Screen::Game { .. }),

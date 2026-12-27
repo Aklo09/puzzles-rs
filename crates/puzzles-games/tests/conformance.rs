@@ -154,6 +154,12 @@ fn cube() {
     check::<puzzles_games::cube::Cube>();
 }
 
+#[cfg(feature = "dominosa")]
+#[test]
+fn dominosa() {
+    check::<puzzles_games::dominosa::Dominosa>();
+}
+
 #[cfg(feature = "fifteen")]
 #[test]
 fn fifteen() {

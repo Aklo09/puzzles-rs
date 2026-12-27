@@ -79,6 +79,11 @@ fn cube_corpus_is_cs() {
 }
 
 #[test]
+fn dominosa_corpus_is_cs() {
+    check("dominosa", CGame::dominosa());
+}
+
+#[test]
 fn fifteen_corpus_is_cs() {
     check("fifteen", CGame::fifteen());
 }

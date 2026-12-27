@@ -76,6 +76,12 @@ fn cube() {
     insta::assert_snapshot!("cube", corpus::<puzzles_games::cube::Cube>());
 }
 
+#[cfg(feature = "dominosa")]
+#[test]
+fn dominosa() {
+    insta::assert_snapshot!("dominosa", corpus::<puzzles_games::dominosa::Dominosa>());
+}
+
 #[cfg(feature = "fifteen")]
 #[test]
 fn fifteen() {

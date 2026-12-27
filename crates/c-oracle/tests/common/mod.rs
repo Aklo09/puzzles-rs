@@ -31,7 +31,7 @@ pub struct RustSession<G: Game> {
     pub c_colours: &'static [usize],
     /// Turns the port's drawing calls, already in C's colours, into C's;
     /// does nothing unless a test sets it ([`Pair::with_c_calls`]).
-    pub c_calls: fn(&mut [DrawCall]),
+    pub c_calls: fn(&mut Vec<DrawCall>),
 }
 
 impl<G: Game> RustSession<G> {
@@ -162,7 +162,7 @@ impl<G: Game> Pair<G> {
         desc: &str,
         tilesize: i32,
         c_colours: &'static [usize],
-        c_calls: fn(&mut [DrawCall]),
+        c_calls: fn(&mut Vec<DrawCall>),
     ) -> Result<Self, TestCaseError> {
         let mut rust = RustSession::new(params, desc, tilesize);
         rust.c_colours = c_colours;

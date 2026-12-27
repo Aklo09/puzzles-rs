@@ -360,7 +360,9 @@ fn run(pair: &mut Pair<Filling>, p: Params, steps: &[Step]) -> Result<(), TestCa
 }
 
 fn pair(p: Params, desc: &str, tilesize: i32) -> Result<Pair<Filling>, TestCaseError> {
-    let mut pair = Pair::with_c_calls(CGame::filling(), &p, desc, tilesize, C_COLOURS, c_borders)?;
+    let mut pair = Pair::with_c_calls(CGame::filling(), &p, desc, tilesize, C_COLOURS, |calls| {
+        c_borders(calls);
+    })?;
     // C reads through a null pointer for Space's label without a selection.
     pair.labels = |ui: &Ui, button| {
         ui.has_selection() || button.kind != ButtonKind::Cursor(CursorKey::Select2)

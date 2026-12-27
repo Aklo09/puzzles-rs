@@ -15,6 +15,7 @@
     feature = "blackbox",
     feature = "bridges",
     feature = "cube",
+    feature = "dominosa",
     feature = "fifteen",
     feature = "filling",
     feature = "flip",
@@ -340,6 +341,76 @@ fn bridges_flash() {
         scene.puzzle.timer(0.15);
         scene.puzzle.redraw(&mut scene.canvas);
         check(&format!("bridges-flash-{theme}"), &scene.canvas);
+    }
+}
+
+/// A small puzzle for [`dominosa_played`].
+const DOMINOSA: &str = "3dt:30101212233123012030";
+
+/// Clicks on a point given in steps of half a square from the middle of the first
+/// square, so between two squares if one coordinate is odd.
+fn dominosa_click(scene: &mut Scene, (x, y): (i32, i32), button: MouseButton) {
+    let ts = scene.puzzle.tilesize();
+    let pixel = |half: i32| ts * 3 / 4 + ts / 2 + half * ts / 2;
+    // Left of or above an edge, in the square before it.
+    let (x, y) = (pixel(x) - x % 2, pixel(y) - y % 2);
+    scene.press(x, y, Button::mouse(button, MouseAction::Press));
+}
+
+/// Dominoes, two of them the same (2-1), and lines. There are ones and twos on
+/// plain and on repeated dominoes, and on bare squares.
+fn dominosa_played(theme: &str, scale: f64) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id(DOMINOSA).expect("a valid ID");
+        p.new_game();
+    };
+    let mut scene = Scene::new_in(theme, "Dominosa", setup, scale);
+    for at in [(1, 0), (5, 0), (8, 1), (1, 2), (3, 4), (3, 6)] {
+        dominosa_click(&mut scene, at, MouseButton::Left);
+    }
+    for at in [(6, 3), (7, 4), (7, 6), (8, 5)] {
+        dominosa_click(&mut scene, at, MouseButton::Right);
+    }
+    scene
+}
+
+#[test]
+fn dominosa() {
+    let mut scene = Scene::id("Dominosa", "6db#1");
+    check("dominosa-start", &scene.canvas);
+    scene.puzzle.solve().expect("always solvable");
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("dominosa-solved", &scene.canvas);
+    check("dominosa-icon", &Scene::icon("Dominosa", 1.0).canvas);
+}
+
+/// Dominoes and lines, then with highlighted numbers and the cursor in each
+/// kind of place.
+#[test]
+fn dominosa_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 3.0)] {
+            let name = |look: &str| format!("dominosa-{size}{look}-{theme}");
+            let mut scene = dominosa_played(theme, scale);
+            check(&name("looks"), &scene.canvas);
+            for number in ['1', '2'] {
+                scene.press(0, 0, Button::new(ButtonKind::Key(number)));
+            }
+            scene.press(0, 0, Button::cursor(CursorKey::Right));
+            check(&name("cursor"), &scene.canvas);
+            for key in [
+                CursorKey::Down,
+                CursorKey::Down,
+                CursorKey::Down,
+                CursorKey::Down,
+            ] {
+                scene.press(0, 0, Button::cursor(key));
+            }
+            for _ in 0..6 {
+                scene.press(0, 0, Button::cursor(CursorKey::Right));
+            }
+            check(&name("cursor-bare"), &scene.canvas);
+        }
     }
 }
 
@@ -1830,6 +1901,7 @@ fn themes() {
             "Black Box",
             "Bridges",
             "Cube",
+            "Dominosa",
             "Filling",
             "Flip",
             "Fifteen",

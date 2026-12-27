@@ -87,6 +87,16 @@ fn ported() -> Vec<Ported> {
                 CGame::cube(),
             )
         },
+        Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 6, 7, 1, 4],
+            // Dominosa's highlights on dominoes and its cursor (also in
+            // dominosa_parity.rs).
+            ..game(
+                puzzles_games::dominosa::Dominosa::NAME,
+                puzzles_games::dominosa::Dominosa::PALETTE,
+                CGame::dominosa(),
+            )
+        },
         game(
             puzzles_games::fifteen::Fifteen::NAME,
             puzzles_games::fifteen::Fifteen::PALETTE,

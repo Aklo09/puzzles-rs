@@ -3,7 +3,7 @@
 //!
 //! * `roundtrip` against C's `fuzzpuzz` (load, size to `INT_MAX`,
 //!   redraw, save): the same bytes or the same error, for upstream's
-//!   saves (`blackbox.sav`, `bridges.sav`, `cube.sav`, `fifteen.sav`, `filling.sav`, `flip.sav`, `flood.sav`,
+//!   saves (`blackbox.sav`, `bridges.sav`, `cube.sav`, `dominosa.sav`, `fifteen.sav`, `filling.sav`, `flip.sav`, `flood.sav`,
 //!   `guess.sav`, `inertia.sav`, `map.sav`, `mosaic.sav`, `net.sav`, `netslide.sav`,
 //!   `palisade.sav`, `pegs.sav`, `range.sav`, `samegame.sav`, `signpost.sav`, `sixteen.sav`, `slant.sav`, `twiddle.sav`,
 //!   `unruly.sav`), files saved by C after random play, and damaged copies.
@@ -23,6 +23,7 @@ fn c_fuzzpuzz(data: &[u8]) -> Result<Vec<u8>, String> {
         "Black Box" => CGame::blackbox(),
         "Bridges" => CGame::bridges(),
         "Cube" => CGame::cube(),
+        "Dominosa" => CGame::dominosa(),
         "Fifteen" => CGame::fifteen(),
         "Filling" => CGame::filling(),
         "Flip" => CGame::flip(),
@@ -57,10 +58,11 @@ fn rust(data: &[u8]) -> Result<Vec<u8>, String> {
 
 /// Upstream's save files (its icon sources) for the ported games: the
 /// same output as `fuzzpuzz`, which is the file itself (line ends aside)
-/// but for two from older versions of their games. C reads the parameters
+/// but for three from older versions of their games. C reads the parameters
 /// `8x8a0h1` in `mosaic.sav` as `8x8` and writes them so, and drops the
 /// `TIME` line there, since Mosaic has no timer now, and the `UI` line in
-/// `range.sav`, since Range saves nothing about its UI now.
+/// `range.sav`, since Range saves nothing about its UI now. It writes the
+/// difficulty that `dominosa.sav` doesn't have.
 #[test]
 fn upstream_saves_round_trip_like_fuzzpuzz() {
     let dir =
@@ -69,6 +71,7 @@ fn upstream_saves_round_trip_like_fuzzpuzz() {
         "blackbox.sav",
         "bridges.sav",
         "cube.sav",
+        "dominosa.sav",
         "fifteen.sav",
         "filling.sav",
         "flip.sav",
@@ -97,6 +100,10 @@ fn upstream_saves_round_trip_like_fuzzpuzz() {
             lf = lf
                 .replace(":7:8x8a0h1\n", ":3:8x8\n")
                 .replace("TIME    :7:214.795\n", "");
+        }
+        if name == "dominosa.sav" {
+            lf = lf.replace("PARAMS  :1:6\n", "PARAMS  :3:6db\n");
+            lf = lf.replace("CPARAMS :1:6\n", "CPARAMS :3:6db\n");
         }
         if name == "range.sav" {
             lf = lf.replace("UI      :1:0\n", "");
