@@ -1950,8 +1950,8 @@ at the top.
     Graphics (decided 2026-12-27): above 48 pixels a tile, crosses are a 24th
     of the tile wide. Nothing else differs from C, so the draw traces are
     compared at every size, with the crosses' lines made thin again.
-    Played in the desktop app on macOS (real window, computer use), all but
-    drags with the right button; Windows is still to do.
+    Played in the desktop app on macOS (real window, computer use; drags with
+    the right button by hand); Windows is still to do.
 
     Notes, found on the way:
     - The generator repeats until a puzzle needs the difficulty asked for. At
@@ -1986,8 +1986,8 @@ at the top.
     squares and the cursor's corners get wider with the tile, by the formula of
     Map's borders. The draw traces are compared at every size, with these made
     thin again.
-    Played in the desktop app on macOS (real window, computer use), all but
-    right clicks; Windows is still to do.
+    Played in the desktop app on macOS (real window, computer use; right clicks
+    by hand); Windows is still to do.
 
     Notes, found on the way:
     - From 15 up, each number is in more than 16 squares, which the rule that
