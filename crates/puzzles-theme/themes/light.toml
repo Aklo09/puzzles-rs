@@ -46,6 +46,18 @@ cursor_square = "#ffffff"
 cursor_ball = "#ffffff"
 cross = "#dc2626"
 
+# Bridges: locked islands are blue, as Classic's white would hardly show on
+# the background. The flash is green, as `highlight` wouldn't show either.
+[game.bridges]
+flash = "#22c55e"
+selected = "#16a34a"
+mark = "#cfe0fd"
+hint = "#c4c4cc"
+cursor = "#fde68a"
+cross = "#71717a"
+locked_number = "#18181b"
+cursor_number = "#18181b"
+
 # Cube: softer blues than Classic's. The solid is brighter than the grid.
 [game.cube]
 blue = "#60a5fa"

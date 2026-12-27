@@ -10,6 +10,8 @@
 
 #[cfg(feature = "blackbox")]
 pub mod blackbox;
+#[cfg(feature = "bridges")]
+pub mod bridges;
 #[cfg(feature = "cube")]
 pub mod cube;
 #[cfg(feature = "fifteen")]
@@ -108,6 +110,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<blackbox::BlackBox>(
         "Ball-finding puzzle",
         "Find the hidden balls in the box by bouncing laser beams off them.",
+    ),
+    #[cfg(feature = "bridges")]
+    GameInfo::of::<bridges::Bridges>(
+        "Bridge-placing puzzle",
+        "Connect all the islands with a network of bridges.",
     ),
     #[cfg(feature = "cube")]
     GameInfo::of::<cube::Cube>(

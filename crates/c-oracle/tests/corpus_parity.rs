@@ -69,6 +69,11 @@ fn blackbox_corpus_is_cs() {
 }
 
 #[test]
+fn bridges_corpus_is_cs() {
+    check("bridges", CGame::bridges());
+}
+
+#[test]
 fn cube_corpus_is_cs() {
     check("cube", CGame::cube());
 }

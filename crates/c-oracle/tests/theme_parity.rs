@@ -70,6 +70,15 @@ fn ported() -> Vec<Ported> {
             )
         },
         Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 1, 1, 1],
+            // Bridges' crosses and numbers (also in bridges_parity.rs).
+            ..game(
+                puzzles_games::bridges::Bridges::NAME,
+                puzzles_games::bridges::Bridges::PALETTE,
+                CGame::bridges(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 0, 2, 1],
             // Cube's solid (also in cube_parity.rs).
             ..game(

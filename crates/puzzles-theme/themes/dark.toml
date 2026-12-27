@@ -45,6 +45,18 @@ cursor_square = "#fafafa"
 cursor_ball = "#09090b"
 cross = "#dc2626"
 
+# Bridges: as in Light, with fills dark enough for light numbers. Mirroring
+# would turn the outlines of a drag nearly black.
+[game.bridges]
+flash = "#4ade80"
+selected = "#4ade80"
+mark = "#24509c"
+hint = "#52525b"
+cursor = "#6b4410"
+cross = "#a1a1aa"
+locked_number = "#fafafa"
+cursor_number = "#fafafa"
+
 # Cube: the solid is lighter than the grid.
 [game.cube]
 blue = "#1d4ed8"

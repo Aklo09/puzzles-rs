@@ -13,6 +13,7 @@
 
 #![cfg(all(
     feature = "blackbox",
+    feature = "bridges",
     feature = "cube",
     feature = "fifteen",
     feature = "filling",
@@ -241,6 +242,104 @@ fn blackbox_marks() {
             check(&format!("blackbox-{frame}-{theme}"), &scene.canvas);
             scene.puzzle.timer(0.1);
         }
+    }
+}
+
+/// Islands three squares apart, with up to four bridges between them.
+const BRIDGES: &str = "7x7m4:2b4b3n3b8b3n2bCb1";
+
+fn bridges_scene(theme: &str, id: &str, scale: f64) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id(id).expect("a valid ID");
+        p.new_game();
+    };
+    Scene::new_in(theme, "Bridges", setup, scale)
+}
+
+fn bridges_mouse(scene: &mut Scene, (x, y): (i32, i32), button: Button) {
+    let tilesize = scene.puzzle.tilesize();
+    let pixel = |square: i32| tilesize * (square + 1);
+    scene.press(pixel(x), pixel(y), button);
+}
+
+/// Drags from an island to the square next to it, but doesn't drop yet.
+fn bridges_drag(scene: &mut Scene, from: (i32, i32), to: (i32, i32), button: MouseButton) {
+    bridges_mouse(scene, from, Button::mouse(button, MouseAction::Press));
+    bridges_mouse(scene, to, Button::mouse(button, MouseAction::Drag));
+}
+
+fn bridges_drop(scene: &mut Scene, from: (i32, i32), to: (i32, i32), button: MouseButton) {
+    bridges_drag(scene, from, to, button);
+    bridges_mouse(scene, to, Button::mouse(button, MouseAction::Release));
+}
+
+fn bridges_lock(scene: &mut Scene, at: (i32, i32)) {
+    for action in [MouseAction::Press, MouseAction::Release] {
+        bridges_mouse(scene, at, Button::mouse(MouseButton::Left, action));
+    }
+}
+
+/// One to four bridges, two of them locked and two too many, crosses, and an
+/// island locked without bridges.
+fn bridges_played(theme: &str, scale: f64) -> Scene {
+    let mut scene = bridges_scene(theme, BRIDGES, scale);
+    for (from, to, count) in [
+        ((0, 0), (1, 0), 2),
+        ((0, 3), (1, 3), 3),
+        ((3, 0), (3, 1), 4),
+        ((3, 0), (4, 0), 1),
+        ((6, 3), (6, 4), 2),
+    ] {
+        for _ in 0..count {
+            bridges_drop(&mut scene, from, to, MouseButton::Left);
+        }
+    }
+    bridges_drop(&mut scene, (3, 3), (4, 3), MouseButton::Right);
+    bridges_lock(&mut scene, (0, 0));
+    bridges_lock(&mut scene, (3, 6));
+    scene
+}
+
+#[test]
+fn bridges() {
+    let mut scene = Scene::id("Bridges", "7x7m2#1");
+    check("bridges-start", &scene.canvas);
+    scene.press(0, 0, Button::new(ButtonKind::Key('h')));
+    check("bridges-solved", &scene.canvas);
+    check("bridges-icon", &Scene::icon("Bridges", 1.0).canvas);
+}
+
+/// Bridges of every kind, then the places for more with a drag and the cursor.
+#[test]
+fn bridges_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 3.0)] {
+            let mut scene = bridges_played(theme, scale);
+            check(&format!("bridges-{size}looks-{theme}"), &scene.canvas);
+            scene.press(0, 0, Button::cursor(CursorKey::Right));
+            scene.press(0, 0, Button::new(ButtonKind::Key('g')));
+            check(&format!("bridges-{size}cursor-{theme}"), &scene.canvas);
+            bridges_drag(&mut scene, (0, 3), (0, 4), MouseButton::Left);
+            check(&format!("bridges-{size}drag-{theme}"), &scene.canvas);
+        }
+    }
+}
+
+/// The flash at the end, with a locked island.
+#[test]
+fn bridges_flash() {
+    for theme in ["classic", "light", "dark"] {
+        let mut scene = bridges_scene(theme, "3x3m2:2a3e1", 1.0);
+        bridges_drop(&mut scene, (2, 0), (2, 1), MouseButton::Left);
+        bridges_lock(&mut scene, (2, 2));
+        bridges_drop(&mut scene, (0, 0), (1, 0), MouseButton::Left);
+        bridges_drag(&mut scene, (0, 0), (1, 0), MouseButton::Left);
+        let release = Button::mouse(MouseButton::Left, MouseAction::Release);
+        let tilesize = scene.puzzle.tilesize();
+        scene.puzzle.process_key(2 * tilesize, tilesize, release);
+        scene.puzzle.timer(0.15);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("bridges-flash-{theme}"), &scene.canvas);
     }
 }
 
@@ -1729,6 +1828,7 @@ fn themes() {
     for theme in ["light", "dark"] {
         for game in [
             "Black Box",
+            "Bridges",
             "Cube",
             "Filling",
             "Flip",

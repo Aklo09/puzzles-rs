@@ -124,6 +124,31 @@ from a colour. A role or series colour changed in `[roles]` or
 | `cursor_ball` | its own, under `[game.blackbox]` |
 | `cross` | its own, under `[game.blackbox]` |
 
+### Bridges
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `foreground` | role `ink` |
+| `flash` | its own, under `[game.bridges]` |
+| `lowlight` | role `lowlight` |
+| `selected` | its own, under `[game.bridges]` |
+| `mark` | its own, under `[game.bridges]` |
+| `hint` | its own, under `[game.bridges]` |
+| `grid` | role `grid` |
+| `error` | role `error` |
+| `cursor` | its own, under `[game.bridges]` |
+| `cross` | its own, under `[game.bridges]` |
+| `number` | role `ink` |
+| `locked_number` | its own, under `[game.bridges]` |
+| `cursor_number` | its own, under `[game.bridges]` |
+
+`mark` fills locked islands and is behind their bridges, and `cursor` fills the
+island under the cursor. Numbers on them are in `locked_number` and
+`cursor_number`, and on other islands in `number`. An island that is wrong has
+its number in `error`, on any of the three. `lowlight` and `grid` are never
+drawn.
+
 ### Cube
 
 | Colour | Default |
