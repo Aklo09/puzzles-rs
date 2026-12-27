@@ -1876,9 +1876,8 @@ at the top.
     get wider by the formula of C's Net. Up to 48 the draw traces equal C's;
     above, the canvas snapshots cover the drawing, and the picture's size,
     the cursor's location and what clicks do still match C.
-    Played in the desktop app on macOS (real window, computer use), but for
-    right clicks, which background control can't send; Windows is still to
-    do.
+    Played in the desktop app on macOS (real window, computer use; right
+    clicks by hand); Windows is still to do.
 
     Notes, found on the way:
     - A click hides the keyboard cursor but moves it to the clicked edge, so
@@ -1915,9 +1914,8 @@ at the top.
     Net. Up to 48 the draw traces equal C's; above, the canvas snapshots
     cover the drawing, and the picture's size, the cursor's location and what
     drags do still match C.
-    Played in the desktop app on macOS (real window, computer use), but for
-    drags with the right button, which background control can't send;
-    Windows is still to do.
+    Played in the desktop app on macOS (real window, computer use; drags
+    with the right button by hand); Windows is still to do.
 
     Notes, found on the way:
     - The generator repeats until a puzzle needs the difficulty asked for.
