@@ -305,13 +305,24 @@ fn narrow_grids_can_be_stretched() {
     }
 }
 
+/// Whether the port reads a description's numbers as C does here: on Windows,
+/// C's `atoi` clamps those too large for an `int`, while the port truncates them,
+/// as C does on Linux and macOS.
+fn c_reads_alike(desc: &str) -> bool {
+    let mut numbers = desc
+        .split(|c: char| !c.is_ascii_digit())
+        .filter(|number| !number.is_empty());
+    !cfg!(windows) || numbers.all(|number| number.parse::<i32>().is_ok())
+}
+
 /// Any numbers anywhere, some of them too large for any rectangle.
 fn arbitrary_desc(p: Params) -> impl Strategy<Value = String> {
+    let mut large = vec![99_999, 2_147_483_648, 4_294_967_295, 4_294_967_296];
+    large.retain(|number: &u64| c_reads_alike(&number.to_string()));
     let square = prop_oneof![
         60 => Just(None),
         20 => (1..=12_u64).prop_map(Some),
-        1 => prop::sample::select(vec![99_999, 2_147_483_648, 4_294_967_295, 4_294_967_296])
-            .prop_map(Some),
+        1 => prop::sample::select(large).prop_map(Some),
     ];
     prop::collection::vec(square, (p.w * p.h) as usize).prop_map(|squares| {
         let mut desc = String::new();
@@ -352,6 +363,29 @@ fn any_desc(p: Params) -> impl Strategy<Value = String> {
     prop_oneof![1 => arbitrary_desc(p), 2 => altered_desc(p)]
 }
 
+/// Text to put into a description.
+fn inserted_text() -> impl Strategy<Value = &'static str> {
+    let mut texts = vec![
+        "a",
+        "_",
+        "z",
+        "0",
+        "1",
+        "_0",
+        "a0",
+        "99999999999",
+        "A",
+        "`",
+        "{",
+        " ",
+        "-1",
+        ",",
+        "é",
+    ];
+    texts.retain(|text| c_reads_alike(text));
+    prop::sample::select(texts)
+}
+
 proptest! {
     #![proptest_config(ProptestConfig::with_cases(2000))]
 
@@ -361,9 +395,7 @@ proptest! {
             .prop_flat_map(|p| (Just(p), any_desc(p))),
         cut in any::<prop::sample::Index>(),
         edit in 0..5_u8,
-        text in prop::sample::select(vec![
-            "a", "_", "z", "0", "1", "_0", "a0", "99999999999", "A", "`", "{", " ", "-1", ",", "é",
-        ]),
+        text in inserted_text(),
     ) {
         let mut desc = desc;
         let at = cut.index(desc.len() + 1);
@@ -373,6 +405,8 @@ proptest! {
             3 if at < desc.len() => desc.replace_range(at..=at, text),
             _ => {}
         }
+        // The edit can join two numbers into one that is too large.
+        prop_assume!(c_reads_alike(&desc));
         let rust = Rectangles::validate_desc(&p, &desc).map_err(|e| e.message().to_owned());
         let valid = rust.is_ok();
         prop_assert_eq!(rust, CGame::rect().validate_desc(&encode(p), &desc), "{}", desc);
