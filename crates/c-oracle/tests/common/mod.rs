@@ -7,8 +7,6 @@
 //! Each game's test supplies the parameters, descriptions and input
 //! scripts (usually from proptest strategies).
 
-#![allow(dead_code, reason = "each test binary uses part of the driver")]
-
 use c_oracle::{CGame, CMoveResult, CSession};
 use proptest::prelude::*;
 use puzzles_core::button::Button;
@@ -135,7 +133,6 @@ pub enum Step {
 pub struct Pair<G: Game> {
     pub rust: RustSession<G>,
     pub c: CSession,
-    pub tilesize: i32,
     /// Whether to compare a move's animation frames: always, unless a
     /// test narrows it because C asserts while drawing some of them.
     pub animates: fn(&G::Move) -> bool,
@@ -211,7 +208,6 @@ impl<G: Game> Pair<G> {
         let mut pair = Self {
             rust,
             c: CSession::new(game, &encoded, desc, tilesize),
-            tilesize,
             animates: |_| true,
             labels: |_, _| true,
             text,

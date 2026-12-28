@@ -2,12 +2,8 @@
 //! `nullgame.c`, the template game that does nothing. Mostly a check of
 //! the game harness itself on the smallest possible game.
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
+use crate::common::{Pair, Step};
 use c_oracle::CGame;
-use common::{Pair, Step};
 use puzzles_core::game::Game;
 use puzzles_core::random::RandomState;
 use puzzles_games::nullgame::NullGame;

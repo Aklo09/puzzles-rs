@@ -14,15 +14,10 @@
 //! * Winning by drags and by keys, with the completion flash.
 //! * The Custom dialog, and play with the preference, through both mid-ends.
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
 use std::fmt::Write as _;
-use std::sync::{Mutex, PoisonError};
 
+use crate::common::{Pair, Step, encode as encode_move};
 use c_oracle::{CGame, CMidend, CSession};
-use common::{Pair, Step, encode as encode_move};
 use proptest::prelude::*;
 use puzzles_core::button::Button;
 use puzzles_core::config::ConfigValue;
@@ -60,10 +55,8 @@ fn c_crosses(calls: &mut [DrawCall]) {
     }
 }
 
-/// C's verdict on a description, for one test at a time as in the other games.
+/// C's verdict on a description.
 fn c_validate_desc(p: Params, desc: &str) -> Result<(), String> {
-    static LOCK: Mutex<()> = Mutex::new(());
-    let _guard = LOCK.lock().unwrap_or_else(PoisonError::into_inner);
     CGame::bridges().validate_desc(&encode(p), desc)
 }
 
@@ -600,7 +593,7 @@ proptest! {
             c.process_key(x, y, button);
             let mut frame = RecordingDrawing::default();
             r.force_redraw();
-            r.redraw(&mut common::CColours::new(&mut frame, C_COLOURS));
+            r.redraw(&mut crate::common::CColours::new(&mut frame, C_COLOURS));
             prop_assert_eq!(frame.to_string(), c.force_redraw());
             prop_assert_eq!(
                 r.cursor_location().map(|r| (r.x, r.y, r.w, r.h)),

@@ -16,14 +16,10 @@
 //!   size, the cursor's place and what clicks do still match.
 //! * The Custom dialog, and play, through both mid-ends.
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
 use std::fmt::Write as _;
 
+use crate::common::{CColours, Pair, Step, encode as encode_move};
 use c_oracle::{CGame, CMidend, CMoveResult, CSession};
-use common::{CColours, Pair, Step, encode as encode_move};
 use proptest::prelude::*;
 use puzzles_core::button::Button;
 use puzzles_core::config::ConfigValue;

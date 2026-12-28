@@ -1,7 +1,5 @@
 //! Differential tests: the Rust ports of `misc.c` helpers against C.
 
-#![cfg(feature = "oracle")]
-
 use c_oracle::{CRandom, c_bin2hex, c_hex2bin, c_n_times_root_k, c_obfuscate_bitmap, c_shuffle};
 use proptest::prelude::*;
 use puzzles_core::misc::{

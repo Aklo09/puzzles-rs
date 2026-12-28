@@ -14,14 +14,10 @@
 //! * Winning by clicks and by keys, with the completion flash.
 //! * The Custom dialog, and play, through both mid-ends.
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
 use std::fmt::Write as _;
 
+use crate::common::{CColours, Pair, Step, encode as encode_move};
 use c_oracle::{CGame, CMidend, CSession};
-use common::{CColours, Pair, Step, encode as encode_move};
 use proptest::prelude::*;
 use puzzles_core::button::Button;
 use puzzles_core::config::ConfigValue;

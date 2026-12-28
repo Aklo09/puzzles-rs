@@ -18,14 +18,10 @@
 //!   file.
 //! * The Custom dialog through both mid-ends.
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
 use std::fmt::Write as _;
 
+use crate::common::{CColours, Pair, Step};
 use c_oracle::{CGame, CMidend};
-use common::{CColours, Pair, Step};
 use proptest::prelude::*;
 use puzzles_core::button::Button;
 use puzzles_core::config::ConfigValue;

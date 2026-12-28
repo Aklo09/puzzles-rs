@@ -16,12 +16,8 @@
 //!   Width, the port Width first (custom dialog field order decision), so
 //!   C's first two items are swapped before comparing.
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
+use crate::common::{Pair, Step};
 use c_oracle::{CGame, CMidend};
-use common::{Pair, Step};
 use proptest::prelude::*;
 use puzzles_core::config::ConfigValue;
 use puzzles_core::game::{Game, GameStatus};
@@ -352,7 +348,7 @@ fn odd_squares_from_a_save_file_draw_like_c() {
         let c_trace = c.force_redraw();
         r.force_redraw();
         let mut rec = puzzles_core::drawing::RecordingDrawing::default();
-        r.redraw(&mut common::CColours::new(&mut rec, C_COLOURS));
+        r.redraw(&mut crate::common::CColours::new(&mut rec, C_COLOURS));
         assert_eq!(rec.to_string(), c_trace, "paint {paint}");
         let mut out = Vec::new();
         r.serialise(&mut out).expect("saves");

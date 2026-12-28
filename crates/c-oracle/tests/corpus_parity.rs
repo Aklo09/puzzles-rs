@@ -3,8 +3,6 @@
 //! equal the same corpus built from the C code (see
 //! `puzzles-games/tests/corpus.rs` for the format).
 
-#![cfg(feature = "oracle")]
-
 use std::fmt::Write as _;
 
 use c_oracle::{CGame, CSession};

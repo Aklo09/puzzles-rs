@@ -9,8 +9,6 @@
 //!   sequences of calls must give byte-identical traces. This also pins
 //!   down the trace format later draw-trace tests rely on.
 
-#![cfg(feature = "oracle")]
-
 use c_oracle::{
     CRecorder, c_button_class, c_button2label, c_c2diff, c_c2pos, c_move_cursor, c_pos2c,
 };

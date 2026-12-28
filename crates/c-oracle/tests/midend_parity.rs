@@ -16,12 +16,8 @@
 //! Mid-end-level draw sequences may differ from C by design (deferred
 //! redraws); only full redraws at the same moment are compared.
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
+use crate::common::standard_g;
 use c_oracle::{CGame, CMidend, c_atof, c_format_g, c_identify_game};
-use common::standard_g;
 use proptest::prelude::*;
 use puzzles_core::button::Button;
 use puzzles_core::config::{ConfigItem, ConfigValue};

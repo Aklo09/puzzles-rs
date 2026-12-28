@@ -5,8 +5,6 @@
 //! partition" we require the *same canonical element* for every query, plus
 //! the same sizes, minima and flips, after any sequence of operations.
 
-#![cfg(feature = "oracle")]
-
 use c_oracle::{CDsf, CDsfKind};
 use proptest::prelude::*;
 use puzzles_core::dsf::{DisjointSets, Dsf, FlipDsf, MinDsf};

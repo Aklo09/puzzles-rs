@@ -5,6 +5,7 @@
 use std::ffi::{CStr, CString, c_char, c_int};
 use std::marker::{PhantomData, PhantomPinned};
 use std::ptr::{self, NonNull};
+use std::sync::{Mutex, MutexGuard, PoisonError};
 
 use super::sfree;
 
@@ -117,6 +118,14 @@ unsafe extern "C" {
 
 pub(super) fn c_string(s: &str) -> CString {
     CString::new(s).expect("no NUL in strings passed to C")
+}
+
+/// Lets one thread at a time read a message from C's `validate_desc`, and
+/// is held until the message is copied: Filling and Palisade write the
+/// wrong character into a static buffer, and tests run on several threads.
+pub(super) fn message_lock() -> MutexGuard<'static, ()> {
+    static LOCK: Mutex<()> = Mutex::new(());
+    LOCK.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
 /// Copies a C string the caller doesn't own; `None` for NULL.
@@ -450,6 +459,7 @@ impl CGame {
     /// If a string contains a NUL byte.
     pub fn validate_desc(self, params: &str, desc: &str) -> Result<(), String> {
         let (params, desc) = (c_string(params), c_string(desc));
+        let _guard = message_lock();
         // SAFETY: valid game and strings; returns NULL or a static string.
         let err = unsafe {
             borrowed(oracle_validate_desc(

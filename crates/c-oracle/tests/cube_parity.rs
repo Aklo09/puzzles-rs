@@ -17,14 +17,10 @@
 //!   redoing them: the same frame, status and save file.
 //! * The Custom dialog through both mid-ends.
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
 use std::fmt::Write as _;
 
+use crate::common::{CColours, Pair, RustSession, Step};
 use c_oracle::{CGame, CMidend, CMoveResult, CSession};
-use common::{CColours, Pair, RustSession, Step};
 use proptest::prelude::*;
 use puzzles_core::button::Button;
 use puzzles_core::config::ConfigValue;
@@ -270,7 +266,7 @@ proptest! {
                 MoveResult::Unused => CMoveResult::Unused,
                 MoveResult::NoEffect => CMoveResult::NoEffect,
                 MoveResult::UiUpdate => CMoveResult::UiUpdate,
-                MoveResult::Move(mv) => CMoveResult::Move(common::encode::<Cube>(&mv)),
+                MoveResult::Move(mv) => CMoveResult::Move(crate::common::encode::<Cube>(&mv)),
             };
             prop_assert_eq!(result, c.interpret(x, y, 0x200), "at ({}, {})", x, y);
         }

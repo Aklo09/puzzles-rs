@@ -3,8 +3,6 @@
 //! Pearl's generator pops elements in queue order, so the order must match
 //! C exactly, including after the C ring buffer wraps around.
 
-#![cfg(feature = "oracle")]
-
 use c_oracle::CTdq;
 use proptest::prelude::*;
 use puzzles_core::todo_queue::TodoQueue;

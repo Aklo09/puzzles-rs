@@ -17,14 +17,10 @@
 //!   undoing and redoing them: the same frame, status and save file.
 //! * The Custom dialog through both mid-ends.
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
 use std::fmt::Write as _;
 
+use crate::common::{CColours, Pair, RustSession, Step};
 use c_oracle::{CGame, CMidend, CMoveResult, CSession};
-use common::{CColours, Pair, RustSession, Step};
 use proptest::prelude::*;
 use puzzles_core::button::Button;
 use puzzles_core::config::ConfigValue;
@@ -285,7 +281,7 @@ proptest! {
                 MoveResult::Unused => CMoveResult::Unused,
                 MoveResult::NoEffect => CMoveResult::NoEffect,
                 MoveResult::UiUpdate => CMoveResult::UiUpdate,
-                MoveResult::Move(mv) => CMoveResult::Move(common::encode::<Inertia>(&mv)),
+                MoveResult::Move(mv) => CMoveResult::Move(crate::common::encode::<Inertia>(&mv)),
             };
             prop_assert_eq!(result, c.interpret(x, y, 0x200), "at ({}, {})", x, y);
         }
@@ -295,7 +291,7 @@ proptest! {
     fn routes_match((p, desc) in any_params(20).prop_flat_map(|p| (Just(p), any_desc(p)))) {
         let state = Inertia::new_game(&mut GameCtx::new(), &p, &desc);
         let rust = Inertia::solve(&state, &state, None)
-            .map(|mv| common::encode::<Inertia>(&mv))
+            .map(|mv| crate::common::encode::<Inertia>(&mv))
             .map_err(|e| e.message().to_owned());
         let c = CSession::new(CGame::inertia(), &encode(p), &desc, 32).solve(None);
         prop_assert_eq!(rust, c);

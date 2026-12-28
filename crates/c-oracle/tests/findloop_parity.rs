@@ -4,8 +4,6 @@
 //! of vertices (edges and non-edges, which C answers `true` for), and
 //! `is_bridge` with both side sizes for every pair.
 
-#![cfg(feature = "oracle")]
-
 use std::collections::BTreeSet;
 
 use c_oracle::CFindLoop;
