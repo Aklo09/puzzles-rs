@@ -2001,6 +2001,40 @@ at the top.
       an assertion in C's solver can fail. The port shows what it finds.
     - A raw move can lay a domino from the end of a row to the start of the
       next, as in C.
+  - Magnets (`magnets`): matches C for presets, parameter strings, the Custom
+    dialog through both mid-ends, descriptions and aux data (presets over 40
+    seeds; random sizes up to 9 × 9), mutated descriptions, the solver on
+    generated puzzles, some with numbers changed or left out, on arbitrary ones,
+    and with magnets already there, random play scripts (clicks on dominoes and
+    numbers, the cursor keys, parts of the solution, raw moves and junk),
+    winning by clicks and by keys, its corpus, palette parity and upstream's
+    `magnets.sav` through `fuzzpuzz`. A script, not in the repo, found the
+    solver's log equal to `magnetssolver` on 1,500 puzzles. Canvas
+    snapshots in Classic, Light and Dark at 32 and 96 pixels a tile, with every
+    kind of domino, equal ends that touch, numbers ticked off and wrong, and the
+    cursor on each; the flash at 32.
+    Palette: C's eleven colours, plus five (decided 2026-12-28). C draws the
+    signs on dominoes in the background's colour, those of equal ends that touch
+    in the red of wrong numbers, which hardly shows on the red ends, and
+    everything at the cursor in the same colours as elsewhere. Here they have
+    `symbol`, `error_symbol`, `cursor_symbol`, `cursor_error_symbol` and
+    `cursor_mark`. In Dark the negative ends are blue, as black doesn't show on
+    the background. A lint test checks the contrast in Light and Dark.
+    Graphics (decided 2026-12-28), at every size: the crosses on neutral dominoes
+    are as thick as the signs on magnets, where C's are one pixel wide. The draw
+    traces are compared at every size, with these made thin again.
+    Played in the desktop app on macOS (real window, computer use); clicks with
+    the right button, and Windows, are still to do.
+
+    Notes, found on the way:
+    - One of the Tricky rules counts the dominoes that can have a negative end
+      without starting again from 0 after the positive ends, so it finds less
+      than it could. The port does the same, as it decides which puzzles are
+      Tricky.
+    - A square without a domino has the key label `?`, though the key does
+      nothing there, and the keyboard cursor doesn't show on it, as in C (kept
+      by decision, 2026-12-28).
+    - A solved game stays solved when its magnets are taken away, as in C.
   - Tents (`tents`): matches C for presets, parameter strings, the Custom
     dialog through both mid-ends, descriptions and aux data (presets over 40
     seeds; random sizes up to 12 × 12), mutated descriptions, the solver on

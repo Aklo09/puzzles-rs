@@ -114,6 +114,11 @@ fn inertia_corpus_is_cs() {
 }
 
 #[test]
+fn magnets_corpus_is_cs() {
+    check("magnets", CGame::magnets());
+}
+
+#[test]
 fn map_corpus_is_cs() {
     check("map", CGame::map());
 }
