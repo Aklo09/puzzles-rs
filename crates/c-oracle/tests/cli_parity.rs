@@ -4,7 +4,7 @@
 //! * `roundtrip` against C's `fuzzpuzz` (load, size to `INT_MAX`,
 //!   redraw, save): the same bytes or the same error, for upstream's
 //!   saves (`blackbox.sav`, `bridges.sav`, `cube.sav`, `dominosa.sav`, `fifteen.sav`, `filling.sav`, `flip.sav`, `flood.sav`,
-//!   `guess.sav`, `inertia.sav`, `magnets.sav`, `map.sav`, `mosaic.sav`, `net.sav`, `netslide.sav`,
+//!   `galaxies.sav`, `guess.sav`, `inertia.sav`, `magnets.sav`, `map.sav`, `mosaic.sav`, `net.sav`, `netslide.sav`,
 //!   `palisade.sav`, `pegs.sav`, `range.sav`, `rect.sav`, `samegame.sav`, `signpost.sav`, `sixteen.sav`, `slant.sav`, `tents.sav`, `twiddle.sav`,
 //!   `unruly.sav`), files saved by C after random play, and damaged copies.
 //! * `generate` against C's mid-end generating from the same seed IDs,
@@ -28,6 +28,7 @@ fn c_fuzzpuzz(data: &[u8]) -> Result<Vec<u8>, String> {
         "Filling" => CGame::filling(),
         "Flip" => CGame::flip(),
         "Flood" => CGame::flood(),
+        "Galaxies" => CGame::galaxies(),
         "Guess" => CGame::guess(),
         "Inertia" => CGame::inertia(),
         "Magnets" => CGame::magnets(),
@@ -79,6 +80,7 @@ fn upstream_saves_round_trip_like_fuzzpuzz() {
         "filling.sav",
         "flip.sav",
         "flood.sav",
+        "galaxies.sav",
         "guess.sav",
         "inertia.sav",
         "magnets.sav",
@@ -110,6 +112,10 @@ fn upstream_saves_round_trip_like_fuzzpuzz() {
         if name == "dominosa.sav" {
             lf = lf.replace("PARAMS  :1:6\n", "PARAMS  :3:6db\n");
             lf = lf.replace("CPARAMS :1:6\n", "CPARAMS :3:6db\n");
+        }
+        if name == "galaxies.sav" {
+            // An old letter, which both read as Normal.
+            lf = lf.replace(":5:7x7dh\n", ":5:7x7dn\n");
         }
         if name == "range.sav" {
             lf = lf.replace("UI      :1:0\n", "");

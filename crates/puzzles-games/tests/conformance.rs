@@ -184,6 +184,12 @@ fn flood() {
     check::<puzzles_games::flood::Flood>();
 }
 
+#[cfg(feature = "galaxies")]
+#[test]
+fn galaxies() {
+    check::<puzzles_games::galaxies::Galaxies>();
+}
+
 #[cfg(feature = "guess")]
 #[test]
 fn guess() {

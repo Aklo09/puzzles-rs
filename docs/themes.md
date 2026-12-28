@@ -248,6 +248,33 @@ the cursor.
 | `cursor` | its own, under `[game.flood]` |
 | `next_move` | its own, under `[game.flood]` |
 
+### Galaxies
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `white_region` | its own, under `[game.galaxies]` |
+| `black_region` | its own, under `[game.galaxies]` |
+| `white_dot` | its own, under `[game.galaxies]` |
+| `black_dot` | its own, under `[game.galaxies]` |
+| `grid` | its own, under `[game.galaxies]` |
+| `line` | role `ink` |
+| `arrow` | its own, under `[game.galaxies]` |
+| `cursor` | role `cursor` |
+| `dot_outline` | its own, under `[game.galaxies]` |
+| `black_region_grid` | its own, under `[game.galaxies]` |
+| `black_region_cursor` | its own, under `[game.galaxies]` |
+| `white_dot_cursor` | its own, under `[game.galaxies]` |
+| `black_dot_cursor` | its own, under `[game.galaxies]` |
+
+`white_region` and `black_region` fill finished regions by the colour of their
+dot. Black dots are only in puzzles that make a picture. `line` is for the
+player's lines and the frame, which are drawn on both and on the background, and
+so are arrows while they are being dragged. `grid` is for the thin lines between
+squares, and `black_region_grid` for those in black regions. The keyboard cursor
+is `cursor`, or `black_region_cursor` in or beside a black region. It fills a dot
+with `white_dot_cursor` or `black_dot_cursor`.
+
 ### Guess
 
 | Colour | Default |

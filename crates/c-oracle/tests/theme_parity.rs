@@ -125,6 +125,16 @@ fn ported() -> Vec<Ported> {
                 CGame::flood(),
             )
         },
+        Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 4, 4, 8, 8, 8],
+            // Galaxies' dot outlines, the grid in black regions and the cursor
+            // on these and on dots (also in galaxies_parity.rs).
+            ..game(
+                puzzles_games::galaxies::Galaxies::NAME,
+                puzzles_games::galaxies::Galaxies::PALETTE,
+                CGame::galaxies(),
+            )
+        },
         game(
             puzzles_games::guess::Guess::NAME,
             puzzles_games::guess::Guess::PALETTE,

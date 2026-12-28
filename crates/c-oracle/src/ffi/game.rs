@@ -31,6 +31,7 @@ unsafe extern "C" {
     static filling: GameC;
     static flip: GameC;
     static flood: GameC;
+    static galaxies: GameC;
     static guess: GameC;
     static inertia: GameC;
     static magnets: GameC;
@@ -207,6 +208,13 @@ impl CGame {
     pub fn flood() -> Self {
         // SAFETY: a constant struct defined by flood.c.
         Self(unsafe { &flood })
+    }
+
+    /// `galaxies.c`.
+    #[must_use]
+    pub fn galaxies() -> Self {
+        // SAFETY: a constant struct defined by galaxies.c.
+        Self(unsafe { &galaxies })
     }
 
     /// `guess.c`.
@@ -589,8 +597,10 @@ impl CSession {
         let mut error = ptr::null();
         // SAFETY: live session; a fresh move or a static error comes back.
         unsafe {
-            owned(oracle_session_solve(self.ptr(), aux_ptr, &raw mut error))
-                .ok_or_else(|| borrowed(error).unwrap_or_default())
+            owned(oracle_session_solve(self.ptr(), aux_ptr, &raw mut error)).ok_or_else(|| {
+                // What C's mid-end says if the game gives no reason.
+                borrowed(error).unwrap_or_else(|| "Solve operation failed".to_owned())
+            })
         }
     }
 
