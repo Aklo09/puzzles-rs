@@ -2032,8 +2032,8 @@ at the top.
     are as wide as the player's lines, where C's are one pixel wide. Above 48
     pixels a tile, grid lines and the outlines of dots get wider with the tile.
     The draw traces are compared at every size, with these made thin again.
-    Played in the desktop app on macOS (real window, computer use); dragging
-    arrows with the right button and Windows are still to do.
+    Played in the desktop app on macOS (real window, computer use; drags with
+    the right button by hand); Windows is still to do.
 
     Notes, found on the way:
     - Like C, the generator tries again until a puzzle has the wanted difficulty,
