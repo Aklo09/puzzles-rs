@@ -91,6 +91,21 @@ cursor = "#2563eb"
 cursor = "#18181b"
 next_move = "#18181b"
 
+# Galaxies: finished regions are greys, as Classic's white hardly shows on the
+# background and lines wouldn't show on its dark grey.
+[game.galaxies]
+white_region = "#d4d4d8"
+black_region = "#7c7c86"
+white_dot = "#ffffff"
+black_dot = "#18181b"
+dot_outline = "#18181b"
+grid = "#71717a"
+black_region_grid = "#2e2e33"
+arrow = "#18181b"
+black_region_cursor = "#ffffff"
+white_dot_cursor = "#93c5fd"
+black_dot_cursor = "#1d4ed8"
+
 # Inertia: softer than Classic's, with walls darker than the background,
 # where `highlight` and `lowlight` would hide them.
 [game.inertia]

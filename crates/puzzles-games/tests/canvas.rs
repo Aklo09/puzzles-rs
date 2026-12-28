@@ -20,6 +20,7 @@
     feature = "filling",
     feature = "flip",
     feature = "flood",
+    feature = "galaxies",
     feature = "guess",
     feature = "inertia",
     feature = "magnets",
@@ -678,6 +679,90 @@ fn flood_marks() {
         scene.puzzle.timer(0.05);
         scene.puzzle.redraw(&mut scene.canvas);
         check(&format!("flood-lost-{theme}"), &scene.canvas);
+    }
+}
+
+/// Sends a button at a point given in halves of a square.
+fn galaxies_press(scene: &mut Scene, (x, y): (i32, i32), button: MouseButton, action: MouseAction) {
+    let ts = scene.puzzle.tilesize();
+    let pixel = |x: i32| ts + x * ts / 2;
+    scene.press(pixel(x), pixel(y), Button::mouse(button, action));
+}
+
+/// Dots of both colours, two finished white regions and a black one, and arrows.
+fn galaxies_played(theme: &str, scale: f64) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id("6x4:IDcxcDuf").expect("a valid ID");
+        p.new_game();
+    };
+    let mut scene = Scene::new_in(theme, "Galaxies", setup, scale);
+    for edge in [
+        // The black region, and the white ones.
+        &[(4, 1), (4, 3), (1, 4), (3, 4)][..],
+        &[(6, 1), (6, 3), (5, 4)],
+        &[(9, 2), (11, 2), (9, 6), (11, 6), (8, 3), (8, 5)],
+    ]
+    .concat()
+    {
+        galaxies_press(&mut scene, edge, MouseButton::Left, MouseAction::Press);
+    }
+    for (dot, square) in [((9, 1), (7, 1)), ((3, 5), (1, 5)), ((8, 7), (5, 7))] {
+        galaxies_press(&mut scene, dot, MouseButton::Right, MouseAction::Press);
+        galaxies_press(&mut scene, square, MouseButton::Right, MouseAction::Release);
+    }
+    scene
+}
+
+#[test]
+fn galaxies() {
+    let mut scene = Scene::id("Galaxies", "7x7dn#1");
+    check("galaxies-start", &scene.canvas);
+    scene.puzzle.solve().expect("always solvable");
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("galaxies-solved", &scene.canvas);
+    check("galaxies-icon", &Scene::icon("Galaxies", 1.0).canvas);
+}
+
+/// Lines, finished regions and arrows, an arrow being dragged, and the cursor on
+/// each kind of place.
+#[test]
+fn galaxies_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 4.0)] {
+            let name = |look: &str| format!("galaxies-{size}{look}-{theme}");
+            let mut scene = galaxies_played(theme, scale);
+            check(&name("looks"), &scene.canvas);
+            // The arrow is over the black region, and its opposite outside.
+            let (dot, from) = ((5, 2), (2, 3));
+            galaxies_press(&mut scene, dot, MouseButton::Right, MouseAction::Press);
+            galaxies_press(&mut scene, from, MouseButton::Right, MouseAction::Drag);
+            check(&name("drag"), &scene.canvas);
+            galaxies_press(&mut scene, dot, MouseButton::Right, MouseAction::Release);
+
+            // Each from the one before, the first from the top left square.
+            for (look, right, down) in [
+                ("cursor-black-region", 0, 0),
+                ("cursor-black-dot", 1, 1),
+                ("cursor-white-dot", 3, 0),
+                ("cursor-edge", 2, 0),
+                ("cursor-arrow", 0, -1),
+            ] {
+                let keys = [
+                    (right, CursorKey::Right),
+                    (down, CursorKey::Down),
+                    (-down, CursorKey::Up),
+                ];
+                if (right, down) == (0, 0) {
+                    scene.press(0, 0, Button::cursor(CursorKey::Select));
+                }
+                for (times, key) in keys {
+                    for _ in 0..times.max(0) {
+                        scene.press(0, 0, Button::cursor(key));
+                    }
+                }
+                check(&name(look), &scene.canvas);
+            }
+        }
     }
 }
 
@@ -2187,6 +2272,7 @@ fn themes() {
             "Flip",
             "Fifteen",
             "Flood",
+            "Galaxies",
             "Guess",
             "Inertia",
             "Magnets",

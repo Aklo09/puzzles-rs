@@ -264,6 +264,64 @@ fn magnets_signs_are_readable() {
     }
 }
 
+/// Galaxies draws lines, arrows, dots and the cursor on unfinished squares and in
+/// regions of two colours.
+#[test]
+fn galaxies_shows_on_every_region() {
+    let themes = ThemeSet::builtin();
+    let entry = |name, spec| PaletteEntry { name, spec };
+    let own = |key| entry(key, ColourSpec::Specific(key));
+    let palette = [
+        entry("background", ColourSpec::Role(Role::Background)),
+        own("white_region"),
+        own("black_region"),
+        entry("line", ColourSpec::Role(Role::Ink)),
+        own("arrow"),
+        own("grid"),
+        own("black_region_grid"),
+        entry("cursor", ColourSpec::Role(Role::Cursor)),
+        own("black_region_cursor"),
+        own("white_dot"),
+        own("black_dot"),
+        own("dot_outline"),
+        own("white_dot_cursor"),
+        own("black_dot_cursor"),
+    ];
+    for name in themes.names().into_iter().filter(|n| n != "Classic") {
+        let c = themes
+            .resolve(&name, "galaxies", &palette)
+            .expect("defined");
+        for (entry, on, least) in [
+            // Lines, and arrows that are being dragged, are on all three.
+            (3, &[0, 1, 2][..], 4.0),
+            (4, &[0, 1, 2], 4.0),
+            (5, &[0, 1], 3.0),
+            (6, &[2], 3.0),
+            (7, &[0, 1], 3.0),
+            (8, &[2], 3.0),
+            // White dots against black ones, also under the cursor.
+            (9, &[10], 4.5),
+            (12, &[13], 3.0),
+        ] {
+            for &i in on {
+                let ratio = contrast(c[entry], c[i]);
+                let (entry, on) = (palette[entry].name, palette[i].name);
+                println!("{name}: {entry} on {on}: {ratio:.2}");
+                assert!(ratio >= least, "{name}: {entry} on {on}: {ratio:.2}");
+            }
+        }
+        // A dot shows by itself or by its outline.
+        for dot in [9, 10] {
+            for on in [0, 1, 2] {
+                let ratio = contrast(c[dot], c[on]).max(contrast(c[11], c[on]));
+                let (dot, on) = (palette[dot].name, palette[on].name);
+                println!("{name}: {dot} on {on}: {ratio:.2}");
+                assert!(ratio >= 4.0, "{name}: {dot} on {on}: {ratio:.2}");
+            }
+        }
+    }
+}
+
 /// Rectangles draws its numbers and lines on four kinds of squares.
 #[test]
 fn rectangles_shows_on_every_square() {

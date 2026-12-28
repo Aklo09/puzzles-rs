@@ -106,6 +106,12 @@ fn flood() {
     insta::assert_snapshot!("flood", corpus::<puzzles_games::flood::Flood>());
 }
 
+#[cfg(feature = "galaxies")]
+#[test]
+fn galaxies() {
+    insta::assert_snapshot!("galaxies", corpus::<puzzles_games::galaxies::Galaxies>());
+}
+
 #[cfg(feature = "guess")]
 #[test]
 fn guess() {
