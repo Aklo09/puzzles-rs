@@ -18,7 +18,10 @@
 
 #![cfg(feature = "oracle")]
 
+mod common;
+
 use c_oracle::{CGame, CMidend, c_atof, c_format_g, c_identify_game};
+use common::standard_g;
 use proptest::prelude::*;
 use puzzles_core::button::Button;
 use puzzles_core::config::{ConfigItem, ConfigValue};
@@ -885,20 +888,9 @@ fn upstream_save_files_round_trip() {
 // ---------------------------------------------------------------------
 // The TIME line
 
-/// C's `printf("%g")` as the C standard defines it. macOS's libc (seen
-/// on 27.2) keeps trailing zeros in the exponent form when the value is
-/// an exact tie that rounds down to even (`1000005` prints
-/// `1.00000e+06`); glibc and MSVC strip them, and so does `format_g`.
+/// C's `printf("%g")` as the C standard defines it.
 fn c_format_g_standard(x: f64) -> String {
-    let c = c_format_g(x);
-    if cfg!(target_os = "macos")
-        && let Some((mantissa, exponent)) = c.split_once('e')
-        && mantissa.contains('.')
-    {
-        let mantissa = mantissa.trim_end_matches('0').trim_end_matches('.');
-        return format!("{mantissa}e{exponent}");
-    }
-    c
+    standard_g(&c_format_g(x))
 }
 
 #[test]

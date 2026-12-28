@@ -264,6 +264,45 @@ fn magnets_signs_are_readable() {
     }
 }
 
+/// Rectangles draws its numbers and lines on four kinds of squares.
+#[test]
+fn rectangles_shows_on_every_square() {
+    let themes = ThemeSet::builtin();
+    let entry = |name, spec| PaletteEntry { name, spec };
+    let own = |key| entry(key, ColourSpec::Specific(key));
+    let palette = [
+        entry("background", ColourSpec::Role(Role::Background)),
+        own("correct"),
+        own("cursor"),
+        own("correct_cursor"),
+        entry("clue", ColourSpec::Role(Role::Clue)),
+        entry("line", ColourSpec::Role(Role::Ink)),
+        own("grid"),
+        own("drag"),
+        own("erase"),
+    ];
+    for name in themes.names().into_iter().filter(|n| n != "Classic") {
+        let c = themes
+            .resolve(&name, "rectangles", &palette)
+            .expect("defined");
+        // The cursor's square has lines around it that show on its neighbours.
+        for (entry, on, least) in [
+            (4, &[0, 1, 2, 3][..], 4.5),
+            (5, &[0, 1, 2, 3], 4.5),
+            (6, &[0, 1], 3.0),
+            (7, &[0, 1], 3.0),
+            (8, &[0, 1], 3.0),
+        ] {
+            for &i in on {
+                let ratio = contrast(c[entry], c[i]);
+                let (entry, on) = (palette[entry].name, palette[i].name);
+                println!("{name}: {entry} on {on}: {ratio:.2}");
+                assert!(ratio >= least, "{name}: {entry} on {on}: {ratio:.2}");
+            }
+        }
+    }
+}
+
 /// Tents draws lines, trees, tents and marks on grass, and some of these on the
 /// background or on warnings.
 #[test]

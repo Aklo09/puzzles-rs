@@ -180,6 +180,16 @@ cursor_black = "#1d4ed8"
 cursor_error = "#7f1d1d"
 flash = "#d4d4d8"
 
+# Rectangles: finished rectangles are a softer grey than Classic's, and the
+# cursor is darker on them.
+[game.rectangles]
+correct = "#d4d4d8"
+grid = "#71717a"
+drag = "#dc2626"
+erase = "#2563eb"
+cursor = "#bfdbfe"
+correct_cursor = "#93b8f0"
+
 # Same Game: dark marks on squares of all nine colours, and a dark rim
 # around selected squares, since a light one would merge with the
 # background.
