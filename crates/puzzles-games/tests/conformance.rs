@@ -196,6 +196,12 @@ fn inertia() {
     check::<puzzles_games::inertia::Inertia>();
 }
 
+#[cfg(feature = "magnets")]
+#[test]
+fn magnets() {
+    check::<puzzles_games::magnets::Magnets>();
+}
+
 #[cfg(feature = "map")]
 #[test]
 fn map() {

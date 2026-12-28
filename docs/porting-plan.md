@@ -22,6 +22,7 @@ summarises them all.
 | — | Fonts | **Decided** 2026-11-25 | Inter + JetBrains Mono (OFL), bundled, for both the puzzle canvas and the app UI; Noto Sans fallback added with localisation |
 | — | CI script | **Decided** 2026-11-25 | `cargo xtask ci` (Rust `xtask` crate, no extra tools); GitHub Actions runs it |
 | — | CI frequency | **Decided** 2026-11-25 | PRs run Ubuntu + Windows; macOS on demand (manual run or a local Mac); docs-only PRs skip CI; no test rerun after merge to `main` (see §6). Amended 2026-11-28: `main` builds without testing (`cargo xtask ci --build-only`) on each push so pull requests can restore its dependency cache (GitHub lets a PR restore only its own branch's or `main`'s caches, so every PR compiled ~240 crates from scratch, 10–15 minutes); only `main` saves caches; CI builds use line-tables-only debug info. Rejected: leaving PRs cold; cutting debug info only |
+| — | Test optimisation | **Decided** 2026-12-28 | Tests are built with `opt-level = 1` (`[profile.test]`), our crates and the C reference alike, locally and in CI: running them took 7 to 9 of a CI job's 8 to 14 minutes. On a Mac with 4 test threads, the five slowest test files take about 20 s instead of 100 s, and rebuilding our crates for tests 41 s instead of 14 s. `cargo run` stays unoptimised. Rejected: level 2 (hardly faster, slower to build). Left for later: `cargo-nextest`, which halved the time again but is an extra tool and needs a separate step for doc tests |
 | — | Porting style | **Decided** 2026-11-25 | Map C constructs to idiomatic Rust (types + traits, `Clone`/`Drop`, `Option`/`Result`, closures) with identical observable behaviour; idiomatic names with `#[doc(alias)]` to the C name. First applied to `dsf`: three types sharing a trait (see `CLAUDE.md`) |
 | — | Latin solver API | **Decided** 2026-11-25 | Games plug in through a `LatinRules` trait (`deduce` per difficulty level, `is_valid`, `branch` for a fresh per-guess context, `None` = shared, replacing `ctxnew`/`ctxfree`); `Deduction` and `Outcome` enums replace C's int codes and `diff_impossible`/`ambiguous`/`unfinished`; solver reasoning text is ported now through a `SolverLog` (verbosity + recursion depth, replacing the `solver_show_working`/`solver_recurse_depth` globals), text parity checked in Phase 6. Rejected: a struct of closures; C's int codes; adding messages only in Phase 6 |
 | — | tree234 container | **Decided** 2026-11-25 | `sorted-vec`'s `SortedSet` (re-exported as `puzzles_core::sorted_set`, plus a `find_rel` helper for `findrel234`/`findrelpos234`) where C uses positions; std `BTreeSet`/`BTreeMap` elsewhere. Rejected: `indexset` (O(log n), but far less established), a local Vec wrapper (D5 prefers a crate) |
@@ -875,6 +876,9 @@ toolkit change.
      with the same flags) to fill the dependency cache, which only
      `main` saves and pull requests restore; CI builds keep line tables
      only, not full debug info.
+
+   Tests are built with light optimisation (`[profile.test]` in the root
+   `Cargo.toml`), in CI and locally.
 
    Linux CI will also build the desktop app once it exists (needs the
    usual X11/Wayland dev packages).
@@ -2001,6 +2005,40 @@ at the top.
       an assertion in C's solver can fail. The port shows what it finds.
     - A raw move can lay a domino from the end of a row to the start of the
       next, as in C.
+  - Magnets (`magnets`): matches C for presets, parameter strings, the Custom
+    dialog through both mid-ends, descriptions and aux data (presets over 40
+    seeds; random sizes up to 9 × 9), mutated descriptions, the solver on
+    generated puzzles, some with numbers changed or left out, on arbitrary ones,
+    and with magnets already there, random play scripts (clicks on dominoes and
+    numbers, the cursor keys, parts of the solution, raw moves and junk),
+    winning by clicks and by keys, its corpus, palette parity and upstream's
+    `magnets.sav` through `fuzzpuzz`. A script, not in the repo, found the
+    solver's log equal to `magnetssolver` on 1,500 puzzles. Canvas
+    snapshots in Classic, Light and Dark at 32 and 96 pixels a tile, with every
+    kind of domino, equal ends that touch, numbers ticked off and wrong, and the
+    cursor on each; the flash at 32.
+    Palette: C's eleven colours, plus five (decided 2026-12-28). C draws the
+    signs on dominoes in the background's colour, those of equal ends that touch
+    in the red of wrong numbers, which hardly shows on the red ends, and
+    everything at the cursor in the same colours as elsewhere. Here they have
+    `symbol`, `error_symbol`, `cursor_symbol`, `cursor_error_symbol` and
+    `cursor_mark`. In Dark the negative ends are blue, as black doesn't show on
+    the background. A lint test checks the contrast in Light and Dark.
+    Graphics (decided 2026-12-28), at every size: the crosses on neutral dominoes
+    are as thick as the signs on magnets, where C's are one pixel wide. The draw
+    traces are compared at every size, with these made thin again.
+    Played in the desktop app on macOS (real window, computer use); clicks with
+    the right button, and Windows, are still to do.
+
+    Notes, found on the way:
+    - One of the Tricky rules counts the dominoes that can have a negative end
+      without starting again from 0 after the positive ends, so it finds less
+      than it could. The port does the same, as it decides which puzzles are
+      Tricky.
+    - A square without a domino has the key label `?`, though the key does
+      nothing there, and the keyboard cursor doesn't show on it, as in C (kept
+      by decision, 2026-12-28).
+    - A solved game stays solved when its magnets are taken away, as in C.
   - Rectangles (`rect`): matches C for presets, parameter strings, how the
     expansion factor is read and written (any finite `float`), the Custom dialog
     through both mid-ends, descriptions and aux data (presets over 40 seeds, 10

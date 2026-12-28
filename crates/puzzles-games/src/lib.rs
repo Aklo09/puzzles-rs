@@ -28,6 +28,8 @@ pub mod flood;
 pub mod guess;
 #[cfg(feature = "inertia")]
 pub mod inertia;
+#[cfg(feature = "magnets")]
+pub mod magnets;
 #[cfg(feature = "map")]
 pub mod map;
 #[cfg(feature = "mosaic")]
@@ -161,6 +163,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<inertia::Inertia>(
         "Gem-collecting puzzle",
         "Collect all the gems without running into any of the mines.",
+    ),
+    #[cfg(feature = "magnets")]
+    GameInfo::of::<magnets::Magnets>(
+        "Magnet-placing puzzle",
+        "Place magnets to satisfy the clues and avoid like poles touching.",
     ),
     #[cfg(feature = "map")]
     GameInfo::of::<map::Map>(

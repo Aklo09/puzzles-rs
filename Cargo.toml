@@ -76,3 +76,9 @@ overflow-checks = true
 # Optimise dependencies in debug builds so the GUI stays responsive and
 # puzzle generation in tests isn't slow; our own crates stay fast to compile.
 opt-level = 2
+
+[profile.test]
+# The oracle tests spend minutes in our own code and in the C reference,
+# which c-oracle's build script compiles at this level too. Debug assertions
+# and overflow checks stay on.
+opt-level = 1

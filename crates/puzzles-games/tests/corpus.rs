@@ -118,6 +118,12 @@ fn inertia() {
     insta::assert_snapshot!("inertia", corpus::<puzzles_games::inertia::Inertia>());
 }
 
+#[cfg(feature = "magnets")]
+#[test]
+fn magnets() {
+    insta::assert_snapshot!("magnets", corpus::<puzzles_games::magnets::Magnets>());
+}
+
 #[cfg(feature = "map")]
 #[test]
 fn map() {

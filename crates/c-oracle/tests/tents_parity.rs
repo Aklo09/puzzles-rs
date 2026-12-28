@@ -219,6 +219,21 @@ fn any_desc(p: Params) -> impl Strategy<Value = String> {
     prop_oneof![1 => arbitrary_desc(p), 2 => altered_desc(p)]
 }
 
+/// Text to put into a description.
+///
+/// Numbers too large for an `int` are left out on Windows: C's `atoi` clamps
+/// them there, while the port truncates them, as C does on Linux and macOS.
+fn inserted_text() -> impl Strategy<Value = &'static str> {
+    let mut texts = vec![
+        "a", "_", "y", "z", "!", "-", "z_", "!!", "!-", "A", "`", "{", " ", "1", ",", ",,", ",1",
+        ",x", ",-1",
+    ];
+    if !cfg!(windows) {
+        texts.extend([",99999999999", ",4294967295"]);
+    }
+    prop::sample::select(texts)
+}
+
 /// Whether C can start a game: an assertion fails if 25 empty squares reach the
 /// end of the grid.
 fn c_can_start(p: Params, desc: &str) -> bool {
@@ -243,10 +258,7 @@ proptest! {
             .prop_flat_map(|p| (Just(p), any_desc(p))),
         cut in any::<prop::sample::Index>(),
         edit in 0..5_u8,
-        text in prop::sample::select(vec![
-            "a", "_", "y", "z", "!", "-", "z_", "!!", "!-", "A", "`", "{", " ", "1", ",", ",,",
-            ",1", ",x", ",-1", ",99999999999", ",4294967295",
-        ]),
+        text in inserted_text(),
     ) {
         let mut desc = desc;
         let at = cut.index(desc.len() + 1);

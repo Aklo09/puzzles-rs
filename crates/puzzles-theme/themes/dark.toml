@@ -124,6 +124,23 @@ wall_light = "#71717a"
 wall_dark = "#3f3f46"
 grid = "#3a3a40"
 
+# Magnets: as in Light, but the negative ends are blue, as black wouldn't show on
+# the background.
+[game.magnets]
+positive = "#dc2626"
+negative = "#2563eb"
+neutral = "#15803d"
+empty = "#52525b"
+symbol = "#ffffff"
+error_symbol = "#fde047"
+mark = "#bfdbfe"
+cursor = "#bfdbfe"
+cursor_symbol = "#09090b"
+cursor_error_symbol = "#b91c1c"
+cursor_mark = "#1d4ed8"
+done_clue = "#8b8b95"
+flash = "#fde047"
+
 # Map: as in Light, dark on the coloured regions. Errors are darker than the
 # red regions. The grid is grey, as light lines would stand out where only one
 # side of a border has a colour.

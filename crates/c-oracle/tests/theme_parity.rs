@@ -141,6 +141,15 @@ fn ported() -> Vec<Ported> {
             )
         },
         Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0, 4, 3, 4, 10],
+            // Magnets' symbols, also at the cursor (also in magnets_parity.rs).
+            ..game(
+                puzzles_games::magnets::Magnets::NAME,
+                puzzles_games::magnets::Magnets::PALETTE,
+                CGame::magnets(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 1, 1, 1, 1, 1],
             // Map's numbers, cursor and coloured borders (also in map_parity.rs).
             ..game(

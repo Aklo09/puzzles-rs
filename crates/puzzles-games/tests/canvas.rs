@@ -22,6 +22,7 @@
     feature = "flood",
     feature = "guess",
     feature = "inertia",
+    feature = "magnets",
     feature = "map",
     feature = "mosaic",
     feature = "net",
@@ -857,6 +858,101 @@ fn inertia_looks() {
         scene.puzzle.timer(0.25);
         scene.puzzle.redraw(&mut scene.canvas);
         check(&format!("inertia-won-{theme}"), &scene.canvas);
+    }
+}
+
+/// Dominoes in both directions, and a square without one.
+const MAGNETS: &str = "5x5de:11021,20210,1.201,11120,LRLRTTTLRBBB*LRLRTTTLRBBB";
+
+/// Magnets, neutral and marked dominoes, equal poles that touch, and numbers that
+/// are ticked off or wrong.
+fn magnets_played(theme: &str, scale: f64) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id(MAGNETS).expect("a valid ID");
+        p.new_game();
+    };
+    let mut scene = Scene::new_in(theme, "Magnets", setup, scale);
+    for (at, button, times) in [
+        ((0, 0), MouseButton::Left, 1),
+        ((0, 1), MouseButton::Left, 1),
+        ((1, 1), MouseButton::Left, 2),
+        ((4, 0), MouseButton::Right, 1),
+        ((3, 2), MouseButton::Right, 2),
+        ((0, 3), MouseButton::Right, 1),
+        ((1, 4), MouseButton::Left, 2),
+        // Numbers above and to the right.
+        ((4, -1), MouseButton::Left, 1),
+        ((5, 0), MouseButton::Left, 1),
+    ] {
+        for _ in 0..times {
+            magnets_click(&mut scene, at, button);
+        }
+    }
+    scene
+}
+
+fn magnets_click(scene: &mut Scene, (x, y): (i32, i32), button: MouseButton) {
+    let ts = scene.puzzle.tilesize();
+    let middle = |x: i32| ts * (x + 1) + ts / 8 + ts / 2;
+    scene.press(
+        middle(x),
+        middle(y),
+        Button::mouse(button, MouseAction::Press),
+    );
+}
+
+#[test]
+fn magnets() {
+    let mut scene = Scene::id("Magnets", "6x5dt#1");
+    check("magnets-start", &scene.canvas);
+    scene.puzzle.solve().expect("always solvable");
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("magnets-solved", &scene.canvas);
+    check("magnets-icon", &Scene::icon("Magnets", 1.0).canvas);
+}
+
+/// Dominoes of every kind, with the cursor on each.
+#[test]
+fn magnets_looks() {
+    use CursorKey::{Down, Left, Right};
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 3.0)] {
+            let name = |look: &str| format!("magnets-{size}{look}-{theme}");
+            let mut scene = magnets_played(theme, scale);
+            check(&name("looks"), &scene.canvas);
+            // From the top left corner.
+            let mut cursor = |keys: &[CursorKey], on: &str| {
+                for &key in keys {
+                    scene.press(0, 0, Button::cursor(key));
+                }
+                check(&name(&format!("cursor-{on}")), &scene.canvas);
+            };
+            cursor(&[Right, Left], "error");
+            cursor(&[Right], "pole");
+            cursor(&[Right], "empty");
+            cursor(&[Right, Right], "neutral");
+            cursor(&[Down, Down], "mark");
+        }
+    }
+}
+
+/// A frame of the flash.
+#[test]
+fn magnets_flash() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("3x2de:110,11,110,11,LRTLRB").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Magnets", setup, 1.0);
+        magnets_click(&mut scene, (0, 0), MouseButton::Left);
+        magnets_click(&mut scene, (2, 0), MouseButton::Right);
+        magnets_click(&mut scene, (1, 1), MouseButton::Left);
+        assert_eq!(scene.puzzle.status(), GameStatus::Won);
+        // Dominoes are smaller from 0.14 to 0.28 seconds.
+        scene.puzzle.timer(0.2);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("magnets-flash-{theme}"), &scene.canvas);
     }
 }
 
@@ -2093,6 +2189,7 @@ fn themes() {
             "Flood",
             "Guess",
             "Inertia",
+            "Magnets",
             "Map",
             "Mosaic",
             "Net",

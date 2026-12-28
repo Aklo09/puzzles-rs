@@ -230,6 +230,40 @@ fn signpost_chains_are_readable() {
     }
 }
 
+/// Magnets draws signs on dominoes of every colour and at the cursor.
+#[test]
+fn magnets_signs_are_readable() {
+    let themes = ThemeSet::builtin();
+    for name in themes.names().into_iter().filter(|n| n != "Classic") {
+        let own = |key| {
+            let spec = ColourSpec::Specific(key);
+            let palette = [PaletteEntry { name: key, spec }];
+            themes.resolve(&name, "magnets", &palette).expect("defined")[0]
+        };
+        let background = role(&themes, &name, Role::Background);
+        for key in ["positive", "negative", "neutral"] {
+            for (colour, on, needed) in [
+                (own(key), background, 3.0),
+                (own("symbol"), own(key), 4.5),
+                (own("error_symbol"), own(key), 3.0),
+            ] {
+                let ratio = contrast(colour, on);
+                assert!(ratio >= needed, "{name}: {key}: {ratio:.2} < {needed}");
+            }
+        }
+        for (key, on, needed) in [
+            ("done_clue", background, 4.5),
+            ("mark", own("empty"), 4.5),
+            ("cursor_symbol", own("cursor"), 4.5),
+            ("cursor_error_symbol", own("cursor"), 4.5),
+            ("cursor_mark", own("cursor"), 4.5),
+        ] {
+            let ratio = contrast(own(key), on);
+            assert!(ratio >= needed, "{name}: {key}: {ratio:.2} < {needed}");
+        }
+    }
+}
+
 /// Rectangles draws its numbers and lines on four kinds of squares.
 #[test]
 fn rectangles_shows_on_every_square() {

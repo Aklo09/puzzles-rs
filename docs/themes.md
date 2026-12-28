@@ -295,6 +295,36 @@ the cursor.
 `outline` is for the ball, the gems and the arrow that shows a solution;
 `stop` is for the circles that hold the ball.
 
+### Magnets
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `flash` | its own, under `[game.magnets]` |
+| `empty` | its own, under `[game.magnets]` |
+| `clue` | role `clue` |
+| `error_clue` | role `error` |
+| `cursor` | its own, under `[game.magnets]` |
+| `done_clue` | its own, under `[game.magnets]` |
+| `neutral` | its own, under `[game.magnets]` |
+| `negative` | its own, under `[game.magnets]` |
+| `positive` | its own, under `[game.magnets]` |
+| `mark` | its own, under `[game.magnets]` |
+| `symbol` | its own, under `[game.magnets]` |
+| `error_symbol` | its own, under `[game.magnets]` |
+| `cursor_symbol` | its own, under `[game.magnets]` |
+| `cursor_error_symbol` | its own, under `[game.magnets]` |
+| `cursor_mark` | its own, under `[game.magnets]` |
+
+Dominoes are `empty`, `neutral`, or `positive` and `negative` for the two ends
+of a magnet. The signs and crosses on them are in `symbol`, the signs of equal
+ends that touch in `error_symbol`, and question marks, which are only on empty
+dominoes, in `mark`. The keyboard cursor fills its half of a domino with
+`cursor`, whatever is there, so what is drawn on it has colours of its own:
+`cursor_symbol`, `cursor_error_symbol` and `cursor_mark`. Numbers are in `clue`,
+`error_clue` when wrong, or `done_clue` when ticked off. `flash` is the border
+around the dominoes when the puzzle is solved.
+
 ### Map
 
 | Colour | Default |
