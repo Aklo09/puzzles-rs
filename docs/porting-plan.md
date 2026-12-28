@@ -2001,6 +2001,46 @@ at the top.
       an assertion in C's solver can fail. The port shows what it finds.
     - A raw move can lay a domino from the end of a row to the start of the
       next, as in C.
+  - Rectangles (`rect`): matches C for presets, parameter strings, how the
+    expansion factor is read and written (any finite `float`), the Custom dialog
+    through both mid-ends, descriptions and aux data (presets over 40 seeds, 10
+    from 15 × 15 up; random sizes up to 14 × 14 with and without an expansion
+    factor and one solution), mutated descriptions, the solver on generated
+    puzzles, some with a number changed, and on arbitrary ones, random play
+    scripts (clicks and drags with both buttons, the cursor keys, Escape, parts
+    of the solution, raw moves and junk), what a click or drag at each pixel does
+    at 15 tile sizes, winning by drags and by keys, its corpus, palette parity
+    and upstream's `rect.sav` through `fuzzpuzz`. Canvas snapshots in Classic,
+    Light and Dark at 24 and 96 pixels a tile, with finished rectangles, one
+    being drawn and one being cleared, and the cursor on an unfinished and on a
+    finished square.
+    Palette: C's eight colours, plus `correct_cursor` (decided 2026-12-28). C
+    fills the square under the cursor with one colour, which hides whether it is
+    in a finished rectangle. The frame shares the colour of the player's lines,
+    as they join, and the numbers have one colour, which a lint test checks on
+    all four fills in Light and Dark. `grid` is Rectangles' own instead of the
+    role, whose grey hardly shows on finished rectangles.
+    Graphics (decided 2026-12-28): C's lines are always three pixels wide, an
+    eighth of the tile at its normal 24. From 32 pixels a tile on, they stay
+    about an eighth of the tile wide. The grid's lines get wider above 48 by the
+    formula of C's Net. The draw traces are compared at every size, with the
+    lines made thin again.
+    Played in the desktop app on macOS (real window, computer use; dragging with
+    the right button is not checked by hand, and the completion flash was too
+    short for a screenshot); Windows is still to do.
+
+    Notes, found on the way:
+    - A grid one square wide or high with an expansion factor makes C run out of
+      memory. In the port the factor then only counts for the grid's length.
+    - In C, an assertion fails if a mouse button is pressed outside the grid, a
+      rectangle started with the keyboard, and the button let go. In the port,
+      letting go does nothing then.
+    - Solve on a typed-in puzzle without any numbers makes C read through a null
+      pointer. The port draws no lines. The parity tests leave these out.
+    - If the window changes size while a single unfinished square is
+      outlined for clearing, C leaves that square black. The port draws it.
+    - Solve doesn't win the game, but the next move does if it leaves the
+      solution as it is, as in C.
   - Tents (`tents`): matches C for presets, parameter strings, the Custom
     dialog through both mid-ends, descriptions and aux data (presets over 40
     seeds; random sizes up to 12 × 12), mutated descriptions, the solver on

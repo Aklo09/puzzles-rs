@@ -416,6 +416,27 @@ region of any colour, also on a red one.
 `cursor` fills the square under the cursor, `cursor_black` does if that
 square is black, and `cursor_error` if it is black and breaks a rule.
 
+### Rectangles
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `correct` | its own, under `[game.rectangles]` |
+| `line` | role `ink` |
+| `clue` | role `clue` |
+| `grid` | its own, under `[game.rectangles]` |
+| `drag` | its own, under `[game.rectangles]` |
+| `erase` | its own, under `[game.rectangles]` |
+| `cursor` | its own, under `[game.rectangles]` |
+| `correct_cursor` | its own, under `[game.rectangles]` |
+
+`correct` fills finished rectangles, with one number that is their area.
+`line` is for the player's lines and the frame, `grid` for the thin lines
+between squares. The outline of a rectangle is in `drag` while it is being
+drawn, and in `erase` while the lines inside it are being cleared. The square
+under the keyboard cursor is filled with `correct_cursor` if it is in a finished
+rectangle, and with `cursor` if not. Numbers are drawn on all four fills.
+
 ### Same Game
 
 | Colour | Default |

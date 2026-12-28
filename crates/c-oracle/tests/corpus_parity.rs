@@ -149,6 +149,11 @@ fn range_corpus_is_cs() {
 }
 
 #[test]
+fn rect_corpus_is_cs() {
+    check("rect", CGame::rect());
+}
+
+#[test]
 fn samegame_corpus_is_cs() {
     check("samegame", CGame::samegame());
 }

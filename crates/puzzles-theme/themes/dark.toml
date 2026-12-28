@@ -187,6 +187,15 @@ cursor_black = "#60a5fa"
 cursor_error = "#b91c1c"
 flash = "#3f3f46"
 
+# Rectangles: as in Light, with fills dark enough for light numbers and lines.
+[game.rectangles]
+correct = "#3f3f46"
+grid = "#95959f"
+drag = "#f87171"
+erase = "#60a5fa"
+cursor = "#1e3a8a"
+correct_cursor = "#3659b8"
+
 # Same Game: dark marks on squares of all nine colours, as in Light, but a
 # light rim and a light cursor on empty squares, to show on the
 # background.

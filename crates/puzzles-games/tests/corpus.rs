@@ -160,6 +160,12 @@ fn range() {
     insta::assert_snapshot!("range", corpus::<puzzles_games::range::Range>());
 }
 
+#[cfg(feature = "rect")]
+#[test]
+fn rect() {
+    insta::assert_snapshot!("rect", corpus::<puzzles_games::rect::Rectangles>());
+}
+
 #[cfg(feature = "samegame")]
 #[test]
 fn samegame() {

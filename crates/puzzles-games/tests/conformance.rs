@@ -244,6 +244,12 @@ fn range() {
     check::<puzzles_games::range::Range>();
 }
 
+#[cfg(feature = "rect")]
+#[test]
+fn rect() {
+    check::<puzzles_games::rect::Rectangles>();
+}
+
 #[cfg(feature = "samegame")]
 #[test]
 fn samegame() {

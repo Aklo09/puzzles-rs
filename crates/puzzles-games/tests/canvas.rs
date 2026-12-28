@@ -29,6 +29,7 @@
     feature = "palisade",
     feature = "pegs",
     feature = "range",
+    feature = "rect",
     feature = "samegame",
     feature = "signpost",
     feature = "sixteen",
@@ -145,10 +146,14 @@ impl Scene {
     }
 
     fn icon_in(theme: &str, game: &str, scale: f64) -> Self {
+        // Upstream's file names are its short names.
+        let file = match game {
+            "Rectangles" => "rect".to_owned(),
+            _ => game_key(game),
+        };
         let path = format!(
-            "{}/../../third_party/puzzles-c/icons/{}.sav",
+            "{}/../../third_party/puzzles-c/icons/{file}.sav",
             env!("CARGO_MANIFEST_DIR"),
-            game_key(game)
         );
         let save = std::fs::read(path).expect("upstream's icon save file");
         Self::new_in(
@@ -1505,6 +1510,94 @@ fn range_leaves_nothing_behind() {
     }
 }
 
+/// Sends a mouse button at a point given in halves of a square.
+fn rect_mouse(scene: &mut Scene, (x, y): (i32, i32), button: MouseButton, action: MouseAction) {
+    let ts = scene.puzzle.tilesize();
+    let pixel = |x: i32| ts * 3 / 4 + x * ts / 2;
+    scene.press(pixel(x), pixel(y), Button::mouse(button, action));
+}
+
+/// Presses at one corner of a rectangle and moves to the other, but doesn't let
+/// go yet. Corners are given in squares.
+fn rect_drag(scene: &mut Scene, from: (i32, i32), to: (i32, i32), button: MouseButton) {
+    let double = |(x, y)| (2 * x, 2 * y);
+    rect_mouse(scene, double(from), button, MouseAction::Press);
+    rect_mouse(scene, double(to), button, MouseAction::Drag);
+}
+
+/// Four finished rectangles, one without a number, and single lines.
+fn rect_played(theme: &str, scale: f64) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id("6x5:a6h4d3a3_4c4b2a4b").expect("a valid ID");
+        p.new_game();
+    };
+    let mut scene = Scene::new_in(theme, "Rectangles", setup, scale);
+    for (from, to) in [
+        ((0, 0), (3, 2)),
+        ((5, 0), (6, 3)),
+        ((0, 4), (2, 5)),
+        ((0, 2), (2, 4)),
+        ((3, 0), (4, 2)),
+    ] {
+        rect_drag(&mut scene, from, to, MouseButton::Left);
+        let to = (2 * to.0, 2 * to.1);
+        rect_mouse(&mut scene, to, MouseButton::Left, MouseAction::Release);
+    }
+    for edge in [(8, 7), (8, 9)] {
+        rect_mouse(&mut scene, edge, MouseButton::Left, MouseAction::Press);
+        rect_mouse(&mut scene, edge, MouseButton::Left, MouseAction::Release);
+    }
+    scene
+}
+
+#[test]
+fn rect() {
+    let mut scene = Scene::id("Rectangles", "7x7#1");
+    check("rectangles-start", &scene.canvas);
+    scene.puzzle.solve().expect("always solvable");
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("rectangles-solved", &scene.canvas);
+    check("rectangles-icon", &Scene::icon("Rectangles", 1.0).canvas);
+}
+
+/// Lines and finished rectangles, a rectangle being drawn and one being cleared,
+/// and the cursor on an unfinished and on a finished rectangle.
+#[test]
+fn rect_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 4.0)] {
+            let name = |look: &str| format!("rectangles-{size}{look}-{theme}");
+            // Letting go here cancels.
+            let outside = (-2, -2);
+            let mut scene = rect_played(theme, scale);
+            check(&name("looks"), &scene.canvas);
+            rect_drag(&mut scene, (2, 2), (5, 3), MouseButton::Left);
+            check(&name("drag"), &scene.canvas);
+            rect_mouse(&mut scene, outside, MouseButton::Left, MouseAction::Release);
+            rect_drag(&mut scene, (1, 1), (4, 4), MouseButton::Right);
+            check(&name("clear"), &scene.canvas);
+            rect_mouse(
+                &mut scene,
+                outside,
+                MouseButton::Right,
+                MouseAction::Release,
+            );
+            // From the top left corner.
+            scene.press(0, 0, Button::cursor(CursorKey::Right));
+            check(&name("cursor-finished"), &scene.canvas);
+            for key in [
+                CursorKey::Right,
+                CursorKey::Right,
+                CursorKey::Down,
+                CursorKey::Down,
+            ] {
+                scene.press(0, 0, Button::cursor(key));
+            }
+            check(&name("cursor"), &scene.canvas);
+        }
+    }
+}
+
 #[test]
 fn samegame() {
     let mut scene = Scene::id("Same Game", "7x5c4s2#1");
@@ -2007,6 +2100,7 @@ fn themes() {
             "Palisade",
             "Pegs",
             "Range",
+            "Rectangles",
             "Same Game",
             "Signpost",
             "Sixteen",

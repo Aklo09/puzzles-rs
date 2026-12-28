@@ -212,6 +212,15 @@ fn ported() -> Vec<Ported> {
             )
         },
         Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 7],
+            // The cursor on finished rectangles (also in rect_parity.rs).
+            ..game(
+                puzzles_games::rect::Rectangles::NAME,
+                puzzles_games::rect::Rectangles::PALETTE,
+                CGame::rect(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 12, 12, 13],
             // Same Game's cursor on each kind of square (also in
             // samegame_parity.rs).
