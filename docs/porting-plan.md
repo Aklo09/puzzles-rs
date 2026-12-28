@@ -938,7 +938,9 @@ run alongside Phases 4–5. Front-end and game work only meet at the
    dialogs list Width before Height (field order decision; in C only
    Mosaic differs). Register the
    game in `puzzles_games::GAMES` with upstream's `DESCRIPTION` and
-   `OBJECTIVE` from `CMakeLists.txt`.
+   `OBJECTIVE` from `CMakeLists.txt`, and add its comparison test
+   `<game>_parity` to the list in `c-oracle/tests/parity.rs`. Run it alone with
+   `cargo test -p c-oracle --features oracle <game>_parity`.
 2. Port `validate_desc`, `new_game`, `State`, then the generator (`new_desc`)
    and solver. The golden descriptions must match.
 3. Define the `Move` enum from the cases in C's `execute_move` (and the
@@ -2114,7 +2116,8 @@ at the top.
       assertion fails. The port starts the game.
     - A solved game stays solved when its tents are taken away, as in C.
 
-Differential tests (Rust vs C) live in `crates/c-oracle/tests/*_parity.rs`;
+Differential tests (Rust vs C) live in `crates/c-oracle/tests/*_parity.rs`,
+as modules of one test program, `tests/parity.rs`;
 each ported module also keeps Rust-only unit tests, so `--no-oracle` runs
 still check it.
 
