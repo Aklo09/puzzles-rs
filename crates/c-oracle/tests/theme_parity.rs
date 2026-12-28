@@ -242,6 +242,16 @@ fn ported() -> Vec<Ported> {
             CGame::slant(),
         ),
         Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 1, 6, 1, 1, 1],
+            // Tents' numbers, cursor and outline of warnings (also in
+            // tents_parity.rs).
+            ..game(
+                puzzles_games::tents::Tents::NAME,
+                puzzles_games::tents::Tents::PALETTE,
+                CGame::tents(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 5],
             // Twiddle's orientation triangle (also in twiddle_parity.rs).
             ..game(

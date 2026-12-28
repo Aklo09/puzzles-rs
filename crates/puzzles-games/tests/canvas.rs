@@ -33,6 +33,7 @@
     feature = "signpost",
     feature = "sixteen",
     feature = "slant",
+    feature = "tents",
     feature = "twiddle",
     feature = "unruly"
 ))]
@@ -1837,6 +1838,97 @@ fn slant_leaves_nothing_behind() {
     }
 }
 
+/// Trees with room around them for every kind of mistake.
+const TENTS: &str = "6x5:abgbgbc,1,0,1,2,0,1,1,0,1,2,1";
+
+/// A tent with its tree; tents that touch at a corner and at an edge, one of
+/// them without a tree; a tree without room for a tent; grass, empty squares and
+/// wrong numbers.
+fn tents_played(theme: &str, scale: f64) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id(TENTS).expect("a valid ID");
+        p.new_game();
+    };
+    let mut scene = Scene::new_in(theme, "Tents", setup, scale);
+    let ts = scene.puzzle.tilesize();
+    let mut click = |(x, y): (i32, i32), button| {
+        let (x, y) = (ts * (x + 1), ts * (y + 1));
+        for action in [MouseAction::Press, MouseAction::Release] {
+            scene.press(x, y, Button::mouse(button, action));
+        }
+    };
+    for at in [(0, 0), (1, 2), (2, 3), (4, 3), (4, 4)] {
+        click(at, MouseButton::Left);
+    }
+    for at in [(3, 0), (5, 0), (4, 1), (0, 4)] {
+        click(at, MouseButton::Right);
+    }
+    scene
+}
+
+#[test]
+fn tents() {
+    let mut scene = Scene::id("Tents", "8x8de#1");
+    check("tents-start", &scene.canvas);
+    scene.puzzle.solve().expect("always solvable");
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("tents-solved", &scene.canvas);
+    check("tents-icon", &Scene::icon("Tents", 1.0).canvas);
+}
+
+/// Mistakes, with the cursor on an empty square, on grass and on a tent.
+#[test]
+fn tents_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 3.0)] {
+            let name = |look: &str| format!("tents-{size}{look}-{theme}");
+            let mut scene = tents_played(theme, scale);
+            check(&name("looks"), &scene.canvas);
+            // From the top left corner.
+            let mut cursor = |keys: &[CursorKey], on: &str| {
+                for &key in keys {
+                    scene.press(0, 0, Button::cursor(key));
+                }
+                check(&name(&format!("cursor-{on}")), &scene.canvas);
+            };
+            cursor(&[CursorKey::Down], "blank");
+            cursor(&[CursorKey::Down; 3], "grass");
+            cursor(&[CursorKey::Right, CursorKey::Right, CursorKey::Up], "tent");
+        }
+    }
+}
+
+/// While dragging with the right button, and a frame of the flash.
+#[test]
+fn tents_moving() {
+    for theme in ["classic", "light", "dark"] {
+        let mut scene = tents_played(theme, 1.0);
+        let mouse = |action| Button::mouse(MouseButton::Right, action);
+        scene.press(32, 64, mouse(MouseAction::Press));
+        scene.press(4 * 32, 64, mouse(MouseAction::Drag));
+        check(&format!("tents-drag-{theme}"), &scene.canvas);
+
+        // The last tent of a small puzzle.
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("4x4:_jab,1,1,0,1,1,1,0,1").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Tents", setup, 1.0);
+        for (x, y) in [(1, 0), (3, 1), (0, 3)] {
+            let (x, y) = (32 * (x + 1), 32 * (y + 1));
+            for action in [MouseAction::Press, MouseAction::Release] {
+                let button = Button::mouse(MouseButton::Left, action);
+                scene.puzzle.process_key(x, y, button);
+            }
+        }
+        assert_eq!(scene.puzzle.status(), GameStatus::Won);
+        // Trees and tents are away for the first third of 0.3 seconds.
+        scene.puzzle.timer(0.05);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("tents-flash-{theme}"), &scene.canvas);
+    }
+}
+
 #[test]
 fn twiddle() {
     let mut scene = Scene::id("Twiddle", "3x3n2#1");
@@ -1919,6 +2011,7 @@ fn themes() {
             "Signpost",
             "Sixteen",
             "Slant",
+            "Tents",
             "Twiddle",
             "Unruly",
         ] {

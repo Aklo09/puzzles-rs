@@ -54,6 +54,8 @@ pub mod signpost;
 pub mod sixteen;
 #[cfg(feature = "slant")]
 pub mod slant;
+#[cfg(feature = "tents")]
+pub mod tents;
 #[cfg(feature = "twiddle")]
 pub mod twiddle;
 #[cfg(feature = "unruly")]
@@ -213,6 +215,8 @@ pub const GAMES: &[GameInfo] = &[
         "Maze-drawing puzzle",
         "Draw a maze of slanting lines that matches the clues.",
     ),
+    #[cfg(feature = "tents")]
+    GameInfo::of::<tents::Tents>("Tent-placing puzzle", "Place a tent next to each tree."),
     #[cfg(feature = "twiddle")]
     GameInfo::of::<twiddle::Twiddle>(
         "Rotational sliding block puzzle",

@@ -17,6 +17,9 @@ use puzzles_core::drawing::{
 };
 use puzzles_core::game::{Game, GameCtx, GameStatus, MoveResult};
 
+/// Changes a frame's drawing calls.
+type CCalls = Box<dyn Fn(&mut Vec<DrawCall>)>;
+
 /// The Rust half of a [`Pair`]: what `csrc/game_harness.c` keeps for C.
 pub struct RustSession<G: Game> {
     pub params: G::Params,
@@ -31,7 +34,7 @@ pub struct RustSession<G: Game> {
     pub c_colours: &'static [usize],
     /// Turns the port's drawing calls, already in C's colours, into C's;
     /// does nothing unless a test sets it ([`Pair::with_c_calls`]).
-    pub c_calls: fn(&mut Vec<DrawCall>),
+    pub c_calls: CCalls,
 }
 
 impl<G: Game> RustSession<G> {
@@ -49,7 +52,7 @@ impl<G: Game> RustSession<G> {
             ds,
             status: None,
             c_colours: &[],
-            c_calls: |_| {},
+            c_calls: Box::new(|_| {}),
         }
     }
 
@@ -162,11 +165,11 @@ impl<G: Game> Pair<G> {
         desc: &str,
         tilesize: i32,
         c_colours: &'static [usize],
-        c_calls: fn(&mut Vec<DrawCall>),
+        c_calls: impl Fn(&mut Vec<DrawCall>) + 'static,
     ) -> Result<Self, TestCaseError> {
         let mut rust = RustSession::new(params, desc, tilesize);
         rust.c_colours = c_colours;
-        rust.c_calls = c_calls;
+        rust.c_calls = Box::new(c_calls);
         Self::start(game, rust, desc, tilesize, true)
     }
 

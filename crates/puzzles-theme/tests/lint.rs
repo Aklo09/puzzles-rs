@@ -229,3 +229,41 @@ fn signpost_chains_are_readable() {
         }
     }
 }
+
+/// Tents draws lines, trees, tents and marks on grass, and some of these on the
+/// background or on warnings.
+#[test]
+fn tents_shows_on_grass() {
+    let themes = ThemeSet::builtin();
+    let entry = |name, spec| PaletteEntry { name, spec };
+    let own = |key| entry(key, ColourSpec::Specific(key));
+    for name in themes.names().into_iter().filter(|n| n != "Classic") {
+        let palette = [
+            entry("background", ColourSpec::Role(Role::Background)),
+            own("grass"),
+            own("error"),
+        ];
+        let behind = themes.resolve(&name, "tents", &palette).expect("defined");
+        for (key, on) in [
+            ("grid", &[0, 1][..]),
+            ("trunk", &[1]),
+            ("leaf", &[1]),
+            ("tent", &[1]),
+            ("error", &[1]),
+            ("error_trunk", &[1]),
+            ("grass_cursor", &[1]),
+            ("cursor", &[0]),
+            ("error_mark", &[2]),
+            ("error_outline", &[2]),
+        ] {
+            let colour = themes
+                .resolve(&name, "tents", &[own(key)])
+                .expect("defined")[0];
+            for &i in on {
+                let ratio = contrast(colour, behind[i]);
+                let on = palette[i].name;
+                assert!(ratio >= 3.0, "{name}: {key} on {on}: {ratio:.2}");
+            }
+        }
+    }
+}

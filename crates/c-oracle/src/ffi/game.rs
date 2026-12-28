@@ -45,6 +45,7 @@ unsafe extern "C" {
     static signpost: GameC;
     static sixteen: GameC;
     static slant: GameC;
+    static tents: GameC;
     static twiddle: GameC;
     static unruly: GameC;
 
@@ -302,6 +303,13 @@ impl CGame {
     pub fn slant() -> Self {
         // SAFETY: a constant struct defined by slant.c.
         Self(unsafe { &slant })
+    }
+
+    /// `tents.c`.
+    #[must_use]
+    pub fn tents() -> Self {
+        // SAFETY: a constant struct defined by tents.c.
+        Self(unsafe { &tents })
     }
 
     /// `twiddle.c`.

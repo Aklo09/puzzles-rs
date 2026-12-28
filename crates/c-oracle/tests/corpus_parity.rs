@@ -169,6 +169,11 @@ fn slant_corpus_is_cs() {
 }
 
 #[test]
+fn tents_corpus_is_cs() {
+    check("tents", CGame::tents());
+}
+
+#[test]
 fn twiddle_corpus_is_cs() {
     check("twiddle", CGame::twiddle());
 }

@@ -184,6 +184,12 @@ fn slant() {
     insta::assert_snapshot!("slant", corpus::<puzzles_games::slant::Slant>());
 }
 
+#[cfg(feature = "tents")]
+#[test]
+fn tents() {
+    insta::assert_snapshot!("tents", corpus::<puzzles_games::tents::Tents>());
+}
+
 #[cfg(feature = "twiddle")]
 #[test]
 fn twiddle() {

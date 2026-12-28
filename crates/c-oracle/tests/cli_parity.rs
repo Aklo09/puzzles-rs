@@ -5,7 +5,7 @@
 //!   redraw, save): the same bytes or the same error, for upstream's
 //!   saves (`blackbox.sav`, `bridges.sav`, `cube.sav`, `dominosa.sav`, `fifteen.sav`, `filling.sav`, `flip.sav`, `flood.sav`,
 //!   `guess.sav`, `inertia.sav`, `map.sav`, `mosaic.sav`, `net.sav`, `netslide.sav`,
-//!   `palisade.sav`, `pegs.sav`, `range.sav`, `samegame.sav`, `signpost.sav`, `sixteen.sav`, `slant.sav`, `twiddle.sav`,
+//!   `palisade.sav`, `pegs.sav`, `range.sav`, `samegame.sav`, `signpost.sav`, `sixteen.sav`, `slant.sav`, `tents.sav`, `twiddle.sav`,
 //!   `unruly.sav`), files saved by C after random play, and damaged copies.
 //! * `generate` against C's mid-end generating from the same seed IDs,
 //!   non-interactively as C's batch mode does.
@@ -41,6 +41,7 @@ fn c_fuzzpuzz(data: &[u8]) -> Result<Vec<u8>, String> {
         "Signpost" => CGame::signpost(),
         "Sixteen" => CGame::sixteen(),
         "Slant" => CGame::slant(),
+        "Tents" => CGame::tents(),
         "Twiddle" => CGame::twiddle(),
         "Unruly" => CGame::unruly(),
         _ => return Err("Game not recognised".into()),
@@ -89,6 +90,7 @@ fn upstream_saves_round_trip_like_fuzzpuzz() {
         "signpost.sav",
         "sixteen.sav",
         "slant.sav",
+        "tents.sav",
         "twiddle.sav",
         "unruly.sav",
     ] {

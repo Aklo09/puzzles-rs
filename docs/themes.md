@@ -552,6 +552,32 @@ can't end on. `highlight` and `lowlight` aren't used.
 | `filled_square` | role `background` |
 | `grounded` | `background` mixed with `ink` (0.3) |
 
+### Tents
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `grid` | its own, under `[game.tents]` |
+| `grass` | its own, under `[game.tents]` |
+| `trunk` | its own, under `[game.tents]` |
+| `leaf` | its own, under `[game.tents]` |
+| `tent` | its own, under `[game.tents]` |
+| `error` | its own, under `[game.tents]` |
+| `error_mark` | its own, under `[game.tents]` |
+| `error_trunk` | its own, under `[game.tents]` |
+| `clue` | role `clue` |
+| `error_clue` | role `error` |
+| `cursor` | its own, under `[game.tents]` |
+| `grass_cursor` | its own, under `[game.tents]` |
+| `error_outline` | its own, under `[game.tents]` |
+
+Squares with a tree, a tent or grass are filled with `grass`; the rest show the
+`background`. `error` is for trees and tents without a partner (a tree's trunk is
+then in `error_trunk`), and for the warnings where two tents touch, which have an
+exclamation mark in `error_mark` and a line around them in `error_outline`.
+Numbers are in `clue`, or in `error_clue` when wrong. The keyboard cursor is
+`grass_cursor` on `grass` and `cursor` elsewhere.
+
 ### Twiddle
 
 | Colour | Default |

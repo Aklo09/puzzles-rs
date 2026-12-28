@@ -191,6 +191,20 @@ text_on_cursor = "#ffffff"
 [game.slant]
 cursor = "#bfdbfe"
 
+# Tents: soft grass, with darker trees and tents than Classic's to show on it.
+[game.tents]
+grid = "#71717a"
+grass = "#c6ebb5"
+trunk = "#78410a"
+leaf = "#15803d"
+tent = "#a16207"
+error = "#dc2626"
+error_mark = "#ffffff"
+error_trunk = "#7f1d1d"
+error_outline = "#18181b"
+cursor = "#2563eb"
+grass_cursor = "#1d4ed8"
+
 # Twiddle: the triangle that shows which way up a tile is, clearer than
 # the shades its edges take while a block turns, which lie halfway from
 # the background to `highlight` and to `lowlight`.

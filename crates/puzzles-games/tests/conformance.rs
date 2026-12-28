@@ -268,6 +268,12 @@ fn slant() {
     check::<puzzles_games::slant::Slant>();
 }
 
+#[cfg(feature = "tents")]
+#[test]
+fn tents() {
+    check::<puzzles_games::tents::Tents>();
+}
+
 #[cfg(feature = "twiddle")]
 #[test]
 fn twiddle() {

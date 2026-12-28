@@ -213,6 +213,21 @@ text_on_cursor = "#09090b"
 [game.slant]
 cursor = "#1e3a8a"
 
+# Tents: dark grass behind light trees and tents. Warnings are light red with a
+# dark mark, as a red that white shows on would be too dark for the grass.
+[game.tents]
+grid = "#a1a1aa"
+grass = "#234f2c"
+trunk = "#d6a25e"
+leaf = "#4ade80"
+tent = "#fde047"
+error = "#f87171"
+error_mark = "#09090b"
+error_trunk = "#fca5a5"
+error_outline = "#09090b"
+cursor = "#60a5fa"
+grass_cursor = "#ffffff"
+
 # Twiddle: as in Light. Mirroring would swap the two edge shades.
 [game.twiddle]
 highlight_gentle = "#242428"
