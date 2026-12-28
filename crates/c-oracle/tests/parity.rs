@@ -23,6 +23,7 @@ mod filling_parity;
 mod findloop_parity;
 mod flip_parity;
 mod flood_parity;
+mod galaxies_parity;
 mod guess_parity;
 mod inertia_parity;
 mod latin_parity;
