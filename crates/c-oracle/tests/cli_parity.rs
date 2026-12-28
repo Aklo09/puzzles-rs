@@ -10,8 +10,6 @@
 //! * `generate` against C's mid-end generating from the same seed IDs,
 //!   non-interactively as C's batch mode does.
 
-#![cfg(feature = "oracle")]
-
 use c_oracle::{CGame, CMidend, c_identify_game};
 use proptest::prelude::*;
 use puzzles_core::game::Game;

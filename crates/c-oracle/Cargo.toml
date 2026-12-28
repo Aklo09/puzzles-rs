@@ -6,6 +6,8 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
+# The tests are one program, tests/parity.rs, not one per file.
+autotests = false
 
 [features]
 # Compiles the upstream C sources (third_party/puzzles-c) and exposes them.
@@ -13,12 +15,16 @@ publish.workspace = true
 # crate is empty, so a plain `cargo build`/`cargo test` works anywhere.
 oracle = ["dep:cc"]
 
+[[test]]
+name = "parity"
+required-features = ["oracle"]
+
 [build-dependencies]
 cc = { workspace = true, optional = true }
 
-# The differential tests (tests/*_parity.rs) compare the Rust port with the
-# C code, so they live here, next to the C bindings, and only build with
-# the `oracle` feature.
+# The differential tests (tests/*_parity.rs, modules of tests/parity.rs)
+# compare the Rust port with the C code, so they live here, next to the C
+# bindings, and only build with the `oracle` feature.
 [dev-dependencies]
 itertools.workspace = true
 proptest.workspace = true

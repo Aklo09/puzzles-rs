@@ -10,8 +10,6 @@
 //!   step. Elements are ordered by key only and carry a tag, so the tests
 //!   also see which of two equal elements each side keeps.
 
-#![cfg(feature = "oracle")]
-
 use std::cmp::Ordering;
 
 use c_oracle::{CTree, TreeItem, c_arraysort_by_key, c_combinations};

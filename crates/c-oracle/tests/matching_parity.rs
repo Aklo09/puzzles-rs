@@ -5,8 +5,6 @@
 //! afterwards (so the draws were the same, in the same order). C's one-off
 //! `matching()` is checked against the same answers.
 
-#![cfg(feature = "oracle")]
-
 use c_oracle::{CMatching, CRandom, c_matching, c_matching_with_scratch};
 use proptest::prelude::*;
 use puzzles_core::matching::Matcher;

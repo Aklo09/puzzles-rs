@@ -11,12 +11,8 @@
 //!   (`common/mod.rs`): move strings, states, animation lengths, every
 //!   animation and flash frame's draw trace, and the status bar.
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
+use crate::common::{Pair, Step};
 use c_oracle::CGame;
-use common::{Pair, Step};
 use proptest::prelude::*;
 use puzzles_core::game::Game;
 use puzzles_core::random::RandomState;

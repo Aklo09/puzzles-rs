@@ -4,8 +4,6 @@
 //! representative (so the sets *and* their canonical elements match, which
 //! Solo's block numbering depends on), and the generator state afterwards.
 
-#![cfg(feature = "oracle")]
-
 use c_oracle::{CRandom, c_divvy_rectangle_attempt};
 use proptest::prelude::*;
 use puzzles_core::divvy::{divvy_rectangle, try_divvy_rectangle};

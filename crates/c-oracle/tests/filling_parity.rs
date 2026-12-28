@@ -20,15 +20,10 @@
 //! [`c_can_solve`] leaves out the clues on which an assertion in C's solver
 //! fails.
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
 use std::fmt::Write as _;
-use std::sync::{Mutex, PoisonError};
 
+use crate::common::{Pair, Step, encode as encode_move};
 use c_oracle::{CGame, CMidend, CMoveResult, CSession};
-use common::{Pair, Step, encode as encode_move};
 use proptest::prelude::*;
 use puzzles_core::button::{Button, ButtonKind, CursorKey};
 use puzzles_core::config::ConfigValue;
@@ -72,11 +67,8 @@ fn c_borders(calls: &mut [DrawCall]) {
     }
 }
 
-/// C's verdict on a description. It writes its message about a wrong character
-/// to a static buffer, which only one test at a time may use.
+/// C's verdict on a description.
 fn c_validate_desc(p: Params, desc: &str) -> Result<(), String> {
-    static BUFFER: Mutex<()> = Mutex::new(());
-    let _guard = BUFFER.lock().unwrap_or_else(PoisonError::into_inner);
     CGame::filling().validate_desc(&encode(p), desc)
 }
 

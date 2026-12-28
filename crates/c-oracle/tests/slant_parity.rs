@@ -17,14 +17,10 @@
 //! * The preferences file (what it saves, and its effect on clicks and
 //!   frames, but for the ends of faded lines, which C doesn't fade) and the Custom dialog through both mid-ends.
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
 use std::fmt::Write as _;
 
+use crate::common::{Pair, Step, encode as encode_move};
 use c_oracle::{CGame, CMidend, CMoveResult, CSession};
-use common::{Pair, Step, encode as encode_move};
 use proptest::prelude::*;
 use puzzles_core::button::Button;
 use puzzles_core::config::ConfigValue;

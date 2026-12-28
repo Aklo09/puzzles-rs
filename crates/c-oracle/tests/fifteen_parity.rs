@@ -14,12 +14,8 @@
 //!   the status bar.
 //! * The "Sense of arrow keys" preference through both mid-ends.
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
+use crate::common::{Pair, Step};
 use c_oracle::{CGame, CMidend};
-use common::{Pair, Step};
 use proptest::prelude::*;
 use puzzles_core::button::Button;
 use puzzles_core::game::Game;

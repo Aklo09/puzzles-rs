@@ -17,15 +17,10 @@
 //! * The Custom dialog, and play with every setting of the two preferences,
 //!   through both mid-ends.
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
 use std::fmt::Write as _;
-use std::sync::{Mutex, PoisonError};
 
+use crate::common::{Pair, Step, encode as encode_move};
 use c_oracle::{CGame, CMidend, CMoveResult, CSession};
-use common::{Pair, Step, encode as encode_move};
 use proptest::prelude::*;
 use puzzles_core::button::Button;
 use puzzles_core::config::ConfigValue;
@@ -42,11 +37,8 @@ const C_COLOURS: &[usize] = &[0, 1, 2, 3, 4, 5, 2, 2];
 /// Column and row steps, by C's number of a side.
 const STEPS: [(i32, i32); 4] = [(0, -1), (1, 0), (0, 1), (-1, 0)];
 
-/// C's verdict on a description. It writes its message about a wrong character
-/// to a static buffer, which only one test at a time may use.
+/// C's verdict on a description.
 fn c_validate_desc(p: Params, desc: &str) -> Result<(), String> {
-    static BUFFER: Mutex<()> = Mutex::new(());
-    let _guard = BUFFER.lock().unwrap_or_else(PoisonError::into_inner);
     CGame::palisade().validate_desc(&encode(p), desc)
 }
 
@@ -521,7 +513,7 @@ proptest! {
             c.process_key(x, y, button);
             let mut frame = RecordingDrawing::default();
             r.force_redraw();
-            r.redraw(&mut common::CColours::new(&mut frame, C_COLOURS));
+            r.redraw(&mut crate::common::CColours::new(&mut frame, C_COLOURS));
             prop_assert_eq!(frame.to_string(), c.force_redraw());
             prop_assert_eq!(
                 r.cursor_location().map(|r| (r.x, r.y, r.w, r.h)),

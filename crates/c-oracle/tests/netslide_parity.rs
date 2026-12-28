@@ -19,14 +19,10 @@
 //!   redoing them, and after Solve: the same frame, status and save file.
 //! * The Custom dialog through both mid-ends.
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
 use std::fmt::Write as _;
 
+use crate::common::{CColours, Pair, RustSession, Step, encode};
 use c_oracle::{CGame, CMidend, CMoveResult, CSession};
-use common::{CColours, Pair, RustSession, Step, encode};
 use proptest::prelude::*;
 use puzzles_core::button::Button;
 use puzzles_core::config::ConfigValue;

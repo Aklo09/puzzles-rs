@@ -20,14 +20,10 @@
 //! deduce, and writes past the end of an array when every square is black.
 //! [`c_can_solve`] leaves such positions out.
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
 use std::fmt::Write as _;
 
+use crate::common::{Pair, Step, encode as encode_move};
 use c_oracle::{CGame, CMidend, CMoveResult, CSession};
-use common::{Pair, Step, encode as encode_move};
 use proptest::prelude::*;
 use puzzles_core::button::Button;
 use puzzles_core::config::ConfigValue;
@@ -438,7 +434,7 @@ fn preferences_match_c() {
             );
             let mut frame = RecordingDrawing::default();
             r.force_redraw();
-            r.redraw(&mut common::CColours::new(&mut frame, C_COLOURS));
+            r.redraw(&mut crate::common::CColours::new(&mut frame, C_COLOURS));
             assert_eq!(frame.to_string(), c.force_redraw(), "{prefs}");
         }
     }

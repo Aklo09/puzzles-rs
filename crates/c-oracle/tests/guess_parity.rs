@@ -15,12 +15,8 @@
 //! * Saved UI (`encode_ui`/`decode_ui`) and the `show-labels`
 //!   preference through both mid-ends.
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
+use crate::common::{Pair, Step};
 use c_oracle::{CGame, CMidend};
-use common::{Pair, Step};
 use proptest::prelude::*;
 use puzzles_core::game::Game;
 use puzzles_core::midend::{Midend, MidendOptions};

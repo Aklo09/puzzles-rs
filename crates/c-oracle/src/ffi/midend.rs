@@ -5,7 +5,7 @@ use std::ffi::{CString, c_char, c_int};
 use std::marker::{PhantomData, PhantomPinned};
 use std::ptr::{self, NonNull};
 
-use super::game::{CGame, GameC, borrowed, c_string, owned};
+use super::game::{CGame, GameC, borrowed, c_string, message_lock, owned};
 use super::sfree;
 
 #[repr(C)]
@@ -285,6 +285,7 @@ impl CMidend {
     /// If `id` contains a NUL byte.
     pub fn game_id(&mut self, id: &str) -> Result<(), String> {
         let id = c_string(id);
+        let _guard = message_lock();
         // SAFETY: live mid-end, valid string.
         err(unsafe { oracle_midend_game_id(self.p(), id.as_ptr()) })
     }
@@ -366,6 +367,7 @@ impl CMidend {
     /// If the data is huge.
     pub fn deserialise(&mut self, data: &[u8]) -> Result<(), String> {
         let len = c_int::try_from(data.len()).expect("fits in an int");
+        let _guard = message_lock();
         // SAFETY: live mid-end, valid buffer.
         err(unsafe { oracle_midend_deserialise(self.p(), data.as_ptr().cast(), len) })
     }

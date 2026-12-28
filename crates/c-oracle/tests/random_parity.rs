@@ -4,8 +4,6 @@
 //! the same numbers, so we compare whole call sequences, encoded states
 //! (which Mines stores in game descriptions) and the lenient decoder.
 
-#![cfg(feature = "oracle")]
-
 use c_oracle::CRandom;
 use proptest::prelude::*;
 use puzzles_core::random::RandomState;

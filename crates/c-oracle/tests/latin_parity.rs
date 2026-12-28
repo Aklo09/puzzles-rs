@@ -12,8 +12,6 @@
 //!   be identical, so the plumbing calls the game in the same order.
 //! * `latin_check` against `has_latin_counts`.
 
-#![cfg(feature = "oracle")]
-
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 

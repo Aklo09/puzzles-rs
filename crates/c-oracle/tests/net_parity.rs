@@ -27,16 +27,12 @@
 //! any but 2x2, and while it draws those that wrap round. The random tests
 //! leave these out ([`c_generates`], [`c_draws`]).
 
-#![cfg(feature = "oracle")]
-
-mod common;
-
 use std::fmt::Write as _;
 use std::sync::atomic::{AtomicBool, Ordering};
 
+use crate::common::{CColours, Pair, RustSession, Step, encode as encode_move};
 use c_oracle::{CGame, CMidend};
 use c_oracle::{CMoveResult, CSession};
-use common::{CColours, Pair, RustSession, Step, encode as encode_move};
 use proptest::prelude::*;
 use puzzles_core::button::Button;
 use puzzles_core::config::ConfigValue;

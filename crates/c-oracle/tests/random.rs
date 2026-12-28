@@ -1,8 +1,6 @@
 //! Checks that the C reference compiles, links and behaves identically on
 //! every platform (Windows/x86 with MSVC, macOS/ARM with clang, Linux).
 
-#![cfg(feature = "oracle")]
-
 use std::fmt::Write as _;
 
 use c_oracle::{CRandom, sha1};

@@ -3,8 +3,6 @@
 //! For each grid we compare the layout and the generator state afterwards
 //! (so the shuffles drew the same values, in the same order).
 
-#![cfg(feature = "oracle")]
-
 use c_oracle::{CRandom, c_domino_layout};
 use proptest::prelude::*;
 use puzzles_core::laydomino::domino_layout;
