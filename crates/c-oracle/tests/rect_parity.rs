@@ -23,7 +23,7 @@ mod common;
 use std::fmt::Write as _;
 
 use c_oracle::{CGame, CMidend, CMoveResult, CSession};
-use common::{CColours, Pair, Step, encode as encode_move};
+use common::{CColours, Pair, Step, encode as encode_move, standard_g};
 use proptest::prelude::*;
 use puzzles_core::button::Button;
 use puzzles_core::config::ConfigValue;
@@ -151,12 +151,26 @@ fn presets_match() {
     assert_eq!(rust.len(), 7);
 }
 
+/// C's encoding, with the expansion factor written as the C standard says.
+fn c_encode_params(s: &str, full: bool) -> String {
+    let c = CGame::rect().encode_params(s, full);
+    let Some((size, factor)) = c.split_once('e') else {
+        return c;
+    };
+    // An `a` after it allows several solutions.
+    let (factor, end) = match factor.strip_suffix('a') {
+        Some(factor) => (factor, "a"),
+        None => (factor, ""),
+    };
+    format!("{size}e{}{end}", standard_g(factor))
+}
+
 fn params_match(s: &str, full: bool) -> Result<(), TestCaseError> {
     let c = CGame::rect();
     let p = decode(s);
     prop_assert_eq!(
         Rectangles::encode_params(&p, full),
-        c.encode_params(s, full),
+        c_encode_params(s, full),
         "{}",
         s
     );
@@ -222,6 +236,11 @@ fn odd_expansion_factors_match() {
         "7x7e1e-99",
         "7x7e0.1",
         "7x7e16777217",
+        // Ties at the sixth digit: rounded down to an even one, and up.
+        "7x7e2605005",
+        "7x7e2605005a",
+        "7x7e-1000005",
+        "7x7e2605015",
     ] {
         params_match(s, true).expect(s);
         params_match(s, false).expect(s);

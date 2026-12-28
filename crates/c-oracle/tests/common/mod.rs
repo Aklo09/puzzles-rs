@@ -95,6 +95,21 @@ pub fn encode<G: Game>(mv: &G::Move) -> String {
     s
 }
 
+/// What C's `printf("%g")` wrote, as the C standard defines it. macOS's libc
+/// (seen on 27.2) keeps trailing zeros in the exponent form when the value is
+/// an exact tie that rounds down to even (`1000005` prints `1.00000e+06`);
+/// glibc and MSVC strip them, and so does the port's `format_g`.
+pub fn standard_g(c: &str) -> String {
+    if cfg!(target_os = "macos")
+        && let Some((mantissa, exponent)) = c.split_once('e')
+        && mantissa.contains('.')
+    {
+        let mantissa = mantissa.trim_end_matches('0').trim_end_matches('.');
+        return format!("{mantissa}e{exponent}");
+    }
+    c.to_owned()
+}
+
 /// C's `status` value.
 pub fn status_code(status: GameStatus) -> i32 {
     match status {
