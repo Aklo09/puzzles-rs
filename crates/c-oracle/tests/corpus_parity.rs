@@ -104,6 +104,11 @@ fn flood_corpus_is_cs() {
 }
 
 #[test]
+fn galaxies_corpus_is_cs() {
+    check("galaxies", CGame::galaxies());
+}
+
+#[test]
 fn guess_corpus_is_cs() {
     check("guess", CGame::guess());
 }

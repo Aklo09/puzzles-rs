@@ -24,6 +24,8 @@ pub mod filling;
 pub mod flip;
 #[cfg(feature = "flood")]
 pub mod flood;
+#[cfg(feature = "galaxies")]
+pub mod galaxies;
 #[cfg(feature = "guess")]
 pub mod guess;
 #[cfg(feature = "inertia")]
@@ -153,6 +155,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<flood::Flood>(
         "Flood-filling puzzle",
         "Turn the grid the same colour in as few flood fills as possible.",
+    ),
+    #[cfg(feature = "galaxies")]
+    GameInfo::of::<galaxies::Galaxies>(
+        "Symmetric polyomino puzzle",
+        "Divide the grid into rotationally symmetric regions each centred on a dot.",
     ),
     #[cfg(feature = "guess")]
     GameInfo::of::<guess::Guess>(

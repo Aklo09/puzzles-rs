@@ -100,6 +100,21 @@ next_move = "#09090b"
 [game.flood.overrides]
 separator = "#09090b"
 
+# Galaxies: regions dark enough for light lines, and light outlines for the
+# black dots. Mirroring would swap black and white.
+[game.galaxies]
+white_region = "#4b4b53"
+black_region = "#09090b"
+white_dot = "#ffffff"
+black_dot = "#09090b"
+dot_outline = "#ffffff"
+grid = "#a1a1aa"
+black_region_grid = "#7a7a85"
+arrow = "#e4e4e7"
+black_region_cursor = "#60a5fa"
+white_dot_cursor = "#93c5fd"
+black_dot_cursor = "#1d4ed8"
+
 # Guess: right colour in the right place stays black and right colour in
 # the wrong place white, as in every other theme and every Mastermind set
 # (mirroring alone would swap them). Pegs keep their light outline here,
