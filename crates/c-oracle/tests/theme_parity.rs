@@ -278,6 +278,15 @@ fn ported() -> Vec<Ported> {
             )
         },
         Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 5, 8, 9],
+            // Tracks' crosses (also in tracks_parity.rs).
+            ..game(
+                puzzles_games::tracks::Tracks::NAME,
+                puzzles_games::tracks::Tracks::PALETTE,
+                CGame::tracks(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 5],
             // Twiddle's orientation triangle (also in twiddle_parity.rs).
             ..game(
