@@ -62,7 +62,7 @@ puzzles_core::palette! {
         /// White squares.
         Empty => Specific("empty"),
         /// Black squares.
-        Full => Role(Filled),
+        Full => Specific("full"),
         /// The numbers.
         Text => Role(Clue),
         /// Squares without a colour.

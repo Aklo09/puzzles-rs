@@ -2137,8 +2137,9 @@ at the top.
     colour for all squares. Here it is `empty_cursor` on white and `full_cursor`
     on black ones, and `cursor` on those without a colour. In Light and Dark the
     cursor and the numbers of its lines are blue, not C's red and grey, as wrong
-    numbers are red. Dark has light squares for black ones, as in the other games
-    with the role `filled`. A lint test checks the contrast in Light and Dark.
+    numbers are red. Black squares are dark in Dark too, unlike in the games with
+    the role `filled`, so `full` is Pattern's own colour (decided 2026-12-29). A
+    lint test checks the contrast in Light and Dark.
     Graphics (decided 2026-12-29): above 48 pixels a tile, the grid's lines get
     wider by the formula of C's Net, and the cursor's outline is a 20th of the
     tile wide.

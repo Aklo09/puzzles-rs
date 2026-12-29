@@ -197,6 +197,7 @@ undecided = "#e8cf5a"
 # cursor and the numbers of its lines are blue, as red ones are wrong.
 [game.pattern]
 empty = "#ffffff"
+full = "#27272a"
 unknown = "#b0b0ba"
 grid = "#66666f"
 cursor = "#1d4ed8"

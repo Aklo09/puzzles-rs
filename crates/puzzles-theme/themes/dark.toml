@@ -219,15 +219,16 @@ undecided = "#7a6a1e"
 [game.palisade.overrides]
 no_wall = "#3a3a40"
 
-# Pattern: black squares are light, as in the other games with `filled` squares,
-# and white ones are dark.
+# Pattern: black squares are dark and white ones light, as in Light, not the other
+# way round as in the games with `filled` squares.
 [game.pattern]
-empty = "#09090b"
+empty = "#d4d4d8"
+full = "#09090b"
 unknown = "#44444c"
 grid = "#85858f"
 cursor = "#93c5fd"
-empty_cursor = "#60a5fa"
-full_cursor = "#1d4ed8"
+empty_cursor = "#1d4ed8"
+full_cursor = "#60a5fa"
 cursor_guide = "#60a5fa"
 
 # Pegs: the cursor lightens both pegs and holes. Mirroring would darken

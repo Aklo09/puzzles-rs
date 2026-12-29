@@ -476,7 +476,7 @@ region of any colour, also on a red one.
 |---|---|
 | `background` | role `background` |
 | `empty` | its own, under `[game.pattern]` |
-| `full` | role `filled` |
+| `full` | its own, under `[game.pattern]` |
 | `text` | role `clue` |
 | `unknown` | its own, under `[game.pattern]` |
 | `grid` | its own, under `[game.pattern]` |

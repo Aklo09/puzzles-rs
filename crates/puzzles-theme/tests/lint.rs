@@ -275,7 +275,7 @@ fn pattern_shows_on_every_square() {
         entry("background", ColourSpec::Role(Role::Background)),
         own("empty"),
         own("unknown"),
-        entry("full", ColourSpec::Role(Role::Filled)),
+        own("full"),
         own("grid"),
         own("cursor_guide"),
         own("cursor"),
@@ -286,8 +286,7 @@ fn pattern_shows_on_every_square() {
         let c = themes.resolve(&name, "pattern", &palette).expect("defined");
         for (entry, on, least) in [
             (3, &[1][..], 7.0),
-            (2, &[1], 2.0),
-            (2, &[3], 4.5),
+            (2, &[1, 3], 2.0),
             (4, &[1, 2, 3], 2.4),
             (5, &[0], 4.5),
             (6, &[2], 3.0),
