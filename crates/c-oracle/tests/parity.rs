@@ -28,6 +28,7 @@ mod guess_parity;
 mod inertia_parity;
 mod latin_parity;
 mod laydomino_parity;
+mod lightup_parity;
 mod magnets_parity;
 mod map_parity;
 mod matching_parity;
@@ -51,6 +52,7 @@ mod slant_parity;
 mod tents_parity;
 mod theme_parity;
 mod todo_queue_parity;
+mod tracks_parity;
 mod twiddle_parity;
 mod unruly_parity;
 

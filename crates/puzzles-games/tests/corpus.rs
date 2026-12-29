@@ -124,6 +124,12 @@ fn inertia() {
     insta::assert_snapshot!("inertia", corpus::<puzzles_games::inertia::Inertia>());
 }
 
+#[cfg(feature = "lightup")]
+#[test]
+fn lightup() {
+    insta::assert_snapshot!("lightup", corpus::<puzzles_games::lightup::LightUp>());
+}
+
 #[cfg(feature = "magnets")]
 #[test]
 fn magnets() {
@@ -212,6 +218,12 @@ fn slant() {
 #[test]
 fn tents() {
     insta::assert_snapshot!("tents", corpus::<puzzles_games::tents::Tents>());
+}
+
+#[cfg(feature = "tracks")]
+#[test]
+fn tracks() {
+    insta::assert_snapshot!("tracks", corpus::<puzzles_games::tracks::Tracks>());
 }
 
 #[cfg(feature = "twiddle")]

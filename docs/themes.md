@@ -322,6 +322,33 @@ with `white_dot_cursor` or `black_dot_cursor`.
 `outline` is for the ball, the gems and the arrow that shows a solution;
 `stop` is for the circles that hold the ball.
 
+### Light Up
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `grid` | role `grid` |
+| `black` | role `filled` |
+| `light` | its own, under `[game.lightup]` |
+| `lit` | its own, under `[game.lightup]` |
+| `error` | its own, under `[game.lightup]` |
+| `cursor` | role `cursor` |
+| `lit_cursor` | its own, under `[game.lightup]` |
+| `black_cursor` | its own, under `[game.lightup]` |
+| `clue` | its own, under `[game.lightup]` |
+| `error_clue` | its own, under `[game.lightup]` |
+| `light_outline` | its own, under `[game.lightup]` |
+| `mark` | role `ink` |
+| `lit_mark` | its own, under `[game.lightup]` |
+| `flash` | its own, under `[game.lightup]` |
+
+Lights are in `light` with a line around them in `light_outline`, or in `error`
+where another light reaches them. Squares are in `lit` when a light reaches them.
+Numbers are on `black` squares, in `clue` or, when wrong, in `error_clue`. The spot
+on a square that can't have a light is `mark`, or `lit_mark` if the square is lit,
+and the keyboard cursor is `cursor`, `lit_cursor` or `black_cursor`, depending on
+the square.
+
 ### Magnets
 
 | Colour | Default |
@@ -677,6 +704,33 @@ then in `error_trunk`), and for the warnings where two tents touch, which have a
 exclamation mark in `error_mark` and a line around them in `error_outline`.
 Numbers are in `clue`, or in `error_clue` when wrong. The keyboard cursor is
 `grass_cursor` on `grass` and `cursor` elsewhere.
+
+### Train Tracks
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `track_background` | its own, under `[game.traintracks]` |
+| `grid` | role `grid` |
+| `clue` | role `clue` |
+| `cursor` | role `cursor` |
+| `track` | its own, under `[game.traintracks]` |
+| `track_clue` | its own, under `[game.traintracks]` |
+| `sleeper` | its own, under `[game.traintracks]` |
+| `drag_on` | its own, under `[game.traintracks]` |
+| `drag_off` | its own, under `[game.traintracks]` |
+| `error` | role `error` |
+| `flash` | its own, under `[game.traintracks]` |
+| `error_background` | its own, under `[game.traintracks]` |
+| `mark` | its own, under `[game.traintracks]` |
+| `drag_on_mark` | its own, under `[game.traintracks]` |
+| `drag_off_mark` | its own, under `[game.traintracks]` |
+
+Squares with a track are `track_background`. Rails are `track`, or `track_clue`
+where they are given, and `error` or `flash` instead when they are wrong or the
+puzzle is solved; `sleeper` is between them. Wrong numbers are `error` on
+`error_background`. Crosses are `mark`. What a drag would add is `drag_on`, or
+`drag_on_mark` for crosses, and what it would clear `drag_off` or `drag_off_mark`.
 
 ### Twiddle
 

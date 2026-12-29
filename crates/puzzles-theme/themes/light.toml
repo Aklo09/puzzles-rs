@@ -121,6 +121,20 @@ wall_light = "#dcdce2"
 wall_dark = "#8a8a94"
 grid = "#d4d4d8"
 
+# Light Up: white lights in a dark ring on soft yellow. The cursor on black
+# squares and the red of their numbers are light, to show there.
+[game.lightup]
+light = "#ffffff"
+lit = "#fde047"
+error = "#ef4444"
+light_outline = "#18181b"
+clue = "#ffffff"
+error_clue = "#f87171"
+lit_mark = "#18181b"
+lit_cursor = "#1d4ed8"
+black_cursor = "#60a5fa"
+flash = "#c4c4cc"
+
 # Magnets: white signs on red, black and green dominoes, and yellow where equal
 # poles touch, as Classic's red doesn't show on red. The cursor is light blue.
 [game.magnets]
@@ -257,6 +271,21 @@ error_trunk = "#7f1d1d"
 error_outline = "#18181b"
 cursor = "#2563eb"
 grass_cursor = "#1d4ed8"
+
+# Tracks: the player's rails are lighter than the given ones, on squares that are
+# darker than the others. What a drag changes is blue.
+[game.traintracks]
+track_background = "#d9d9de"
+track = "#66666f"
+track_clue = "#18181b"
+sleeper = "#a16207"
+drag_on = "#60a5fa"
+drag_off = "#dbeafe"
+flash = "#ffffff"
+error_background = "#ffffff"
+mark = "#5b5b64"
+drag_on_mark = "#1d4ed8"
+drag_off_mark = "#93c5fd"
 
 # Twiddle: the triangle that shows which way up a tile is, clearer than
 # the shades its edges take while a block turns, which lie halfway from

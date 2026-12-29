@@ -202,6 +202,12 @@ fn inertia() {
     check::<puzzles_games::inertia::Inertia>();
 }
 
+#[cfg(feature = "lightup")]
+#[test]
+fn lightup() {
+    check::<puzzles_games::lightup::LightUp>();
+}
+
 #[cfg(feature = "magnets")]
 #[test]
 fn magnets() {
@@ -296,6 +302,12 @@ fn slant() {
 #[test]
 fn tents() {
     check::<puzzles_games::tents::Tents>();
+}
+
+#[cfg(feature = "tracks")]
+#[test]
+fn tracks() {
+    check::<puzzles_games::tracks::Tracks>();
 }
 
 #[cfg(feature = "twiddle")]

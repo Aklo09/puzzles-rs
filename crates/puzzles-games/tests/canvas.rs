@@ -23,6 +23,7 @@
     feature = "galaxies",
     feature = "guess",
     feature = "inertia",
+    feature = "lightup",
     feature = "magnets",
     feature = "map",
     feature = "mosaic",
@@ -38,6 +39,7 @@
     feature = "sixteen",
     feature = "slant",
     feature = "tents",
+    feature = "tracks",
     feature = "twiddle",
     feature = "unruly"
 ))]
@@ -152,6 +154,7 @@ impl Scene {
         // Upstream's file names are its short names.
         let file = match game {
             "Rectangles" => "rect".to_owned(),
+            "Train Tracks" => "tracks".to_owned(),
             _ => game_key(game),
         };
         let path = format!(
@@ -944,6 +947,95 @@ fn inertia_looks() {
         scene.puzzle.timer(0.25);
         scene.puzzle.redraw(&mut scene.canvas);
         check(&format!("inertia-won-{theme}"), &scene.canvas);
+    }
+}
+
+/// Numbers that can be right, wrong or missing.
+const LIGHTUP: &str = "6x5:c1c2h0cBd3d";
+
+/// Lights, two of them in line; marks on lit and on dark squares; and numbers
+/// with too many lights or no room for enough.
+fn lightup_played(theme: &str, scale: f64) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id(LIGHTUP).expect("a valid ID");
+        p.new_game();
+    };
+    let mut scene = Scene::new_in(theme, "Light Up", setup, scale);
+    for (at, button) in [
+        ((2, 0), MouseButton::Left),
+        ((5, 0), MouseButton::Left),
+        ((5, 3), MouseButton::Left),
+        ((4, 1), MouseButton::Left),
+        ((1, 0), MouseButton::Right),
+        ((0, 2), MouseButton::Right),
+        ((0, 4), MouseButton::Right),
+    ] {
+        lightup_click(&mut scene, at, button);
+    }
+    scene
+}
+
+fn lightup_click(scene: &mut Scene, (x, y): (i32, i32), button: MouseButton) {
+    let ts = scene.puzzle.tilesize();
+    let button = Button::mouse(button, MouseAction::Press);
+    scene.press(ts * (x + 1), ts * (y + 1), button);
+}
+
+#[test]
+fn lightup() {
+    let mut scene = Scene::id("Light Up", "7x7b20s4d1#1");
+    check("lightup-start", &scene.canvas);
+    scene.puzzle.solve().expect("always solvable");
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("lightup-solved", &scene.canvas);
+    check("lightup-icon", &Scene::icon("Light Up", 1.0).canvas);
+}
+
+/// Squares of every kind, with the cursor on a lit, a dark and a black one and on
+/// a light.
+#[test]
+fn lightup_looks() {
+    use CursorKey::{Down, Left, Right};
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 3.0)] {
+            let name = |look: &str| format!("lightup-{size}{look}-{theme}");
+            let mut scene = lightup_played(theme, scale);
+            check(&name("looks"), &scene.canvas);
+            // From the top left corner.
+            let mut cursor = |keys: &[CursorKey], on: &str| {
+                for &key in keys {
+                    scene.press(0, 0, Button::cursor(key));
+                }
+                check(&name(&format!("cursor-{on}")), &scene.canvas);
+            };
+            cursor(&[Right, Left], "lit");
+            cursor(&[Right, Right], "light");
+            cursor(&[Down, Down, Right], "dark");
+            cursor(&[Right], "black");
+        }
+    }
+}
+
+/// A frame of the flash.
+#[test]
+fn lightup_flash() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("3x3:a2c1c").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Light Up", setup, 1.0);
+        for at in [(0, 0), (2, 0), (1, 2)] {
+            let ts = scene.puzzle.tilesize();
+            let button = Button::mouse(MouseButton::Left, MouseAction::Press);
+            let (x, y) = (ts * (at.0 + 1), ts * (at.1 + 1));
+            scene.puzzle.process_key(x, y, button);
+        }
+        assert_eq!(scene.puzzle.status(), GameStatus::Won);
+        // Lit squares are grey for the first third of 0.3 seconds.
+        scene.puzzle.timer(0.05);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("lightup-flash-{theme}"), &scene.canvas);
     }
 }
 
@@ -2318,6 +2410,146 @@ fn tents_moving() {
     }
 }
 
+/// From A at the bottom left through a loose given curve to B at the bottom right.
+const TRACKS: &str = "7x5:g3t5eC,3,5,3,2,5,4,S3,5,7,6,2,S5";
+
+/// A middle or, with a side, a point near an edge of a square.
+fn tracks_point(scene: &Scene, (x, y): (i32, i32), side: (i32, i32)) -> (i32, i32) {
+    let ts = scene.puzzle.tilesize();
+    let tile = ts / 6 * 6;
+    let border = if tile / 8 <= 5 {
+        (ts % 6).min(tile / 8)
+    } else {
+        tile / 8
+    };
+    let middle = |x: i32| border + (x + 1) * tile + tile / 2;
+    let far = tile * 2 / 5;
+    (middle(x) + side.0 * far, middle(y) + side.1 * far)
+}
+
+/// The player's and the given track, crosses, and wrong tracks and numbers.
+fn tracks_played(theme: &str, scale: f64) -> Scene {
+    use MouseButton::{Left, Right};
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id(TRACKS).expect("a valid ID");
+        p.new_game();
+    };
+    let mut scene = Scene::new_in(theme, "Train Tracks", setup, scale);
+    for (square, side, button) in [
+        // The track from A to the given curve.
+        ((1, 3), (0, 1), Left),
+        ((1, 3), (0, -1), Left),
+        ((1, 2), (0, -1), Left),
+        // A loop.
+        ((3, 2), (1, 0), Left),
+        ((3, 2), (0, 1), Left),
+        ((4, 3), (-1, 0), Left),
+        ((4, 3), (0, -1), Left),
+        // Squares, one too many in the fourth column.
+        ((2, 1), (0, 0), Left),
+        ((3, 1), (0, 0), Left),
+        ((5, 0), (0, 1), Left),
+        // Crosses.
+        ((0, 2), (0, 0), Right),
+        ((0, 3), (0, 0), Right),
+        ((2, 4), (0, 0), Right),
+        ((2, 2), (0, 1), Right),
+        ((1, 0), (1, 0), Right),
+    ] {
+        let (x, y) = tracks_point(&scene, square, side);
+        scene.press(x, y, Button::mouse(button, MouseAction::Press));
+        scene.press(x, y, Button::mouse(button, MouseAction::Release));
+    }
+    scene
+}
+
+#[test]
+fn tracks() {
+    let mut scene = Scene::id("Train Tracks", "8x8de#1");
+    check("traintracks-start", &scene.canvas);
+    scene.puzzle.solve().expect("always solvable");
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("traintracks-solved", &scene.canvas);
+    check("traintracks-icon", &Scene::icon("Train Tracks", 1.0).canvas);
+}
+
+/// Everything on the board, and the cursor in a square and on edges.
+#[test]
+fn tracks_looks() {
+    use CursorKey::{Down, Right};
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 4.0)] {
+            let name = |look: &str| format!("traintracks-{size}{look}-{theme}");
+            let mut scene = tracks_played(theme, scale);
+            check(&name("looks"), &scene.canvas);
+            let mut cursor = |keys: &[CursorKey], on: &str| {
+                for &key in keys {
+                    scene.press(0, 0, Button::cursor(key));
+                }
+                check(&name(&format!("cursor-{on}")), &scene.canvas);
+            };
+            // The first one shows it in the top left corner.
+            cursor(&[Right], "square");
+            cursor(&[Down, Down, Down], "edge");
+            cursor(&[Down, Right, Right], "track");
+        }
+    }
+}
+
+/// Dragging, to mark squares with and without a track and to clear them.
+#[test]
+fn tracks_drag() {
+    use MouseButton::{Left, Right};
+    for theme in ["classic", "light", "dark"] {
+        for (look, button, from, to) in [
+            ("on", Left, (4, 1), (6, 1)),
+            ("off", Left, (2, 1), (5, 1)),
+            ("cross", Right, (6, 3), (6, 0)),
+            ("uncross", Right, (0, 2), (0, 3)),
+        ] {
+            let mut scene = tracks_played(theme, 1.0);
+            for (at, action) in [(from, MouseAction::Press), (to, MouseAction::Drag)] {
+                let (x, y) = tracks_point(&scene, at, (0, 0));
+                scene.press(x, y, Button::mouse(button, action));
+            }
+            check(&format!("traintracks-drag-{look}-{theme}"), &scene.canvas);
+        }
+    }
+}
+
+/// The flash halfway along a finished track.
+#[test]
+fn tracks_flash() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("4x4:h6e9a,3,2,S2,3,2,4,S2,2")
+                .expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Train Tracks", setup, 1.0);
+        for (square, side) in [
+            ((0, 0), (0, 1)),
+            ((0, 0), (1, 0)),
+            ((1, 0), (0, 1)),
+            ((1, 1), (1, 0)),
+            ((2, 1), (1, 0)),
+            ((3, 1), (0, 1)),
+            ((3, 2), (0, 1)),
+        ] {
+            let (x, y) = tracks_point(&scene, square, side);
+            for action in [MouseAction::Press, MouseAction::Release] {
+                let button = Button::mouse(MouseButton::Left, action);
+                scene.puzzle.process_key(x, y, button);
+            }
+        }
+        assert_eq!(scene.puzzle.status(), GameStatus::Won);
+        // Halfway through 0.5 seconds.
+        scene.puzzle.timer(0.25);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("traintracks-flash-{theme}"), &scene.canvas);
+    }
+}
+
 #[test]
 fn twiddle() {
     let mut scene = Scene::id("Twiddle", "3x3n2#1");
@@ -2390,6 +2622,7 @@ fn themes() {
             "Galaxies",
             "Guess",
             "Inertia",
+            "Light Up",
             "Magnets",
             "Map",
             "Mosaic",
@@ -2405,6 +2638,7 @@ fn themes() {
             "Sixteen",
             "Slant",
             "Tents",
+            "Train Tracks",
             "Twiddle",
             "Unruly",
         ] {

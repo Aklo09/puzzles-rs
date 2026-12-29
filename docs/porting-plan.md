@@ -2052,6 +2052,39 @@ at the top.
       read through a null pointer. The port solves the puzzle without it.
     - Upstream's `galaxies.sav` has `dh`, from an older list of difficulties. Both
       read it as Normal and write `dn`.
+  - Light Up (`lightup`): matches C for presets, parameter strings, the Custom
+    dialog and the preference through both mid-ends, descriptions (presets over
+    40 seeds, 10 for 14 × 14; random sizes, symmetries and difficulties), mutated
+    descriptions, the solver on generated puzzles, some with a number changed, on arbitrary
+    ones and from the middle of a game, random play scripts (clicks with a mouse
+    and a stylus, the cursor keys with modifiers, letters, parts of the solution,
+    raw moves and junk), winning by clicks and by keys, its corpus, palette
+    parity and upstream's `lightup.sav` through `fuzzpuzz`. A script, not in the
+    repo, found the solver's log equal to `lightupsolver -v -v` on 900 puzzles.
+    Canvas snapshots in Classic, Light and Dark at 32 and 128 pixels a tile, with
+    lights, wrong lights and numbers, spots and the cursor on every kind of
+    square; the flash at 32.
+    Palette: C's seven colours, plus eight (decided 2026-12-29). C draws the
+    outline of lights and the spots in the colour of black squares, the numbers
+    in that of lights, wrong numbers in that of wrong lights, the flash in that
+    of the grid, and the cursor in one colour on every square. Here they have
+    `light_outline`, `mark` or, on lit squares, `lit_mark`, `clue`,
+    `error_clue`, `flash`, and `lit_cursor` and `black_cursor` beside `cursor`. A
+    lint test checks the contrast in Light and Dark.
+    Graphics (decided 2026-12-29): above 48 pixels a tile, the grid's lines get
+    wider by the formula of C's Net, and the outlines of lights and of the cursor
+    are a 32nd of the tile wide.
+    Played in the desktop app on macOS (real window, computer use); Windows is
+    still to do.
+
+    Notes, found on the way:
+    - In small or dense grids there are no Tricky or Hard puzzles. The generator
+      then never ends, in C and in the port.
+    - A rule of C's solver reads outside its array if every square it looks at
+      sees as many others as there can be. The port takes the smallest there.
+    - In C, Enter, Space or `i` with a hidden cursor makes it visible but reports
+      that nothing happened, so it only appears with the next key. The port shows
+      it at once (decided 2026-12-29).
   - Magnets (`magnets`): matches C for presets, parameter strings, the Custom
     dialog through both mid-ends, descriptions and aux data (presets over 40
     seeds; random sizes up to 9 × 9), mutated descriptions, the solver on
@@ -2192,6 +2225,42 @@ at the top.
       letter that puts a tree after the last square. C accepts it, and then an
       assertion fails. The port starts the game.
     - A solved game stays solved when its tents are taken away, as in C.
+  - Tracks (`tracks`): matches C for presets, parameter strings, the Custom
+    dialog through both mid-ends, descriptions (presets over 15 seeds, 4 from
+    15 × 10 up; random sizes up to 12 × 12), mutated descriptions, the solver on
+    generated puzzles, some with a number or a given square changed, and on
+    arbitrary ones, random play scripts (clicks and drags, the cursor keys, parts
+    of the solution, raw moves and junk), winning by clicks and by keys, its
+    corpus, palette parity and upstream's `tracks.sav` through `fuzzpuzz`. A
+    script, not in the repo, found the solver's log equal to `trackssolver -v` on
+    300 puzzles at each of the three difficulties. Canvas snapshots in Classic,
+    Light and Dark at 33 and 132 pixels a tile, with given, laid and wrong tracks,
+    crosses, wrong numbers and the cursor on a square, an edge and a track; the
+    four kinds of drag and the flash at 33.
+    Palette: C's thirteen colours, plus three (decided 2026-12-29). C draws
+    crosses in the colour of the player's rails, and those that a drag changes in
+    the colours of the squares that one changes. Here they have `mark`,
+    `drag_on_mark` and `drag_off_mark`. A lint test checks the contrast in Light
+    and Dark.
+    Graphics (decided 2026-12-29): at every size, the cursor's outline is drawn
+    above the track, which covers most of it in C. Above 48 pixels a tile it is a
+    32nd of the tile wide. The draw traces are compared with the outline put back
+    below.
+    Played in the desktop app on macOS (real window, computer use; drags with the
+    right button weren't tried there); Windows is still to do.
+
+    Notes, found on the way:
+    - Its name is Train Tracks, as in C, so themes have it under
+      `[game.traintracks]`.
+    - A typed-in puzzle can give a track that leaves the grid elsewhere than at A
+      and B. If the numbers fit, this wins, and then C follows the track for its
+      flash without end. The port stops.
+    - A raw move after `S` can lay such a track too. C's Solve then fails an
+      assertion; the port solves what it can.
+    - A drag that changes nothing still makes a move that undo takes back, as in
+      C.
+    - Letting go of a button before any press in the grid makes C use a click
+      position that was never set. In the port it does nothing.
 
 Differential tests (Rust vs C) live in `crates/c-oracle/tests/*_parity.rs`,
 as modules of one test program, `tests/parity.rs`;

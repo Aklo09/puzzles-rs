@@ -30,6 +30,8 @@ pub mod galaxies;
 pub mod guess;
 #[cfg(feature = "inertia")]
 pub mod inertia;
+#[cfg(feature = "lightup")]
+pub mod lightup;
 #[cfg(feature = "magnets")]
 pub mod magnets;
 #[cfg(feature = "map")]
@@ -64,6 +66,8 @@ pub mod sixteen;
 pub mod slant;
 #[cfg(feature = "tents")]
 pub mod tents;
+#[cfg(feature = "tracks")]
+pub mod tracks;
 #[cfg(feature = "twiddle")]
 pub mod twiddle;
 #[cfg(feature = "unruly")]
@@ -173,6 +177,11 @@ pub const GAMES: &[GameInfo] = &[
         "Gem-collecting puzzle",
         "Collect all the gems without running into any of the mines.",
     ),
+    #[cfg(feature = "lightup")]
+    GameInfo::of::<lightup::LightUp>(
+        "Light-bulb placing puzzle",
+        "Place bulbs to light up all the squares.",
+    ),
     #[cfg(feature = "magnets")]
     GameInfo::of::<magnets::Magnets>(
         "Magnet-placing puzzle",
@@ -245,6 +254,11 @@ pub const GAMES: &[GameInfo] = &[
     ),
     #[cfg(feature = "tents")]
     GameInfo::of::<tents::Tents>("Tent-placing puzzle", "Place a tent next to each tree."),
+    #[cfg(feature = "tracks")]
+    GameInfo::of::<tracks::Tracks>(
+        "Path-finding railway track puzzle",
+        "Fill in the railway track according to the clues.",
+    ),
     #[cfg(feature = "twiddle")]
     GameInfo::of::<twiddle::Twiddle>(
         "Rotational sliding block puzzle",

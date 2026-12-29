@@ -149,6 +149,16 @@ fn ported() -> Vec<Ported> {
             )
         },
         Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 6, 6, 3, 5, 2, 2, 2, 1],
+            // Light Up's cursor on lit and black squares, numbers, outline of
+            // lights, marks and flash (also in lightup_parity.rs).
+            ..game(
+                puzzles_games::lightup::LightUp::NAME,
+                puzzles_games::lightup::LightUp::PALETTE,
+                CGame::lightup(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0, 4, 3, 4, 10],
             // Magnets' symbols, also at the cursor (also in magnets_parity.rs).
             ..game(
@@ -284,6 +294,15 @@ fn ported() -> Vec<Ported> {
                 puzzles_games::tents::Tents::NAME,
                 puzzles_games::tents::Tents::PALETTE,
                 CGame::tents(),
+            )
+        },
+        Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 5, 8, 9],
+            // Tracks' crosses (also in tracks_parity.rs).
+            ..game(
+                puzzles_games::tracks::Tracks::NAME,
+                puzzles_games::tracks::Tracks::PALETTE,
+                CGame::tracks(),
             )
         },
         Ported {

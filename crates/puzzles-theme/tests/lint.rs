@@ -401,6 +401,56 @@ fn rectangles_shows_on_every_square() {
     }
 }
 
+/// Tracks draws rails, crosses and the cursor on squares of several colours.
+#[test]
+fn tracks_shows_on_every_square() {
+    let themes = ThemeSet::builtin();
+    let entry = |name, spec| PaletteEntry { name, spec };
+    let own = |key| entry(key, ColourSpec::Specific(key));
+    let palette = [
+        entry("background", ColourSpec::Role(Role::Background)),
+        own("track_background"),
+        own("drag_on"),
+        own("drag_off"),
+        own("error_background"),
+        entry("cursor", ColourSpec::Role(Role::Cursor)),
+        entry("error", ColourSpec::Role(Role::Error)),
+        own("track"),
+        own("track_clue"),
+        own("sleeper"),
+        own("flash"),
+        own("mark"),
+        own("drag_on_mark"),
+        own("drag_off_mark"),
+    ];
+    for name in themes.names().into_iter().filter(|n| n != "Classic") {
+        let c = themes
+            .resolve(&name, "traintracks", &palette)
+            .expect("defined");
+        for (entry, on, least) in [
+            (1, &[0][..], 1.2),
+            (2, &[0, 1], 1.4),
+            (5, &[0, 1], 3.0),
+            (6, &[0, 1, 4], 3.0),
+            (7, &[1], 3.0),
+            (8, &[1], 7.0),
+            (8, &[7], 1.9),
+            (9, &[1], 2.4),
+            (10, &[7], 1.7),
+            (11, &[0, 1, 2, 3], 2.4),
+            (12, &[0, 1], 4.5),
+            (13, &[0], 1.6),
+        ] {
+            for &i in on {
+                let ratio = contrast(c[entry], c[i]);
+                let (entry, on) = (palette[entry].name, palette[i].name);
+                println!("{name}: {entry} on {on}: {ratio:.2}");
+                assert!(ratio >= least, "{name}: {entry} on {on}: {ratio:.2}");
+            }
+        }
+    }
+}
+
 /// Tents draws lines, trees, tents and marks on grass, and some of these on the
 /// background or on warnings.
 #[test]
@@ -436,5 +486,66 @@ fn tents_shows_on_grass() {
                 assert!(ratio >= 3.0, "{name}: {key} on {on}: {ratio:.2}");
             }
         }
+    }
+}
+
+/// Light Up draws lights, marks and the cursor on dark, lit and black squares.
+#[test]
+fn lightup_shows_on_every_square() {
+    let themes = ThemeSet::builtin();
+    let entry = |name, spec| PaletteEntry { name, spec };
+    let own = |key| entry(key, ColourSpec::Specific(key));
+    let palette = [
+        entry("background", ColourSpec::Role(Role::Background)),
+        own("lit"),
+        entry("black", ColourSpec::Role(Role::Filled)),
+        own("flash"),
+        own("light"),
+        own("light_outline"),
+        own("error"),
+        own("clue"),
+        own("error_clue"),
+        entry("mark", ColourSpec::Role(Role::Ink)),
+        own("lit_mark"),
+        entry("cursor", ColourSpec::Role(Role::Cursor)),
+        own("lit_cursor"),
+        own("black_cursor"),
+    ];
+    for name in themes.names().into_iter().filter(|n| n != "Classic") {
+        let c = themes.resolve(&name, "lightup", &palette).expect("defined");
+        for (entry, on, least) in [
+            (2, &[0, 1][..], 4.5),
+            (7, &[2], 4.5),
+            (8, &[2], 4.0),
+            (9, &[0], 4.5),
+            (10, &[1, 3], 4.5),
+            (11, &[0], 3.0),
+            (12, &[1, 3], 3.0),
+            (13, &[2], 3.0),
+        ] {
+            for &i in on {
+                let ratio = contrast(c[entry], c[i]);
+                let (entry, on) = (palette[entry].name, palette[i].name);
+                println!("{name}: {entry} on {on}: {ratio:.2}");
+                assert!(ratio >= least, "{name}: {entry} on {on}: {ratio:.2}");
+            }
+        }
+        // A light shows by itself or by its outline, and a clash as another
+        // colour.
+        for on in [1, 3] {
+            for light in [4, 6] {
+                let ratio = contrast(c[light], c[on]).max(contrast(c[5], c[on]));
+                assert!(
+                    ratio >= 3.0,
+                    "{name}: light on {}: {ratio:.2}",
+                    palette[on].name
+                );
+            }
+        }
+        assert!(
+            contrast(c[4], c[6]) >= 2.4,
+            "{name}: clash {:.2}",
+            contrast(c[4], c[6])
+        );
     }
 }
