@@ -41,6 +41,7 @@
     feature = "tents",
     feature = "tracks",
     feature = "twiddle",
+    feature = "undead",
     feature = "untangle",
     feature = "unruly"
 ))]
@@ -2584,6 +2585,99 @@ fn twiddle_orientable() {
     }
 }
 
+/// Rooms in rows of three, four and three squares, and one behind each mirror.
+const UNDEAD: &str = "5x3:4,4,4,cLeRcLa,1,2,1,3,2,2,1,1,0,2,4,1,2,3,2,2";
+
+/// All monsters, pencil marks, and numbers that are wrong or marked as done.
+fn undead_played(theme: &str, scale: f64) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id(UNDEAD).expect("a valid ID");
+        p.new_game();
+    };
+    let mut scene = Scene::new_in(theme, "Undead", setup, scale);
+    for (at, button, keys) in [
+        ((0, 0), MouseButton::Left, "g"),
+        ((1, 0), MouseButton::Left, "v"),
+        ((2, 0), MouseButton::Left, "z"),
+        ((0, 2), MouseButton::Left, "g"),
+        ((4, 2), MouseButton::Left, "g"),
+        ((0, 1), MouseButton::Right, "g"),
+        ((0, 1), MouseButton::Right, "v"),
+        ((0, 1), MouseButton::Right, "z"),
+        ((1, 1), MouseButton::Right, "g"),
+        ((1, 1), MouseButton::Right, "z"),
+        ((2, 1), MouseButton::Right, "v"),
+        // Numbers above and to the right.
+        ((1, -1), MouseButton::Left, ""),
+        ((5, 1), MouseButton::Left, ""),
+    ] {
+        undead_click(&mut scene, at, button);
+        for key in keys.chars() {
+            scene.press(0, 0, Button::key(key));
+        }
+    }
+    scene
+}
+
+fn undead_click(scene: &mut Scene, (x, y): (i32, i32), button: MouseButton) {
+    let ts = scene.puzzle.tilesize();
+    let button = Button::mouse(button, MouseAction::Press);
+    let middle = ts / 4 + ts / 2;
+    scene.press(ts * (x + 1) + middle, ts * (y + 2) + middle, button);
+}
+
+#[test]
+fn undead() {
+    let mut scene = Scene::id("Undead", "4x4dn#1");
+    check("undead-start", &scene.canvas);
+    scene.puzzle.solve().expect("always solvable");
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("undead-solved", &scene.canvas);
+    check("undead-icon", &Scene::icon("Undead", 1.0).canvas);
+}
+
+/// Squares selected for a monster and for pencil marks, and letters.
+#[test]
+fn undead_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 2.0)] {
+            let name = |look: &str| format!("undead-{size}{look}-{theme}");
+            let mut scene = undead_played(theme, scale);
+            undead_click(&mut scene, (2, 0), MouseButton::Left);
+            check(&name("looks"), &scene.canvas);
+            undead_click(&mut scene, (0, 1), MouseButton::Right);
+            scene.press(0, 0, Button::key('c'));
+            check(&name("pencil"), &scene.canvas);
+            if size.is_empty() {
+                scene.press(0, 0, Button::key('a'));
+                scene.press(0, 0, Button::key('c'));
+                check(&name("letters"), &scene.canvas);
+            }
+        }
+    }
+}
+
+/// A frame of the flash.
+#[test]
+fn undead_flash() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            // The solution is part of the puzzle, but for one ghost.
+            p.game_id("3x3:2,1,1,GLaRVZLRL,0,1,1,0,3,2,0,0,0,0,1,1")
+                .expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Undead", setup, 1.0);
+        undead_click(&mut scene, (2, 0), MouseButton::Left);
+        scene.puzzle.process_key(0, 0, Button::key('g'));
+        assert_eq!(scene.puzzle.status(), GameStatus::Won);
+        // The second of five parts of 0.7 seconds.
+        scene.puzzle.timer(0.2);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("undead-flash-{theme}"), &scene.canvas);
+    }
+}
+
 /// Lines that cross and lines that don't, and points with up to four lines.
 const UNTANGLE: &str = "9:0-1,0-3,0-4,1-2,1-5,2-6,3-4,3-7,4-8,5-6,5-8,6-7,7-8";
 
@@ -2725,6 +2819,7 @@ fn themes() {
             "Tents",
             "Train Tracks",
             "Twiddle",
+            "Undead",
             "Untangle",
             "Unruly",
         ] {

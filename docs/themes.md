@@ -746,6 +746,31 @@ puzzle is solved; `sleeper` is between them. Wrong numbers are `error` on
 | `cursor_lowlight` | role `cursor` |
 | `orientation` | its own, under `[game.twiddle]` |
 
+### Undead
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `grid` | role `grid` |
+| `text` | role `clue` |
+| `error` | role `error` |
+| `highlight` | its own, under `[game.undead]` |
+| `flash` | role `flash` |
+| `ghost` | its own, under `[game.undead]` |
+| `zombie` | its own, under `[game.undead]` |
+| `vampire` | its own, under `[game.undead]` |
+| `done` | its own, under `[game.undead]` |
+| `outline` | its own, under `[game.undead]` |
+| `eye` | its own, under `[game.undead]` |
+| `hair` | its own, under `[game.undead]` |
+
+Monsters are filled with `ghost`, `zombie` and `vampire`, and have an `outline`.
+`eye` is also the colour of their teeth and tongues, and only vampires have `hair`.
+Mirrors, numbers and letters are in `text`; numbers marked as done are in `done`,
+as are those of monsters that are all in the maze. The selected square is filled
+with `highlight`, or its corner for pencil marks. When the puzzle is solved,
+outlines, hair and `text` flash in `flash`.
+
 ### Untangle
 
 | Colour | Default |

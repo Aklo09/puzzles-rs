@@ -207,6 +207,11 @@ fn twiddle_corpus_is_cs() {
 }
 
 #[test]
+fn undead_corpus_is_cs() {
+    check("undead", CGame::undead());
+}
+
+#[test]
 fn untangle_corpus_is_cs() {
     check("untangle", CGame::untangle());
 }

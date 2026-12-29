@@ -315,6 +315,15 @@ fn ported() -> Vec<Ported> {
             )
         },
         Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 2, 0, 2],
+            // Undead's outlines, eyes and hair (also in undead_parity.rs).
+            ..game(
+                puzzles_games::undead::Undead::NAME,
+                puzzles_games::undead::Undead::PALETTE,
+                CGame::undead(),
+            )
+        },
+        Ported {
             c_colours: &[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 5, 6, 7, 8],
             // Untangle's numbers have their own colours (also in untangle_parity.rs).
             ..game(

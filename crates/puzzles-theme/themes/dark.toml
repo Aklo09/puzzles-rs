@@ -316,6 +316,18 @@ highlight_gentle = "#242428"
 lowlight_gentle = "#161619"
 orientation = "#45454d"
 
+# Undead: the monsters stay light, with dark outlines. The hair of vampires is
+# grey, as black wouldn't show on the background.
+[game.undead]
+highlight = "#2f4672"
+ghost = "#8fd3dc"
+zombie = "#86c97f"
+vampire = "#ecc8bb"
+done = "#85858f"
+outline = "#09090b"
+eye = "#fafafa"
+hair = "#6f7590"
+
 # Untangle: light points and lines. The outlines of points are darker than the
 # background, so that they part them from the lines.
 [game.untangle]
