@@ -295,6 +295,13 @@ error_outline = "#09090b"
 cursor = "#60a5fa"
 grass_cursor = "#ffffff"
 
+# Towers: the sides of towers are lighter than their tops.
+[game.towers]
+highlight = "#2f4672"
+done = "#85858f"
+left_side = "#2e2e34"
+front_side = "#3d3d45"
+
 # Tracks: the player's rails are darker than the given ones, on squares that are
 # lighter than the others. What a drag changes is blue.
 [game.traintracks]

@@ -220,6 +220,12 @@ fn tents() {
     insta::assert_snapshot!("tents", corpus::<puzzles_games::tents::Tents>());
 }
 
+#[cfg(feature = "towers")]
+#[test]
+fn towers() {
+    insta::assert_snapshot!("towers", corpus::<puzzles_games::towers::Towers>());
+}
+
 #[cfg(feature = "tracks")]
 #[test]
 fn tracks() {

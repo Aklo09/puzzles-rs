@@ -304,6 +304,12 @@ fn tents() {
     check::<puzzles_games::tents::Tents>();
 }
 
+#[cfg(feature = "towers")]
+#[test]
+fn towers() {
+    check::<puzzles_games::towers::Towers>();
+}
+
 #[cfg(feature = "tracks")]
 #[test]
 fn tracks() {
