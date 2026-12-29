@@ -313,3 +313,19 @@ done = "#71717a"
 outline = "#18181b"
 eye = "#ffffff"
 hair = "#27272a"
+
+# Untangle: points that move are white with a dark outline, but dark as numbers.
+# Those joined to them are orange, as red is for lines that cross.
+[game.untangle]
+edge = "#52525b"
+outline = "#18181b"
+point = "#2563eb"
+dragged_point = "#ffffff"
+cursor_point = "#fde047"
+neighbour_point = "#f97316"
+flash1 = "#d4d4d8"
+flash2 = "#ffffff"
+number = "#1d4ed8"
+dragged_number = "#18181b"
+cursor_number = "#a16207"
+neighbour_number = "#c2410c"

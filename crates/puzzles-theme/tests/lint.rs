@@ -588,6 +588,56 @@ fn undead_shows_on_every_square() {
     }
 }
 
+/// Untangle's lines, points and numbers show on the background and in the flash,
+/// and its points differ from each other.
+#[test]
+fn untangle_shows_on_every_background() {
+    let themes = ThemeSet::builtin();
+    let entry = |name, spec| PaletteEntry { name, spec };
+    let own = |key| entry(key, ColourSpec::Specific(key));
+    let palette = [
+        entry("background", ColourSpec::Role(Role::Background)),
+        own("flash1"),
+        own("flash2"),
+        own("edge"),
+        entry("crossed_edge", ColourSpec::Role(Role::Error)),
+        own("outline"),
+        own("point"),
+        own("dragged_point"),
+        own("cursor_point"),
+        own("neighbour_point"),
+        own("number"),
+        own("dragged_number"),
+        own("cursor_number"),
+        own("neighbour_number"),
+    ];
+    for name in themes.names().into_iter().filter(|n| n != "Classic") {
+        let c = themes
+            .resolve(&name, "untangle", &palette)
+            .expect("defined");
+        for (entry, on, least) in [
+            (3, &[0, 1, 2][..], 3.8),
+            (4, &[0], 4.3),
+            (5, &[6, 7, 8, 9], 3.4),
+            (6, &[0, 1, 2], 3.4),
+            (7, &[6, 8, 9], 1.3),
+            (8, &[6, 9], 1.7),
+            (9, &[6], 1.1),
+            (10, &[0, 1, 2], 4.5),
+            (11, &[0, 1, 2], 7.0),
+            (12, &[0], 4.4),
+            (13, &[0], 4.5),
+        ] {
+            for &i in on {
+                let ratio = contrast(c[entry], c[i]);
+                let (entry, on) = (palette[entry].name, palette[i].name);
+                println!("{name}: {entry} on {on}: {ratio:.2}");
+                assert!(ratio >= least, "{name}: {entry} on {on}: {ratio:.2}");
+            }
+        }
+    }
+}
+
 /// Towers' digits are on plain and on selected towers, and the sides of towers
 /// differ from their tops and from each other.
 #[test]

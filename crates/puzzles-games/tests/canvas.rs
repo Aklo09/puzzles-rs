@@ -43,6 +43,7 @@
     feature = "tracks",
     feature = "twiddle",
     feature = "undead",
+    feature = "untangle",
     feature = "unruly"
 ))]
 
@@ -2783,6 +2784,89 @@ fn undead_flash() {
     }
 }
 
+/// Lines that cross and lines that don't, and points with up to four lines.
+const UNTANGLE: &str = "9:0-1,0-3,0-4,1-2,1-5,2-6,3-4,3-7,4-8,5-6,5-8,6-7,7-8";
+
+/// Untangle with its preferences set, and the middle of its points at first.
+fn untangle_scene(theme: &str, scale: f64, shows_crossed: bool, has_numbers: bool) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id(UNTANGLE).expect("a valid ID");
+        p.new_game();
+        let mut prefs = p.get_config(ConfigKind::Prefs).expect("preferences").items;
+        // The first is the mid-end's.
+        for (item, to) in prefs[2..].iter_mut().zip([shows_crossed, has_numbers]) {
+            match &mut item.value {
+                ConfigValue::Bool(value) => *value = to,
+                ConfigValue::Choices { selected, .. } => *selected = usize::from(to),
+                ConfigValue::String(_) => unreachable!("no text"),
+            }
+        }
+        p.set_config(ConfigKind::Prefs, &prefs).expect("accepted");
+    };
+    Scene::new_in(theme, "Untangle", setup, scale)
+}
+
+#[test]
+fn untangle() {
+    let mut scene = Scene::id("Untangle", "10#1");
+    check("untangle-start", &scene.canvas);
+    scene.puzzle.solve().expect("generated here");
+    scene.puzzle.timer(1.0);
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("untangle-solved", &scene.canvas);
+    check("untangle-icon", &Scene::icon("Untangle", 1.0).canvas);
+}
+
+/// Points as circles and as numbers: one that is moved, those joined to it, and one
+/// selected with the keyboard; and lines that cross.
+#[test]
+fn untangle_looks() {
+    use CursorKey::{Down, Select};
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 2.0)] {
+            for (points, has_numbers) in [("points", false), ("numbers", true)] {
+                let name = |look: &str| format!("untangle-{size}{points}-{look}-{theme}");
+                let mut scene = untangle_scene(theme, scale, has_numbers, has_numbers);
+                // The second point, then the first moved into the middle.
+                scene.press(0, 0, Button::key('\t'));
+                scene.press(0, 0, Button::key('\t'));
+                check(&name("cursor"), &scene.canvas);
+                scene.press(0, 0, Button::key('\t').with(Modifiers::SHIFT));
+                for key in [Select, Down, Down, Down] {
+                    scene.press(0, 0, Button::cursor(key));
+                }
+                check(&name("drag"), &scene.canvas);
+            }
+        }
+    }
+}
+
+/// Both backgrounds of the flash.
+#[test]
+fn untangle_flash() {
+    for theme in ["classic", "light", "dark"] {
+        for (frame, time) in [(1, 0.01), (2, 0.08)] {
+            let setup = |p: &mut dyn Puzzle| {
+                p.game_id("4:0-2,1-3").expect("a valid ID");
+                p.new_game();
+            };
+            let mut scene = Scene::new_in(theme, "Untangle", setup, 1.0);
+            // The first point goes across the other line.
+            for key in [CursorKey::Select, CursorKey::Select]
+                .into_iter()
+                .chain([CursorKey::Down; 4])
+                .chain([CursorKey::Select])
+            {
+                scene.puzzle.process_key(0, 0, Button::cursor(key));
+            }
+            assert_eq!(scene.puzzle.status(), GameStatus::Won);
+            scene.puzzle.timer(time);
+            scene.puzzle.redraw(&mut scene.canvas);
+            check(&format!("untangle-flash{frame}-{theme}"), &scene.canvas);
+        }
+    }
+}
+
 #[test]
 fn unruly() {
     let mut scene = Scene::id("Unruly", "8x8dn#1");
@@ -2843,6 +2927,7 @@ fn themes() {
             "Train Tracks",
             "Twiddle",
             "Undead",
+            "Untangle",
             "Unruly",
         ] {
             let scene = Scene::icon_in(theme, game, 1.0);

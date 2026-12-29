@@ -50,6 +50,7 @@ summarises them all.
 | — | Random seed for a game's UI | **Decided** 2026-12-26 | C's Net asks the front end for a random seed in `new_ui`, for its J key. Here the mid-end passes the seed it was made with to `Game::seed_ui`, which does nothing by default, after each `new_ui` of a new or loaded game. So a mid-end with a known seed always jumbles alike, which tests need, and games still never read the clock. The first jumble of every game in a session uses the same random numbers, which is accepted |
 | — | Dark contrast and line widths | **Decided** 2026-12-28 | In every port, the Dark theme gives text, lines and symbols good contrast with each background they are drawn on, and where a line's width is open to choice, the thicker one is preferred. The contrast ratios in `crates/puzzles-theme/tests/lint.rs` (4.5 for text, 3 for the grid and errors) are the minimum. Classic keeps C's colours, and line widths still follow "Graphics fixes per game" (recipe steps 5 and 8 in §7) |
 | — | Ties in Undead's sort | **Decided** 2026-12-29 | C's Undead sorts the maze's paths with the system's `qsort`, which leaves ties in another order on each system, so a seed gives different puzzles there. The port keeps ties in their order, as glibc does: a seed gives one puzzle on every system, the one of C on Linux. Seeds from C on macOS or Windows can give another puzzle; full game IDs and save files aren't affected. The oracle builds C with such a sort. Rejected: copying the sort of macOS (as uniform, but it ties the port to one vendor's code) |
+| — | Untangle's circle | **Decided** 2026-12-29 | Untangle's points start in a circle made with the system's `sin` and `cos`, as in C. macOS rounds one cosine differently from Linux and Windows, so on some boards of 48 points and more, none of them presets, one point starts a 64th of a square lower there. The port matches C on each system. A test pins both circles. Rejected: the `libm` crate, which gives the circles of Linux and Windows everywhere, but not those of C on macOS |
 
 ---
 
@@ -829,8 +830,9 @@ toolkit change.
    The snapshots must pass **on all three OSes**, which is our
    proof that generation is cross-platform deterministic. (Checked:
    generators use only `f32` arithmetic and division, which IEEE 754
-   makes identical everywhere. There are no `sin`/`cos`/`exp` calls in
-   generation, so no platform-libm differences.)
+   makes identical everywhere. The one exception is Untangle, whose points
+   start in a circle made with `sin` and `cos`. On macOS a few large boards
+   get another circle; see "Untangle's circle" in the decision log.)
 3. **Save-file round trip.** `icons/*.sav` (40 files) are loaded, replayed,
    redrawn (null and recording drawing) and re-serialised. The output must
    be byte-identical to C `fuzzpuzz`.
@@ -2327,6 +2329,40 @@ at the top.
     - A puzzle filled in by Solve isn't marked as solved, as in C, but the next
       move that leaves it right does that.
     - C draws a square again when it turns wrong, though nothing shows there.
+  - Untangle (`untangle`): matches C for presets, parameter strings, the Custom
+    dialog and the preferences through both mid-ends, descriptions and solutions
+    (presets over 100 seeds; random numbers of points up to 60), mutated
+    descriptions, Solve with the generator's solution, with a changed one and
+    without, random play scripts (drags, the keyboard, raw moves and junk),
+    winning by drags and by the keyboard, Solve's animation, its corpus, palette
+    parity and upstream's `untangle.sav` through `fuzzpuzz`. Canvas snapshots in
+    Classic, Light and Dark at 64 and 128 pixels a tile, with points as circles
+    and as numbers, one of them moved or selected with the keyboard, and lines
+    that cross; both backgrounds of the flash at 64.
+    The circle that the points start in comes from the system's `sin` and `cos`,
+    as in C (decided 2026-12-29). macOS rounds the cosine of 120° the other way
+    than Linux and Windows, which puts one point a 64th of a square lower with 48,
+    54, 81, 84 and some numbers of points from 210. A test pins the circles of 4
+    to 1,000 points for each system.
+    Palette: C's eleven colours but the first, which it doesn't draw with, plus
+    four (decided 2026-12-29). C shows points as numbers in
+    the colours of the circles, where the white one that is moved is hard to see
+    on the background. Here they have `number`, `dragged_number`, `cursor_number`
+    and `neighbour_number`. A lint test checks the contrast in Light and Dark.
+    Graphics (decided 2026-12-29): above 64 pixels a tile, points, numbers and lines grow with
+    the tile, and so does how close to a point a click has to be. In C they have
+    the same few pixels at every size.
+    Played in the desktop app on macOS (real window, computer use; points shown
+    as numbers weren't tried there); Windows is still to do.
+
+    Notes, found on the way:
+    - The oracle was built without `HAVE_STDINT_H`, which upstream's build sets.
+      Then Untangle uses its own 64-bit arithmetic, which is wrong where `long` has
+      64 bits, and finds the wrong lines crossing. No other game uses it.
+    - On Windows C's `long` has 32 bits, too few for how the arrow keys find the
+      nearest point in large pictures. The port has 64 everywhere.
+    - Only the generator knows a solution, so a typed-in graph has no Solve, as in
+      C.
 
 Differential tests (Rust vs C) live in `crates/c-oracle/tests/*_parity.rs`,
 as modules of one test program, `tests/parity.rs`;

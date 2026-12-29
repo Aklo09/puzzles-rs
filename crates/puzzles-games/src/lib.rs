@@ -76,6 +76,8 @@ pub mod twiddle;
 pub mod undead;
 #[cfg(feature = "unruly")]
 pub mod unruly;
+#[cfg(feature = "untangle")]
+pub mod untangle;
 
 use puzzles_core::erased::Puzzle;
 use puzzles_core::game::Game;
@@ -283,6 +285,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<unruly::Unruly>(
         "Black and white grid puzzle",
         "Fill in the black and white grid to avoid runs of three.",
+    ),
+    #[cfg(feature = "untangle")]
+    GameInfo::of::<untangle::Untangle>(
+        "Planar graph layout puzzle",
+        "Reposition the points so that the lines do not cross.",
     ),
 ];
 

@@ -244,6 +244,12 @@ fn undead() {
     insta::assert_snapshot!("undead", corpus::<puzzles_games::undead::Undead>());
 }
 
+#[cfg(feature = "untangle")]
+#[test]
+fn untangle() {
+    insta::assert_snapshot!("untangle", corpus::<puzzles_games::untangle::Untangle>());
+}
+
 #[cfg(feature = "unruly")]
 #[test]
 fn unruly() {
