@@ -50,6 +50,7 @@ mod slant_parity;
 mod tents_parity;
 mod theme_parity;
 mod todo_queue_parity;
+mod tracks_parity;
 mod twiddle_parity;
 mod unruly_parity;
 
