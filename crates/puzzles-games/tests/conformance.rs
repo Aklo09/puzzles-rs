@@ -316,6 +316,12 @@ fn twiddle() {
     check::<puzzles_games::twiddle::Twiddle>();
 }
 
+#[cfg(feature = "untangle")]
+#[test]
+fn untangle() {
+    check::<puzzles_games::untangle::Untangle>();
+}
+
 #[cfg(feature = "unruly")]
 #[test]
 fn unruly() {

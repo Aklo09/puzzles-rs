@@ -314,6 +314,15 @@ fn ported() -> Vec<Ported> {
                 CGame::twiddle(),
             )
         },
+        Ported {
+            c_colours: &[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 5, 6, 7, 8],
+            // Untangle's numbers have their own colours (also in untangle_parity.rs).
+            ..game(
+                puzzles_games::untangle::Untangle::NAME,
+                puzzles_games::untangle::Untangle::PALETTE,
+                CGame::untangle(),
+            )
+        },
         game(
             puzzles_games::unruly::Unruly::NAME,
             puzzles_games::unruly::Unruly::PALETTE,

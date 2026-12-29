@@ -746,6 +746,32 @@ puzzle is solved; `sleeper` is between them. Wrong numbers are `error` on
 | `cursor_lowlight` | role `cursor` |
 | `orientation` | its own, under `[game.twiddle]` |
 
+### Untangle
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `edge` | its own, under `[game.untangle]` |
+| `crossed_edge` | role `error` |
+| `outline` | its own, under `[game.untangle]` |
+| `point` | its own, under `[game.untangle]` |
+| `dragged_point` | its own, under `[game.untangle]` |
+| `cursor_point` | its own, under `[game.untangle]` |
+| `neighbour_point` | its own, under `[game.untangle]` |
+| `flash1` | its own, under `[game.untangle]` |
+| `flash2` | its own, under `[game.untangle]` |
+| `number` | its own, under `[game.untangle]` |
+| `dragged_number` | its own, under `[game.untangle]` |
+| `cursor_number` | its own, under `[game.untangle]` |
+| `neighbour_number` | its own, under `[game.untangle]` |
+
+Lines are drawn in `edge`, or in `crossed_edge` if they cross another and the
+preference to show that is on. Points have an `outline`. The one being moved is
+filled with `dragged_point`, those joined to it with `neighbour_point`, and the one
+selected with the keyboard with `cursor_point`. Points shown as numbers have the
+four `number` colours instead, straight on the background. When the puzzle is
+solved, the background flashes between `flash1` and `flash2`.
+
 ### Unruly
 
 | Colour | Default |

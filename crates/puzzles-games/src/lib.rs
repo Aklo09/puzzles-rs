@@ -72,6 +72,8 @@ pub mod tracks;
 pub mod twiddle;
 #[cfg(feature = "unruly")]
 pub mod unruly;
+#[cfg(feature = "untangle")]
+pub mod untangle;
 
 use puzzles_core::erased::Puzzle;
 use puzzles_core::game::Game;
@@ -263,6 +265,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<twiddle::Twiddle>(
         "Rotational sliding block puzzle",
         "Rotate the tiles around themselves to arrange them into order.",
+    ),
+    #[cfg(feature = "untangle")]
+    GameInfo::of::<untangle::Untangle>(
+        "Planar graph layout puzzle",
+        "Reposition the points so that the lines do not cross.",
     ),
     #[cfg(feature = "unruly")]
     GameInfo::of::<unruly::Unruly>(

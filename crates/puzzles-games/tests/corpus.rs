@@ -232,6 +232,12 @@ fn twiddle() {
     insta::assert_snapshot!("twiddle", corpus::<puzzles_games::twiddle::Twiddle>());
 }
 
+#[cfg(feature = "untangle")]
+#[test]
+fn untangle() {
+    insta::assert_snapshot!("untangle", corpus::<puzzles_games::untangle::Untangle>());
+}
+
 #[cfg(feature = "unruly")]
 #[test]
 fn unruly() {

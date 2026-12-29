@@ -315,3 +315,19 @@ drag_off_mark = "#3b82f6"
 highlight_gentle = "#242428"
 lowlight_gentle = "#161619"
 orientation = "#45454d"
+
+# Untangle: light points and lines. The outlines of points are darker than the
+# background, so that they part them from the lines.
+[game.untangle]
+edge = "#a1a1aa"
+outline = "#09090b"
+point = "#60a5fa"
+dragged_point = "#ffffff"
+cursor_point = "#fde047"
+neighbour_point = "#fb923c"
+flash1 = "#3f3f46"
+flash2 = "#27272a"
+number = "#93c5fd"
+dragged_number = "#ffffff"
+cursor_number = "#fde047"
+neighbour_number = "#fb923c"

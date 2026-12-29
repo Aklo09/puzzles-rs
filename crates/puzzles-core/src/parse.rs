@@ -23,6 +23,13 @@ const fn is_c_space(b: u8) -> bool {
 /// are no digits.
 #[must_use]
 pub fn scan_int(s: &[u8]) -> Option<(i32, &[u8])> {
+    scan_long(s).map(|(value, rest)| (value as i32, rest))
+}
+
+/// [`scan_int`] for C's 64-bit `long` (`%ld`): numbers beyond it become the
+/// nearest that fits.
+#[must_use]
+pub fn scan_long(s: &[u8]) -> Option<(i64, &[u8])> {
     let start = s.iter().position(|&b| !is_c_space(b)).unwrap_or(s.len());
     let mut rest = &s[start..];
     let negative = match rest.first() {
@@ -49,7 +56,7 @@ pub fn scan_int(s: &[u8]) -> Option<(i32, &[u8])> {
     if !negative {
         value = value.saturating_neg();
     }
-    Some((value as i32, &rest[digits..]))
+    Some((value, &rest[digits..]))
 }
 
 /// C's `atoi`: [`scan_int`]'s value, or 0 if there are no digits.
@@ -166,6 +173,23 @@ mod tests {
         assert_eq!(scan_int(b"x1"), None);
         assert_eq!(scan_int(b""), None);
         assert_eq!(scan_int(b"- 1"), None);
+    }
+
+    #[test]
+    fn long_numbers_stop_at_the_limits() {
+        assert_eq!(
+            scan_long(b" +4294967301/"),
+            Some((4_294_967_301, &b"/"[..]))
+        );
+        assert_eq!(
+            scan_long(b"-99999999999999999999"),
+            Some((i64::MIN, &b""[..]))
+        );
+        assert_eq!(
+            scan_long(b"99999999999999999999"),
+            Some((i64::MAX, &b""[..]))
+        );
+        assert_eq!(scan_long(b"-"), None);
     }
 
     #[test]

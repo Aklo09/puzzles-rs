@@ -41,7 +41,7 @@ mod oracle {
         "blackbox", "bridges", "cube", "dominosa", "fifteen", "filling", "flip", "flood",
         "galaxies", "guess", "inertia", "lightup", "magnets", "map", "mosaic", "net", "netslide",
         "nullgame", "palisade", "pattern", "pegs", "range", "rect", "samegame", "signpost",
-        "sixteen", "slant", "tents", "tracks", "twiddle", "unruly",
+        "sixteen", "slant", "tents", "tracks", "twiddle", "untangle", "unruly",
     ];
 
     pub fn build() {
@@ -73,6 +73,9 @@ mod oracle {
             .include(&out_dir)
             .include(&c_dir)
             .define("COMBINED", None)
+            // As upstream's build does. Without it Untangle has its own 64-bit
+            // arithmetic, which is wrong where `long` has 64 bits.
+            .define("HAVE_STDINT_H", "1")
             .files(&shims)
             .warnings(false);
         let games = C_GAMES.iter().map(|g| format!("{g}.c"));

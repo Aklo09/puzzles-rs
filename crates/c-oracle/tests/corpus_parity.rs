@@ -207,6 +207,11 @@ fn twiddle_corpus_is_cs() {
 }
 
 #[test]
+fn untangle_corpus_is_cs() {
+    check("untangle", CGame::untangle());
+}
+
+#[test]
 fn unruly_corpus_is_cs() {
     check("unruly", CGame::unruly());
 }

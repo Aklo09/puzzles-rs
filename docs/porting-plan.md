@@ -828,8 +828,8 @@ toolkit change.
    The snapshots must pass **on all three OSes**, which is our
    proof that generation is cross-platform deterministic. (Checked:
    generators use only `f32` arithmetic and division, which IEEE 754
-   makes identical everywhere. There are no `sin`/`cos`/`exp` calls in
-   generation, so no platform-libm differences.)
+   makes identical everywhere. The one exception is Untangle, whose points
+   start in a circle made with `sin` and `cos`; a test pins that circle.)
 3. **Save-file round trip.** `icons/*.sav` (40 files) are loaded, replayed,
    redrawn (null and recording drawing) and re-serialised. The output must
    be byte-identical to C `fuzzpuzz`.
@@ -2264,6 +2264,39 @@ at the top.
       C.
     - Letting go of a button before any press in the grid makes C use a click
       position that was never set. In the port it does nothing.
+  - Untangle (`untangle`): matches C for presets, parameter strings, the Custom
+    dialog and the preferences through both mid-ends, descriptions and solutions
+    (presets over 100 seeds; random numbers of points up to 60), mutated
+    descriptions, Solve with the generator's solution, with a changed one and
+    without, random play scripts (drags, the keyboard, raw moves and junk),
+    winning by drags and by the keyboard, Solve's animation, its corpus, palette
+    parity and upstream's `untangle.sav` through `fuzzpuzz`. Canvas snapshots in
+    Classic, Light and Dark at 64 and 128 pixels a tile, with points as circles
+    and as numbers, one of them moved or selected with the keyboard, and lines
+    that cross; both backgrounds of the flash at 64.
+    The circle that the points start in comes from the system's `sin` and `cos`,
+    as in C. A last digit that differs would move a point by a 64th of a square,
+    so a test pins the circles of 4 to 1,000 points, and CI runs it on each
+    system.
+    Palette: C's eleven colours but the first, which it doesn't draw with, plus
+    four (decided 2026-12-29). C shows points as numbers in
+    the colours of the circles, where the white one that is moved is hard to see
+    on the background. Here they have `number`, `dragged_number`, `cursor_number`
+    and `neighbour_number`. A lint test checks the contrast in Light and Dark.
+    Graphics (decided 2026-12-29): above 64 pixels a tile, points, numbers and lines grow with
+    the tile, and so does how close to a point a click has to be. In C they have
+    the same few pixels at every size.
+    Played in the desktop app on macOS (real window, computer use; points shown
+    as numbers weren't tried there); Windows is still to do.
+
+    Notes, found on the way:
+    - The oracle was built without `HAVE_STDINT_H`, which upstream's build sets.
+      Then Untangle uses its own 64-bit arithmetic, which is wrong where `long` has
+      64 bits, and finds the wrong lines crossing. No other game uses it.
+    - On Windows C's `long` has 32 bits, too few for how the arrow keys find the
+      nearest point in large pictures. The port has 64 everywhere.
+    - Only the generator knows a solution, so a typed-in graph has no Solve, as in
+      C.
 
 Differential tests (Rust vs C) live in `crates/c-oracle/tests/*_parity.rs`,
 as modules of one test program, `tests/parity.rs`;
