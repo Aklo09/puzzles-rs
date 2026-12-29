@@ -121,6 +121,20 @@ wall_light = "#dcdce2"
 wall_dark = "#8a8a94"
 grid = "#d4d4d8"
 
+# Light Up: white lights in a dark ring on soft yellow. The cursor on black
+# squares and the red of their numbers are light, to show there.
+[game.lightup]
+light = "#ffffff"
+lit = "#fde047"
+error = "#ef4444"
+light_outline = "#18181b"
+clue = "#ffffff"
+error_clue = "#f87171"
+lit_mark = "#18181b"
+lit_cursor = "#1d4ed8"
+black_cursor = "#60a5fa"
+flash = "#c4c4cc"
+
 # Magnets: white signs on red, black and green dominoes, and yellow where equal
 # poles touch, as Classic's red doesn't show on red. The cursor is light blue.
 [game.magnets]

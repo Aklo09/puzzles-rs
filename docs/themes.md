@@ -322,6 +322,33 @@ with `white_dot_cursor` or `black_dot_cursor`.
 `outline` is for the ball, the gems and the arrow that shows a solution;
 `stop` is for the circles that hold the ball.
 
+### Light Up
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `grid` | role `grid` |
+| `black` | role `filled` |
+| `light` | its own, under `[game.lightup]` |
+| `lit` | its own, under `[game.lightup]` |
+| `error` | its own, under `[game.lightup]` |
+| `cursor` | role `cursor` |
+| `lit_cursor` | its own, under `[game.lightup]` |
+| `black_cursor` | its own, under `[game.lightup]` |
+| `clue` | its own, under `[game.lightup]` |
+| `error_clue` | its own, under `[game.lightup]` |
+| `light_outline` | its own, under `[game.lightup]` |
+| `mark` | role `ink` |
+| `lit_mark` | its own, under `[game.lightup]` |
+| `flash` | its own, under `[game.lightup]` |
+
+Lights are in `light` with a line around them in `light_outline`, or in `error`
+where another light reaches them. Squares are in `lit` when a light reaches them.
+Numbers are on `black` squares, in `clue` or, when wrong, in `error_clue`. The spot
+on a square that can't have a light is `mark`, or `lit_mark` if the square is lit,
+and the keyboard cursor is `cursor`, `lit_cursor` or `black_cursor`, depending on
+the square.
+
 ### Magnets
 
 | Colour | Default |

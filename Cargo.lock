@@ -3078,6 +3078,7 @@ name = "puzzles-games"
 version = "0.1.0"
 dependencies = [
  "insta",
+ "itertools",
  "proptest",
  "puzzles-canvas",
  "puzzles-core",

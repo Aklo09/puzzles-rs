@@ -117,6 +117,11 @@ fn inertia_corpus_is_cs() {
 }
 
 #[test]
+fn lightup_corpus_is_cs() {
+    check("lightup", CGame::lightup());
+}
+
+#[test]
 fn magnets_corpus_is_cs() {
     check("magnets", CGame::magnets());
 }

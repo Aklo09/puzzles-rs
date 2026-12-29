@@ -139,6 +139,20 @@ wall_light = "#71717a"
 wall_dark = "#3f3f46"
 grid = "#3a3a40"
 
+# Light Up: black squares are light, as in the other games with `filled`
+# squares. Lit ones are a dark gold, so that the lights shine on them.
+[game.lightup]
+light = "#fef9c3"
+lit = "#5f4708"
+error = "#f87171"
+light_outline = "#09090b"
+clue = "#09090b"
+error_clue = "#b91c1c"
+lit_mark = "#fafafa"
+lit_cursor = "#93c5fd"
+black_cursor = "#1d4ed8"
+flash = "#3f3f46"
+
 # Magnets: as in Light, but the negative ends are blue, as black wouldn't show on
 # the background.
 [game.magnets]
