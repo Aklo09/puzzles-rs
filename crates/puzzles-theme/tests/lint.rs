@@ -548,3 +548,47 @@ fn lightup_shows_on_every_square() {
         );
     }
 }
+
+/// Towers' digits are on plain and on selected towers, and the sides of towers
+/// differ from their tops and from each other.
+#[test]
+fn towers_show_on_every_square() {
+    let themes = ThemeSet::builtin();
+    let entry = |name, spec| PaletteEntry { name, spec };
+    let own = |key| entry(key, ColourSpec::Specific(key));
+    let palette = [
+        entry("background", ColourSpec::Role(Role::Background)),
+        own("highlight"),
+        own("left_side"),
+        own("front_side"),
+        entry("grid", ColourSpec::Role(Role::Grid)),
+        entry("clue", ColourSpec::Role(Role::Clue)),
+        entry("user", ColourSpec::Role(Role::UserEntry)),
+        entry("error", ColourSpec::Role(Role::Error)),
+        entry("pencil", ColourSpec::Role(Role::Pencil)),
+        own("done"),
+    ];
+    for name in themes.names().into_iter().filter(|n| n != "Classic") {
+        let c = themes.resolve(&name, "towers", &palette).expect("defined");
+        for (entry, on, least) in [
+            (1, &[0][..], 1.3),
+            (2, &[0], 1.14),
+            (3, &[0], 1.35),
+            (3, &[2], 1.18),
+            (4, &[0, 1, 2, 3], 2.1),
+            (5, &[0, 1], 7.0),
+            (6, &[0, 1], 3.4),
+            (7, &[0, 1], 3.2),
+            (8, &[0, 1], 3.0),
+            (9, &[0], 4.3),
+            (9, &[5], 2.5),
+        ] {
+            for &i in on {
+                let ratio = contrast(c[entry], c[i]);
+                let (entry, on) = (palette[entry].name, palette[i].name);
+                println!("{name}: {entry} on {on}: {ratio:.2}");
+                assert!(ratio >= least, "{name}: {entry} on {on}: {ratio:.2}");
+            }
+        }
+    }
+}

@@ -41,7 +41,7 @@ mod oracle {
         "blackbox", "bridges", "cube", "dominosa", "fifteen", "filling", "flip", "flood",
         "galaxies", "guess", "inertia", "lightup", "magnets", "map", "mosaic", "net", "netslide",
         "nullgame", "palisade", "pattern", "pegs", "range", "rect", "samegame", "signpost",
-        "sixteen", "slant", "tents", "tracks", "twiddle", "unruly",
+        "sixteen", "slant", "tents", "towers", "tracks", "twiddle", "unruly",
     ];
 
     pub fn build() {

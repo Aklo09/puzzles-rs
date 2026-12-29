@@ -297,6 +297,15 @@ fn ported() -> Vec<Ported> {
             )
         },
         Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 1, 0, 0],
+            // Towers' numbers and given heights, and the sides of towers, have their own colours (also in towers_parity.rs).
+            ..game(
+                puzzles_games::towers::Towers::NAME,
+                puzzles_games::towers::Towers::PALETTE,
+                CGame::towers(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 5, 8, 9],
             // Tracks' crosses (also in tracks_parity.rs).
             ..game(

@@ -705,6 +705,28 @@ exclamation mark in `error_mark` and a line around them in `error_outline`.
 Numbers are in `clue`, or in `error_clue` when wrong. The keyboard cursor is
 `grass_cursor` on `grass` and `cursor` elsewhere.
 
+### Towers
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `grid` | role `grid` |
+| `user` | role `user_entry` |
+| `highlight` | its own, under `[game.towers]` |
+| `error` | role `error` |
+| `pencil` | role `pencil` |
+| `done` | its own, under `[game.towers]` |
+| `clue` | role `clue` |
+| `left_side` | its own, under `[game.towers]` |
+| `front_side` | its own, under `[game.towers]` |
+
+The tops of towers and empty squares are in `background`, the sides of towers in
+`left_side` and `front_side`, and all edges in `grid`. The selected square is filled
+with `highlight`, its tower's sides too, or only its corner for pencil marks. When
+the puzzle is solved, all squares flash in `highlight`. The heights that the player
+put in are in `user`. Those that are given and the numbers around the grid are in
+`clue`, but numbers marked as done are in `done`.
+
 ### Train Tracks
 
 | Colour | Default |
