@@ -29,6 +29,7 @@
     feature = "net",
     feature = "netslide",
     feature = "palisade",
+    feature = "pattern",
     feature = "pegs",
     feature = "range",
     feature = "rect",
@@ -1518,6 +1519,120 @@ fn palisade_looks() {
     }
 }
 
+/// Runs of up to two digits, and two given squares.
+const PATTERN: &str = "7x6:1/2.1/6/1/1.2/4/2/3/1.2/6/1.1/3/1.2,Dzam";
+
+/// Squares of every kind, with a row that can't be right.
+fn pattern_played(theme: &str, scale: f64) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id(PATTERN).expect("a valid ID");
+        p.new_game();
+    };
+    let mut scene = Scene::new_in(theme, "Pattern", setup, scale);
+    for (from, to, button) in [
+        ((1, 2), (6, 2), MouseButton::Left),
+        ((0, 0), (2, 0), MouseButton::Right),
+        ((0, 3), (0, 5), MouseButton::Right),
+        ((1, 3), (4, 3), MouseButton::Right),
+        ((5, 3), (5, 4), MouseButton::Left),
+        ((6, 3), (6, 3), MouseButton::Right),
+    ] {
+        for (at, action) in [
+            (from, MouseAction::Press),
+            (to, MouseAction::Drag),
+            (to, MouseAction::Release),
+        ] {
+            let (x, y) = pattern_square(&scene, at);
+            scene.press(x, y, Button::mouse(button, action));
+        }
+    }
+    scene
+}
+
+/// The middle of a square of a 5 to 9 × 5 to 9 puzzle.
+fn pattern_square(scene: &Scene, (x, y): (i32, i32)) -> (i32, i32) {
+    let ts = scene.puzzle.tilesize();
+    let middle = |x: i32| 3 * ts / 4 + ts / 2 + ts * (3 + x) + ts / 2;
+    (middle(x), middle(y))
+}
+
+#[test]
+fn pattern() {
+    let mut scene = Scene::id("Pattern", "10x10#1");
+    check("pattern-start", &scene.canvas);
+    scene.puzzle.solve().expect("always solvable");
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("pattern-solved", &scene.canvas);
+    check("pattern-icon", &Scene::icon("Pattern", 1.0).canvas);
+}
+
+/// The cursor on squares of every kind, and dragging.
+#[test]
+fn pattern_looks() {
+    use CursorKey::{Down, Right};
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 4.0)] {
+            let name = |look: &str| format!("pattern-{size}{look}-{theme}");
+            let mut scene = pattern_played(theme, scale);
+            check(&name("looks"), &scene.canvas);
+            // From the top left corner.
+            let mut cursor = |keys: &[CursorKey], on: &str| {
+                for &key in keys {
+                    scene.press(0, 0, Button::cursor(key));
+                }
+                check(&name(&format!("cursor-{on}")), &scene.canvas);
+            };
+            cursor(&[Right], "white");
+            cursor(&[Down], "unknown");
+            cursor(&[Down], "black");
+        }
+
+        let mut scene = pattern_played(theme, 1.0);
+        for (at, action) in [((2, 1), MouseAction::Press), ((4, 4), MouseAction::Drag)] {
+            let (x, y) = pattern_square(&scene, at);
+            scene.press(x, y, Button::mouse(MouseButton::Middle, action));
+        }
+        check(&format!("pattern-drag-{theme}"), &scene.canvas);
+    }
+}
+
+/// A frame of the flash, with the colours the other way round.
+#[test]
+fn pattern_flash() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("5x5:1/2/5/2/1/1/3/5/1/1").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Pattern", setup, 1.0);
+        for (from, to, button) in [
+            ((0, 0), (4, 0), MouseButton::Right),
+            ((0, 1), (4, 1), MouseButton::Right),
+            ((0, 3), (4, 3), MouseButton::Right),
+            ((0, 4), (4, 4), MouseButton::Right),
+            ((0, 2), (4, 2), MouseButton::Left),
+            ((1, 1), (3, 1), MouseButton::Left),
+            ((2, 3), (2, 4), MouseButton::Left),
+            ((2, 0), (2, 0), MouseButton::Left),
+        ] {
+            for (at, action) in [
+                (from, MouseAction::Press),
+                (to, MouseAction::Drag),
+                (to, MouseAction::Release),
+            ] {
+                let (x, y) = pattern_square(&scene, at);
+                let button = Button::mouse(button, action);
+                scene.puzzle.process_key(x, y, button);
+            }
+        }
+        assert_eq!(scene.puzzle.status(), GameStatus::Won);
+        // For the first and last third of 0.13 seconds.
+        scene.puzzle.timer(0.02);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("pattern-flash-{theme}"), &scene.canvas);
+    }
+}
+
 #[test]
 fn pegs() {
     let mut scene = Scene::id("Pegs", "7x7cross#1");
@@ -2281,6 +2396,7 @@ fn themes() {
             "Net",
             "Netslide",
             "Palisade",
+            "Pattern",
             "Pegs",
             "Range",
             "Rectangles",

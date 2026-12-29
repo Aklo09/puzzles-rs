@@ -209,6 +209,15 @@ fn ported() -> Vec<Ported> {
             )
         },
         Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 6, 6],
+            // Pattern's cursor on white and on black squares (also in pattern_parity.rs).
+            ..game(
+                puzzles_games::pattern::Pattern::NAME,
+                puzzles_games::pattern::Pattern::PALETTE,
+                CGame::pattern(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 4, 2, 1],
             // Pegs's holes, with and without the cursor (also in
             // pegs_parity.rs).

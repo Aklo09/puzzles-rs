@@ -244,6 +244,12 @@ fn palisade() {
     check::<puzzles_games::palisade::Palisade>();
 }
 
+#[cfg(feature = "pattern")]
+#[test]
+fn pattern() {
+    check::<puzzles_games::pattern::Pattern>();
+}
+
 #[cfg(feature = "pegs")]
 #[test]
 fn pegs() {

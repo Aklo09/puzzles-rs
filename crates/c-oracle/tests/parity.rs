@@ -38,6 +38,7 @@ mod net_parity;
 mod netslide_parity;
 mod nullgame_parity;
 mod palisade_parity;
+mod pattern_parity;
 mod pegs_parity;
 mod random;
 mod random_parity;

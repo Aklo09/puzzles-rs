@@ -160,6 +160,12 @@ fn palisade() {
     insta::assert_snapshot!("palisade", corpus::<puzzles_games::palisade::Palisade>());
 }
 
+#[cfg(feature = "pattern")]
+#[test]
+fn pattern() {
+    insta::assert_snapshot!("pattern", corpus::<puzzles_games::pattern::Pattern>());
+}
+
 #[cfg(feature = "pegs")]
 #[test]
 fn pegs() {

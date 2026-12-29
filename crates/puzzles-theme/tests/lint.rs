@@ -264,6 +264,46 @@ fn magnets_signs_are_readable() {
     }
 }
 
+/// Pattern has squares of three kinds, which have to look different, with lines
+/// and the cursor on them.
+#[test]
+fn pattern_shows_on_every_square() {
+    let themes = ThemeSet::builtin();
+    let entry = |name, spec| PaletteEntry { name, spec };
+    let own = |key| entry(key, ColourSpec::Specific(key));
+    let palette = [
+        entry("background", ColourSpec::Role(Role::Background)),
+        own("empty"),
+        own("unknown"),
+        entry("full", ColourSpec::Role(Role::Filled)),
+        own("grid"),
+        own("cursor_guide"),
+        own("cursor"),
+        own("empty_cursor"),
+        own("full_cursor"),
+    ];
+    for name in themes.names().into_iter().filter(|n| n != "Classic") {
+        let c = themes.resolve(&name, "pattern", &palette).expect("defined");
+        for (entry, on, least) in [
+            (3, &[1][..], 7.0),
+            (2, &[1], 2.0),
+            (2, &[3], 4.5),
+            (4, &[1, 2, 3], 2.4),
+            (5, &[0], 4.5),
+            (6, &[2], 3.0),
+            (7, &[1], 3.0),
+            (8, &[3], 3.0),
+        ] {
+            for &i in on {
+                let ratio = contrast(c[entry], c[i]);
+                let (entry, on) = (palette[entry].name, palette[i].name);
+                println!("{name}: {entry} on {on}: {ratio:.2}");
+                assert!(ratio >= least, "{name}: {entry} on {on}: {ratio:.2}");
+            }
+        }
+    }
+}
+
 /// Galaxies draws lines, arrows, dots and the cursor on unfinished squares and in
 /// regions of two colours.
 #[test]

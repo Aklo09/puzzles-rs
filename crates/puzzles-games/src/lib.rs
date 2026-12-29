@@ -46,6 +46,8 @@ mod network;
 pub mod nullgame;
 #[cfg(feature = "palisade")]
 pub mod palisade;
+#[cfg(feature = "pattern")]
+pub mod pattern;
 #[cfg(feature = "pegs")]
 pub mod pegs;
 #[cfg(feature = "range")]
@@ -200,6 +202,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<palisade::Palisade>(
         "Grid-division puzzle",
         "Divide the grid into equal-sized areas in accordance with the clues.",
+    ),
+    #[cfg(feature = "pattern")]
+    GameInfo::of::<pattern::Pattern>(
+        "Pattern puzzle",
+        "Fill in the pattern in the grid, given only the lengths of runs of black squares.",
     ),
     #[cfg(feature = "pegs")]
     GameInfo::of::<pegs::Pegs>(

@@ -2086,6 +2086,39 @@ at the top.
       nothing there, and the keyboard cursor doesn't show on it, as in C (kept
       by decision, 2026-12-28).
     - A solved game stays solved when its magnets are taken away, as in C.
+  - Pattern (`pattern`): matches C for presets, parameter strings, the Custom
+    dialog through both mid-ends, descriptions and aux data (presets over 40
+    seeds, 10 from 25 × 25 up; random sizes up to 16 × 16), mutated
+    descriptions, the solver on generated puzzles, some with a number changed or
+    squares given, on arbitrary ones and on lines of 230 to 320 squares, random
+    play scripts (clicks and drags with a mouse and a stylus, the cursor keys
+    with modifiers, parts of the solution, raw moves and junk), winning by clicks
+    and by keys, its corpus, palette parity and upstream's `pattern.sav` through
+    `fuzzpuzz`. A script, not in the repo, found the solver's log equal to
+    `patternsolver -v` on 667 puzzles. Canvas snapshots in Classic, Light and
+    Dark at 24 and 96 pixels a tile, with squares of every kind, a wrong line and
+    the cursor on each kind; a drag and the flash at 24.
+    Palette: C's nine colours, plus two (decided 2026-12-29). C has one cursor
+    colour for all squares. Here it is `empty_cursor` on white and `full_cursor`
+    on black ones, and `cursor` on those without a colour. In Light and Dark the
+    cursor and the numbers of its lines are blue, not C's red and grey, as wrong
+    numbers are red. Dark has light squares for black ones, as in the other games
+    with the role `filled`. A lint test checks the contrast in Light and Dark.
+    Graphics (decided 2026-12-29): above 48 pixels a tile, the grid's lines get
+    wider by the formula of C's Net, and the cursor's outline is a 20th of the
+    tile wide.
+    Played in the desktop app on macOS (real window, computer use; not tried there:
+    drags with the right button, and the arrow keys with Ctrl, which macOS keeps
+    for itself); Windows is still to do.
+
+    Notes, found on the way:
+    - The generator works with `f32` numbers from an average of up to nine
+      squares and a sort, which give the same on every machine.
+    - C's solver counts places in a line in bytes, which wrap round in lines of
+      more than 256 squares. The port does the same, as this decides which
+      puzzles it can solve.
+    - The solver doesn't use the white squares that a typed-in puzzle can give,
+      so Solve can fail on a puzzle that needs them, as in C.
   - Rectangles (`rect`): matches C for presets, parameter strings, how the
     expansion factor is read and written (any finite `float`), the Custom dialog
     through both mid-ends, descriptions and aux data (presets over 40 seeds, 10
