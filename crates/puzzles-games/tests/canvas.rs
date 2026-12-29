@@ -39,6 +39,7 @@
     feature = "sixteen",
     feature = "slant",
     feature = "tents",
+    feature = "towers",
     feature = "tracks",
     feature = "twiddle",
     feature = "undead",
@@ -2413,6 +2414,111 @@ fn tents_moving() {
     }
 }
 
+/// Heights 3 and 4 given in the first square and the last.
+const TOWERS: &str = "4:2//1/3//2/3/1/3//2/2/2/3//1,3n4";
+
+/// Towers of all heights, one of them twice in a row, pencil marks, and numbers that
+/// are wrong or marked as done.
+fn towers_played(theme: &str, scale: f64, is_3d: bool) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id(TOWERS).expect("a valid ID");
+        p.new_game();
+        let mut prefs = p.get_config(ConfigKind::Prefs).expect("preferences").items;
+        for item in &mut prefs {
+            if let ConfigValue::Choices { selected, .. } = &mut item.value {
+                *selected = usize::from(is_3d);
+            }
+        }
+        p.set_config(ConfigKind::Prefs, &prefs).expect("accepted");
+    };
+    let mut scene = Scene::new_in(theme, "Towers", setup, scale);
+    for (at, button, keys) in [
+        ((1, 0), MouseButton::Left, "2"),
+        ((2, 0), MouseButton::Left, "1"),
+        ((3, 0), MouseButton::Left, "4"),
+        ((0, 1), MouseButton::Left, "4"),
+        ((1, 1), MouseButton::Left, "4"),
+        ((0, 3), MouseButton::Left, "1"),
+        ((2, 1), MouseButton::Right, "1"),
+        ((2, 1), MouseButton::Right, "2"),
+        ((2, 1), MouseButton::Right, "3"),
+        ((3, 1), MouseButton::Right, "2"),
+        ((0, 2), MouseButton::Right, "1"),
+        ((0, 2), MouseButton::Right, "2"),
+        ((0, 2), MouseButton::Right, "3"),
+        ((0, 2), MouseButton::Right, "4"),
+        // A number to the left, and one below.
+        ((-1, 2), MouseButton::Left, ""),
+        ((2, 4), MouseButton::Left, ""),
+    ] {
+        towers_click(&mut scene, at, button);
+        for key in keys.chars() {
+            scene.press(0, 0, Button::key(key));
+        }
+    }
+    scene
+}
+
+/// Clicks low in a square, where no other tower reaches.
+fn towers_click(scene: &mut Scene, (x, y): (i32, i32), button: MouseButton) {
+    let ts = scene.puzzle.tilesize();
+    let border = ts * 9 / 8;
+    let button = Button::mouse(button, MouseAction::Press);
+    scene.press(
+        border + ts * x + ts / 2,
+        border + ts * y + ts * 5 / 8,
+        button,
+    );
+}
+
+#[test]
+fn towers() {
+    let mut scene = Scene::id("Towers", "5de#1");
+    check("towers-start", &scene.canvas);
+    scene.puzzle.solve().expect("always solvable");
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("towers-solved", &scene.canvas);
+    check("towers-icon", &Scene::icon("Towers", 1.0).canvas);
+}
+
+/// Squares selected for a height and for pencil marks, as towers and as digits.
+#[test]
+fn towers_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 2.0)] {
+            for (kind, is_3d) in [("3d", true), ("2d", false)] {
+                let name = |look: &str| format!("towers-{size}{kind}-{look}-{theme}");
+                let mut scene = towers_played(theme, scale, is_3d);
+                towers_click(&mut scene, (1, 1), MouseButton::Left);
+                check(&name("looks"), &scene.canvas);
+                towers_click(&mut scene, (0, 2), MouseButton::Right);
+                check(&name("pencil"), &scene.canvas);
+            }
+        }
+    }
+}
+
+/// A frame of the flash.
+#[test]
+fn towers_flash() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            // Only the first height isn't given.
+            p.game_id("3:///////////,a2_3_2_3_1_3_1_2")
+                .expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Towers", setup, 1.0);
+        towers_click(&mut scene, (0, 0), MouseButton::Left);
+        scene.puzzle.process_key(0, 0, Button::key('1'));
+        assert_eq!(scene.puzzle.status(), GameStatus::Won);
+        // The first of three parts of 0.4 seconds.
+        scene.puzzle.timer(0.05);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("towers-flash-{theme}"), &scene.canvas);
+    }
+}
+
 /// From A at the bottom left through a loose given curve to B at the bottom right.
 const TRACKS: &str = "7x5:g3t5eC,3,5,3,2,5,4,S3,5,7,6,2,S5";
 
@@ -2817,6 +2923,7 @@ fn themes() {
             "Sixteen",
             "Slant",
             "Tents",
+            "Towers",
             "Train Tracks",
             "Twiddle",
             "Undead",

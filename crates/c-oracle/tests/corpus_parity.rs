@@ -197,6 +197,11 @@ fn tents_corpus_is_cs() {
 }
 
 #[test]
+fn towers_corpus_is_cs() {
+    check("towers", CGame::towers());
+}
+
+#[test]
 fn tracks_corpus_is_cs() {
     check("tracks", CGame::tracks());
 }
