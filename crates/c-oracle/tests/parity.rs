@@ -28,6 +28,7 @@ mod guess_parity;
 mod inertia_parity;
 mod latin_parity;
 mod laydomino_parity;
+mod lightup_parity;
 mod magnets_parity;
 mod map_parity;
 mod matching_parity;

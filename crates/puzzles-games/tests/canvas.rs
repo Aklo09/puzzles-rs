@@ -23,6 +23,7 @@
     feature = "galaxies",
     feature = "guess",
     feature = "inertia",
+    feature = "lightup",
     feature = "magnets",
     feature = "map",
     feature = "mosaic",
@@ -943,6 +944,95 @@ fn inertia_looks() {
         scene.puzzle.timer(0.25);
         scene.puzzle.redraw(&mut scene.canvas);
         check(&format!("inertia-won-{theme}"), &scene.canvas);
+    }
+}
+
+/// Numbers that can be right, wrong or missing.
+const LIGHTUP: &str = "6x5:c1c2h0cBd3d";
+
+/// Lights, two of them in line; marks on lit and on dark squares; and numbers
+/// with too many lights or no room for enough.
+fn lightup_played(theme: &str, scale: f64) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id(LIGHTUP).expect("a valid ID");
+        p.new_game();
+    };
+    let mut scene = Scene::new_in(theme, "Light Up", setup, scale);
+    for (at, button) in [
+        ((2, 0), MouseButton::Left),
+        ((5, 0), MouseButton::Left),
+        ((5, 3), MouseButton::Left),
+        ((4, 1), MouseButton::Left),
+        ((1, 0), MouseButton::Right),
+        ((0, 2), MouseButton::Right),
+        ((0, 4), MouseButton::Right),
+    ] {
+        lightup_click(&mut scene, at, button);
+    }
+    scene
+}
+
+fn lightup_click(scene: &mut Scene, (x, y): (i32, i32), button: MouseButton) {
+    let ts = scene.puzzle.tilesize();
+    let button = Button::mouse(button, MouseAction::Press);
+    scene.press(ts * (x + 1), ts * (y + 1), button);
+}
+
+#[test]
+fn lightup() {
+    let mut scene = Scene::id("Light Up", "7x7b20s4d1#1");
+    check("lightup-start", &scene.canvas);
+    scene.puzzle.solve().expect("always solvable");
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("lightup-solved", &scene.canvas);
+    check("lightup-icon", &Scene::icon("Light Up", 1.0).canvas);
+}
+
+/// Squares of every kind, with the cursor on a lit, a dark and a black one and on
+/// a light.
+#[test]
+fn lightup_looks() {
+    use CursorKey::{Down, Left, Right};
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 3.0)] {
+            let name = |look: &str| format!("lightup-{size}{look}-{theme}");
+            let mut scene = lightup_played(theme, scale);
+            check(&name("looks"), &scene.canvas);
+            // From the top left corner.
+            let mut cursor = |keys: &[CursorKey], on: &str| {
+                for &key in keys {
+                    scene.press(0, 0, Button::cursor(key));
+                }
+                check(&name(&format!("cursor-{on}")), &scene.canvas);
+            };
+            cursor(&[Right, Left], "lit");
+            cursor(&[Right, Right], "light");
+            cursor(&[Down, Down, Right], "dark");
+            cursor(&[Right], "black");
+        }
+    }
+}
+
+/// A frame of the flash.
+#[test]
+fn lightup_flash() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("3x3:a2c1c").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Light Up", setup, 1.0);
+        for at in [(0, 0), (2, 0), (1, 2)] {
+            let ts = scene.puzzle.tilesize();
+            let button = Button::mouse(MouseButton::Left, MouseAction::Press);
+            let (x, y) = (ts * (at.0 + 1), ts * (at.1 + 1));
+            scene.puzzle.process_key(x, y, button);
+        }
+        assert_eq!(scene.puzzle.status(), GameStatus::Won);
+        // Lit squares are grey for the first third of 0.3 seconds.
+        scene.puzzle.timer(0.05);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("lightup-flash-{theme}"), &scene.canvas);
     }
 }
 
@@ -2275,6 +2365,7 @@ fn themes() {
             "Galaxies",
             "Guess",
             "Inertia",
+            "Light Up",
             "Magnets",
             "Map",
             "Mosaic",

@@ -202,6 +202,12 @@ fn inertia() {
     check::<puzzles_games::inertia::Inertia>();
 }
 
+#[cfg(feature = "lightup")]
+#[test]
+fn lightup() {
+    check::<puzzles_games::lightup::LightUp>();
+}
+
 #[cfg(feature = "magnets")]
 #[test]
 fn magnets() {

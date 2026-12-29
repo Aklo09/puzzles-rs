@@ -139,6 +139,9 @@ pub struct Pair<G: Game> {
     /// Whether to compare a button's label: always, unless a test narrows
     /// it because C crashes on some.
     pub labels: fn(&G::Ui, Button) -> bool,
+    /// Whether the port redraws when a key makes the cursor visible, where C
+    /// says that nothing happened. Set by a test whose game does.
+    pub shows_cursor: bool,
     /// Whether to compare the text format.
     text: bool,
 }
@@ -210,6 +213,7 @@ impl<G: Game> Pair<G> {
             c: CSession::new(game, &encoded, desc, tilesize),
             animates: |_| true,
             labels: |_, _| true,
+            shows_cursor: false,
             text,
         };
         prop_assert_eq!(
@@ -243,6 +247,7 @@ impl<G: Game> Pair<G> {
                 button
             );
         }
+        let was_hidden = self.c.cursor().is_none();
         let r = G::interpret_move(
             &self.rust.cur,
             &mut self.rust.ui,
@@ -251,7 +256,11 @@ impl<G: Game> Pair<G> {
             y,
             button,
         );
-        let c = self.c.interpret(x, y, raw);
+        let mut c = self.c.interpret(x, y, raw);
+        if self.shows_cursor && was_hidden && self.c.cursor().is_some() {
+            prop_assert!(matches!(c, CMoveResult::NoEffect | CMoveResult::UiUpdate));
+            c = CMoveResult::UiUpdate;
+        }
         let r_text = match &r {
             MoveResult::Unused => CMoveResult::Unused,
             MoveResult::NoEffect => CMoveResult::NoEffect,

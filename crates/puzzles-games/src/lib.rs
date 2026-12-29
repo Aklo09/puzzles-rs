@@ -30,6 +30,8 @@ pub mod galaxies;
 pub mod guess;
 #[cfg(feature = "inertia")]
 pub mod inertia;
+#[cfg(feature = "lightup")]
+pub mod lightup;
 #[cfg(feature = "magnets")]
 pub mod magnets;
 #[cfg(feature = "map")]
@@ -170,6 +172,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<inertia::Inertia>(
         "Gem-collecting puzzle",
         "Collect all the gems without running into any of the mines.",
+    ),
+    #[cfg(feature = "lightup")]
+    GameInfo::of::<lightup::LightUp>(
+        "Light-bulb placing puzzle",
+        "Place bulbs to light up all the squares.",
     ),
     #[cfg(feature = "magnets")]
     GameInfo::of::<magnets::Magnets>(

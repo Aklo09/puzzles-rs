@@ -124,6 +124,12 @@ fn inertia() {
     insta::assert_snapshot!("inertia", corpus::<puzzles_games::inertia::Inertia>());
 }
 
+#[cfg(feature = "lightup")]
+#[test]
+fn lightup() {
+    insta::assert_snapshot!("lightup", corpus::<puzzles_games::lightup::LightUp>());
+}
+
 #[cfg(feature = "magnets")]
 #[test]
 fn magnets() {
