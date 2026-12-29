@@ -193,6 +193,17 @@ box_outline = "#18181b"
 [game.palisade]
 undecided = "#e8cf5a"
 
+# Pattern: squares without a colour are halfway between white and black ones. The
+# cursor and the numbers of its lines are blue, as red ones are wrong.
+[game.pattern]
+empty = "#ffffff"
+unknown = "#b0b0ba"
+grid = "#66666f"
+cursor = "#1d4ed8"
+empty_cursor = "#2563eb"
+full_cursor = "#60a5fa"
+cursor_guide = "#2563eb"
+
 # Pegs: softer blue pegs than Classic's. The cursor lightens a peg and
 # darkens a hole, which `highlight` would hide against the background.
 [game.pegs]

@@ -470,6 +470,28 @@ region of any colour, also on a red one.
 | `clue` | role `clue` |
 | `cursor` | role `cursor` |
 
+### Pattern
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `empty` | its own, under `[game.pattern]` |
+| `full` | role `filled` |
+| `text` | role `clue` |
+| `unknown` | its own, under `[game.pattern]` |
+| `grid` | its own, under `[game.pattern]` |
+| `cursor` | its own, under `[game.pattern]` |
+| `error` | role `error` |
+| `cursor_guide` | its own, under `[game.pattern]` |
+| `empty_cursor` | its own, under `[game.pattern]` |
+| `full_cursor` | its own, under `[game.pattern]` |
+
+White squares are `empty`, black ones `full`, and those without a colour yet
+`unknown`; each has its own colour for the keyboard cursor, in the order
+`empty_cursor`, `full_cursor` and `cursor`. Numbers are in `text`, in `error` when
+the runs in their line don't match, and in `cursor_guide` in the cursor's column
+and row.
+
 ### Pegs
 
 | Colour | Default |

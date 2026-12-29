@@ -152,6 +152,11 @@ fn palisade_corpus_is_cs() {
 }
 
 #[test]
+fn pattern_corpus_is_cs() {
+    check("pattern", CGame::pattern());
+}
+
+#[test]
 fn pegs_corpus_is_cs() {
     check("pegs", CGame::pegs());
 }
