@@ -231,9 +231,10 @@ proptest! {
             3 if at < desc.len() => desc.replace_range(at..=at, text),
             _ => {}
         }
-        // Longer numbers don't fit into C's `int`.
-        let is_long = |run: &str| run.bytes().filter(u8::is_ascii_digit).count() > 10;
-        prop_assume!(!desc.split(['.', '/', ',']).any(is_long));
+        // What C's `atoi` does with numbers that don't fit into an `int` depends on
+        // the platform.
+        let fits = |number: &str| number.is_empty() || number.parse::<i32>().is_ok();
+        prop_assume!(desc.split(|c: char| !c.is_ascii_digit()).all(fits));
         let rust = Pattern::validate_desc(&p, &desc).map_err(|e| e.message().to_owned());
         let valid = rust.is_ok();
         prop_assert_eq!(rust, CGame::pattern().validate_desc(&encode(p), &desc), "{}", desc);
