@@ -64,6 +64,8 @@ pub mod sixteen;
 pub mod slant;
 #[cfg(feature = "tents")]
 pub mod tents;
+#[cfg(feature = "tracks")]
+pub mod tracks;
 #[cfg(feature = "twiddle")]
 pub mod twiddle;
 #[cfg(feature = "unruly")]
@@ -245,6 +247,11 @@ pub const GAMES: &[GameInfo] = &[
     ),
     #[cfg(feature = "tents")]
     GameInfo::of::<tents::Tents>("Tent-placing puzzle", "Place a tent next to each tree."),
+    #[cfg(feature = "tracks")]
+    GameInfo::of::<tracks::Tracks>(
+        "Path-finding railway track puzzle",
+        "Fill in the railway track according to the clues.",
+    ),
     #[cfg(feature = "twiddle")]
     GameInfo::of::<twiddle::Twiddle>(
         "Rotational sliding block puzzle",

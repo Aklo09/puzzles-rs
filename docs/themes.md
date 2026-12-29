@@ -683,6 +683,33 @@ exclamation mark in `error_mark` and a line around them in `error_outline`.
 Numbers are in `clue`, or in `error_clue` when wrong. The keyboard cursor is
 `grass_cursor` on `grass` and `cursor` elsewhere.
 
+### Train Tracks
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `track_background` | its own, under `[game.traintracks]` |
+| `grid` | role `grid` |
+| `clue` | role `clue` |
+| `cursor` | role `cursor` |
+| `track` | its own, under `[game.traintracks]` |
+| `track_clue` | its own, under `[game.traintracks]` |
+| `sleeper` | its own, under `[game.traintracks]` |
+| `drag_on` | its own, under `[game.traintracks]` |
+| `drag_off` | its own, under `[game.traintracks]` |
+| `error` | role `error` |
+| `flash` | its own, under `[game.traintracks]` |
+| `error_background` | its own, under `[game.traintracks]` |
+| `mark` | its own, under `[game.traintracks]` |
+| `drag_on_mark` | its own, under `[game.traintracks]` |
+| `drag_off_mark` | its own, under `[game.traintracks]` |
+
+Squares with a track are `track_background`. Rails are `track`, or `track_clue`
+where they are given, and `error` or `flash` instead when they are wrong or the
+puzzle is solved; `sleeper` is between them. Wrong numbers are `error` on
+`error_background`. Crosses are `mark`. What a drag would add is `drag_on`, or
+`drag_on_mark` for crosses, and what it would clear `drag_off` or `drag_off_mark`.
+
 ### Twiddle
 
 | Colour | Default |

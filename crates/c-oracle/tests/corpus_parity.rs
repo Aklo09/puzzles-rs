@@ -192,6 +192,11 @@ fn tents_corpus_is_cs() {
 }
 
 #[test]
+fn tracks_corpus_is_cs() {
+    check("tracks", CGame::tracks());
+}
+
+#[test]
 fn twiddle_corpus_is_cs() {
     check("twiddle", CGame::twiddle());
 }

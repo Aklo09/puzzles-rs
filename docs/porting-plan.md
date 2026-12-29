@@ -2192,6 +2192,42 @@ at the top.
       letter that puts a tree after the last square. C accepts it, and then an
       assertion fails. The port starts the game.
     - A solved game stays solved when its tents are taken away, as in C.
+  - Tracks (`tracks`): matches C for presets, parameter strings, the Custom
+    dialog through both mid-ends, descriptions (presets over 15 seeds, 4 from
+    15 × 10 up; random sizes up to 12 × 12), mutated descriptions, the solver on
+    generated puzzles, some with a number or a given square changed, and on
+    arbitrary ones, random play scripts (clicks and drags, the cursor keys, parts
+    of the solution, raw moves and junk), winning by clicks and by keys, its
+    corpus, palette parity and upstream's `tracks.sav` through `fuzzpuzz`. A
+    script, not in the repo, found the solver's log equal to `trackssolver -v` on
+    300 puzzles at each of the three difficulties. Canvas snapshots in Classic,
+    Light and Dark at 33 and 132 pixels a tile, with given, laid and wrong tracks,
+    crosses, wrong numbers and the cursor on a square, an edge and a track; the
+    four kinds of drag and the flash at 33.
+    Palette: C's thirteen colours, plus three (decided 2026-12-29). C draws
+    crosses in the colour of the player's rails, and those that a drag changes in
+    the colours of the squares that one changes. Here they have `mark`,
+    `drag_on_mark` and `drag_off_mark`. A lint test checks the contrast in Light
+    and Dark.
+    Graphics (decided 2026-12-29): at every size, the cursor's outline is drawn
+    above the track, which covers most of it in C. Above 48 pixels a tile it is a
+    32nd of the tile wide. The draw traces are compared with the outline put back
+    below.
+    Played in the desktop app on macOS (real window, computer use; drags with the
+    right button weren't tried there); Windows is still to do.
+
+    Notes, found on the way:
+    - Its name is Train Tracks, as in C, so themes have it under
+      `[game.traintracks]`.
+    - A typed-in puzzle can give a track that leaves the grid elsewhere than at A
+      and B. If the numbers fit, this wins, and then C follows the track for its
+      flash without end. The port stops.
+    - A raw move after `S` can lay such a track too. C's Solve then fails an
+      assertion; the port solves what it can.
+    - A drag that changes nothing still makes a move that undo takes back, as in
+      C.
+    - Letting go of a button before any press in the grid makes C use a click
+      position that was never set. In the port it does nothing.
 
 Differential tests (Rust vs C) live in `crates/c-oracle/tests/*_parity.rs`,
 as modules of one test program, `tests/parity.rs`;

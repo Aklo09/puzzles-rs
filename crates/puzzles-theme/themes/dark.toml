@@ -283,6 +283,21 @@ error_outline = "#09090b"
 cursor = "#60a5fa"
 grass_cursor = "#ffffff"
 
+# Tracks: the player's rails are darker than the given ones, on squares that are
+# lighter than the others. What a drag changes is blue.
+[game.traintracks]
+track_background = "#34343a"
+track = "#a1a1aa"
+track_clue = "#fafafa"
+sleeper = "#a16207"
+drag_on = "#1e40af"
+drag_off = "#1e293b"
+flash = "#fde047"
+error_background = "#09090b"
+mark = "#a1a1aa"
+drag_on_mark = "#93c5fd"
+drag_off_mark = "#3b82f6"
+
 # Twiddle: as in Light. Mirroring would swap the two edge shades.
 [game.twiddle]
 highlight_gentle = "#242428"

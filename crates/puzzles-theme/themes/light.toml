@@ -261,6 +261,21 @@ error_outline = "#18181b"
 cursor = "#2563eb"
 grass_cursor = "#1d4ed8"
 
+# Tracks: the player's rails are lighter than the given ones, on squares that are
+# darker than the others. What a drag changes is blue.
+[game.traintracks]
+track_background = "#d9d9de"
+track = "#66666f"
+track_clue = "#18181b"
+sleeper = "#a16207"
+drag_on = "#60a5fa"
+drag_off = "#dbeafe"
+flash = "#ffffff"
+error_background = "#ffffff"
+mark = "#5b5b64"
+drag_on_mark = "#1d4ed8"
+drag_off_mark = "#93c5fd"
+
 # Twiddle: the triangle that shows which way up a tile is, clearer than
 # the shades its edges take while a block turns, which lie halfway from
 # the background to `highlight` and to `lowlight`.
