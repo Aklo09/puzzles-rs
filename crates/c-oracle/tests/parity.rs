@@ -55,6 +55,7 @@ mod todo_queue_parity;
 mod towers_parity;
 mod tracks_parity;
 mod twiddle_parity;
+mod undead_parity;
 mod unruly_parity;
 
 /// A test file without a `mod` line above would be left out silently.

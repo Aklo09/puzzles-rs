@@ -549,6 +549,45 @@ fn lightup_shows_on_every_square() {
     }
 }
 
+/// Undead's monsters, numbers and letters are on plain and on selected squares,
+/// and its monsters have outlines and hair.
+#[test]
+fn undead_shows_on_every_square() {
+    let themes = ThemeSet::builtin();
+    let entry = |name, spec| PaletteEntry { name, spec };
+    let own = |key| entry(key, ColourSpec::Specific(key));
+    let palette = [
+        entry("background", ColourSpec::Role(Role::Background)),
+        own("highlight"),
+        entry("text", ColourSpec::Role(Role::Clue)),
+        own("done"),
+        own("ghost"),
+        own("zombie"),
+        own("vampire"),
+        own("outline"),
+        own("eye"),
+        own("hair"),
+    ];
+    for name in themes.names().into_iter().filter(|n| n != "Classic") {
+        let c = themes.resolve(&name, "undead", &palette).expect("defined");
+        for (entry, on, least) in [
+            (1, &[0][..], 1.3),
+            (2, &[0, 1], 7.0),
+            (3, &[0], 4.3),
+            (3, &[2], 2.5),
+            (7, &[4, 5, 6, 8], 7.0),
+            (9, &[0, 6], 2.7),
+        ] {
+            for &i in on {
+                let ratio = contrast(c[entry], c[i]);
+                let (entry, on) = (palette[entry].name, palette[i].name);
+                println!("{name}: {entry} on {on}: {ratio:.2}");
+                assert!(ratio >= least, "{name}: {entry} on {on}: {ratio:.2}");
+            }
+        }
+    }
+}
+
 /// Towers' digits are on plain and on selected towers, and the sides of towers
 /// differ from their tops and from each other.
 #[test]

@@ -302,3 +302,14 @@ drag_off_mark = "#93c5fd"
 highlight_gentle = "#f8f8f9"
 lowlight_gentle = "#e4e4e7"
 orientation = "#c4c4cc"
+
+# Undead: softer than Classic's monsters, with white eyes.
+[game.undead]
+highlight = "#c7d7f5"
+ghost = "#a8e4ec"
+zombie = "#a3dc9c"
+vampire = "#f6d5c9"
+done = "#71717a"
+outline = "#18181b"
+eye = "#ffffff"
+hair = "#27272a"

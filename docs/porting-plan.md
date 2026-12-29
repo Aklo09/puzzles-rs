@@ -49,6 +49,7 @@ summarises them all.
 | — | Graphics fixes per game | **Decided** 2026-12-25 | A port may improve C's graphics, as D1 level 2 allows, but only after its drawing matches C. The play test looks for what C draws badly on today's screens, such as lines that stay one pixel wide in a large window. The port proposes each fix with before and after pictures, and the user decides per game (recipe step 8 in §7). Where possible a fix changes nothing at the game's normal tile size, so the draw-trace tests keep running there; canvas snapshots cover the sizes that differ. Moves, clicks and the picture's size stay C's. Only clear problems are fixed this way; larger redesigns wait until every game is ported. Rejected: one graphics pass after all the ports (more even, but games look rough until then and each has to be revisited). Done for Netslide (lines, wires and barriers), Cube (the grid's lines and the solid's edges) Inertia (the grid's lines, stop circles and outlines), Range (the grid's lines and the outlines of errors), Filling (the grid's lines and the cursor's outline), Signpost (the grid's lines and the cursor's corners), Palisade (the cursor's lines) and Map (the borders and the outlines of the cursor and of errors), which get wider with the tile by the formula of C's Net; and for Net itself (wires and box outlines, amended 2026-12-26: above 48 pixels a tile they are wider than C's, at about an eighth of the tile) and Slant (above 48 pixels a tile, wider grid lines and circles, and lines a 13th of the tile wide; at every size, the ends of faded lines are faded too), Bridges (the crosses, a 24th of the tile wide above 48 pixels), Dominosa (above 48 pixels a tile, wider lines between squares and cursor corners), Tents (at every size, no grid lines across the warnings; above 48 pixels a tile, wider grid lines, and outlines of the cursor and of warnings a 32nd of the tile wide), Magnets (at every size, crosses as thick as the signs), Rectangles (from 32 pixels a tile, lines about an eighth of the tile wide; above 48, wider grid lines), Galaxies (at every size, arrows and the cursor's outline as wide as the player's lines; above 48 pixels a tile, wider grid lines and dot outlines), Light Up (above 48 pixels a tile, wider grid lines, and wider outlines of lights and of the cursor), Pattern (above 48 pixels a tile, wider grid lines and cursor outline), Tracks (at every size, the cursor's outline above the track; above 48 pixels a tile, a wider one), Undead (above 64 pixels a tile, wider grid lines and outlines of monsters), Untangle (above 64 pixels a tile, points, numbers and lines grow with the tile, and so does how close a click has to be) and Towers (above 48 pixels a tile, wider lines) |
 | — | Random seed for a game's UI | **Decided** 2026-12-26 | C's Net asks the front end for a random seed in `new_ui`, for its J key. Here the mid-end passes the seed it was made with to `Game::seed_ui`, which does nothing by default, after each `new_ui` of a new or loaded game. So a mid-end with a known seed always jumbles alike, which tests need, and games still never read the clock. The first jumble of every game in a session uses the same random numbers, which is accepted |
 | — | Dark contrast and line widths | **Decided** 2026-12-28 | In every port, the Dark theme gives text, lines and symbols good contrast with each background they are drawn on, and where a line's width is open to choice, the thicker one is preferred. The contrast ratios in `crates/puzzles-theme/tests/lint.rs` (4.5 for text, 3 for the grid and errors) are the minimum. Classic keeps C's colours, and line widths still follow "Graphics fixes per game" (recipe steps 5 and 8 in §7) |
+| — | Ties in Undead's sort | **Decided** 2026-12-29 | C's Undead sorts the maze's paths with the system's `qsort`, which leaves ties in another order on each system, so a seed gives different puzzles there. The port keeps ties in their order, as glibc does: a seed gives one puzzle on every system, the one of C on Linux. Seeds from C on macOS or Windows can give another puzzle; full game IDs and save files aren't affected. The oracle builds C with such a sort. Rejected: copying the sort of macOS (as uniform, but it ties the port to one vendor's code) |
 
 ---
 
@@ -2292,6 +2293,40 @@ at the top.
       C.
     - Letting go of a button before any press in the grid makes C use a click
       position that was never set. In the port it does nothing.
+  - Undead (`undead`): matches C for presets, parameter strings, the Custom
+    dialog and the preferences through both mid-ends, descriptions (presets over
+    40 seeds, 10 at 7 × 7; random sizes up to 6 × 6), mutated descriptions, the
+    solver on generated puzzles, some with a number changed, and on arbitrary
+    ones, some with monsters in them, random play scripts (clicks on squares,
+    monsters and numbers, all keys, parts of the solution, raw moves and junk),
+    winning by typing, by clicks and by the cursor keys, its corpus, palette
+    parity and upstream's `undead.sav` through `fuzzpuzz`. Canvas snapshots in
+    Classic, Light and Dark at 64 and 128 pixels a tile, with all monsters, pencil
+    marks, wrong numbers and numbers marked as done, both kinds of selected
+    square, and at 64 the letters and the flash.
+    Sorting (decided 2026-12-29): C sorts the paths of sight by how many monsters are on
+    them, with the system's `qsort`. It leaves ties in another order on macOS and
+    Windows than with glibc, so the same seed gives different puzzles in C too.
+    The port keeps ties in their order, as glibc does, and
+    `c-oracle/csrc/undead_stable.c` builds C with such a sort for the tests. Game
+    IDs with a description are the same everywhere.
+    Palette: C's ten colours, plus three (decided 2026-12-29). C draws the outlines of
+    monsters and the hair of vampires in the colour of numbers, and eyes and teeth
+    in that of the background, so in Dark monsters had light outlines and dark
+    eyes. Here they have `outline`, `hair` and `eye`. A lint test checks the
+    contrast in Light and Dark.
+    Graphics (decided 2026-12-29): above 64 pixels a tile, the grid's lines get wider, a 64th
+    of the tile, and the outlines of monsters a 32nd of the monster.
+    Played in the desktop app on macOS (real window, computer use); Windows is
+    still to do.
+
+    Notes, found on the way:
+    - Solve and the generator try all monsters of a path, and Solve at the end
+      those of the whole maze. In a typed-in puzzle with few mirrors that takes for
+      ever, in C as in the port.
+    - A puzzle filled in by Solve isn't marked as solved, as in C, but the next
+      move that leaves it right does that.
+    - C draws a square again when it turns wrong, though nothing shows there.
 
 Differential tests (Rust vs C) live in `crates/c-oracle/tests/*_parity.rs`,
 as modules of one test program, `tests/parity.rs`;

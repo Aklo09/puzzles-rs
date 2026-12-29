@@ -238,6 +238,12 @@ fn twiddle() {
     insta::assert_snapshot!("twiddle", corpus::<puzzles_games::twiddle::Twiddle>());
 }
 
+#[cfg(feature = "undead")]
+#[test]
+fn undead() {
+    insta::assert_snapshot!("undead", corpus::<puzzles_games::undead::Undead>());
+}
+
 #[cfg(feature = "unruly")]
 #[test]
 fn unruly() {
