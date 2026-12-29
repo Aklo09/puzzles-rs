@@ -44,6 +44,10 @@ mod oracle {
         "sixteen", "slant", "tents", "tracks", "twiddle", "unruly",
     ];
 
+    /// Undead, as above, but compiled through a file here that includes it (see
+    /// there).
+    const UNDEAD: &str = "csrc/undead_stable.c";
+
     pub fn build() {
         println!("cargo::rerun-if-env-changed=PUZZLES_C_SRC");
         let c_dir = c_source_dir();
@@ -53,19 +57,20 @@ mod oracle {
             PathBuf::from("csrc/recorder.c"),
             PathBuf::from("csrc/game_harness.c"),
             PathBuf::from("csrc/midend_harness.c"),
+            PathBuf::from(UNDEAD),
         ];
         for shim in &shims {
             println!("cargo::rerun-if-changed={}", shim.display());
         }
-        println!(
-            "cargo::rerun-if-changed={}",
-            c_dir.join("puzzles.h").display()
-        );
+        for included in ["puzzles.h", "undead.c"] {
+            println!("cargo::rerun-if-changed={}", c_dir.join(included).display());
+        }
 
         // With COMBINED, puzzles.h declares every game from the list in
         // generated-games.h, which C's CMake build writes; write ours.
         let out_dir = PathBuf::from(env::var_os("OUT_DIR").expect("cargo sets OUT_DIR"));
-        let games_h: String = C_GAMES.iter().flat_map(|g| ["GAME(", g, ")\n"]).collect();
+        let games = C_GAMES.iter().copied().chain(["undead"]);
+        let games_h: String = games.flat_map(|g| ["GAME(", g, ")\n"]).collect();
         fs::write(out_dir.join("generated-games.h"), games_h).expect("write generated-games.h");
 
         let mut build = cc::Build::new();

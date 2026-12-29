@@ -70,6 +70,8 @@ pub mod tents;
 pub mod tracks;
 #[cfg(feature = "twiddle")]
 pub mod twiddle;
+#[cfg(feature = "undead")]
+pub mod undead;
 #[cfg(feature = "unruly")]
 pub mod unruly;
 
@@ -263,6 +265,12 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<twiddle::Twiddle>(
         "Rotational sliding block puzzle",
         "Rotate the tiles around themselves to arrange them into order.",
+    ),
+    #[cfg(feature = "undead")]
+    GameInfo::of::<undead::Undead>(
+        "Monster-placing puzzle",
+        "Place ghosts, vampires and zombies so that the right \
+         numbers of them can be seen in mirrors.",
     ),
     #[cfg(feature = "unruly")]
     GameInfo::of::<unruly::Unruly>(

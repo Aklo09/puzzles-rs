@@ -5,7 +5,7 @@
 //!   redraw, save): the same bytes or the same error, for upstream's
 //!   saves (`blackbox.sav`, `bridges.sav`, `cube.sav`, `dominosa.sav`, `fifteen.sav`, `filling.sav`, `flip.sav`, `flood.sav`,
 //!   `galaxies.sav`, `guess.sav`, `inertia.sav`, `lightup.sav`, `magnets.sav`, `map.sav`, `mosaic.sav`, `net.sav`, `netslide.sav`, `palisade.sav`, `pattern.sav`, `pegs.sav`, `range.sav`, `rect.sav`, `samegame.sav`, `signpost.sav`, `sixteen.sav`, `slant.sav`, `tents.sav`, `tracks.sav`, `twiddle.sav`,
-//!   `unruly.sav`), files saved by C after random play, and damaged copies.
+//!   `undead.sav`, `unruly.sav`), files saved by C after random play, and damaged copies.
 //! * `generate` against C's mid-end generating from the same seed IDs,
 //!   non-interactively as C's batch mode does.
 
@@ -46,6 +46,7 @@ fn c_fuzzpuzz(data: &[u8]) -> Result<Vec<u8>, String> {
         "Tents" => CGame::tents(),
         "Train Tracks" => CGame::tracks(),
         "Twiddle" => CGame::twiddle(),
+        "Undead" => CGame::undead(),
         "Unruly" => CGame::unruly(),
         _ => return Err("Game not recognised".into()),
     };
@@ -62,11 +63,12 @@ fn rust(data: &[u8]) -> Result<Vec<u8>, String> {
 
 /// Upstream's save files (its icon sources) for the ported games: the
 /// same output as `fuzzpuzz`, which is the file itself (line ends aside)
-/// but for three from older versions of their games. C reads the parameters
+/// but for some from older versions of their games. C reads the parameters
 /// `8x8a0h1` in `mosaic.sav` as `8x8` and writes them so, and drops the
 /// `TIME` line there, since Mosaic has no timer now, and the `UI` line in
 /// `range.sav`, since Range saves nothing about its UI now. It writes the
-/// difficulty that `dominosa.sav` doesn't have.
+/// difficulty that `dominosa.sav` doesn't have, and drops the last digit of
+/// `4x4de2` in `undead.sav`.
 #[test]
 fn upstream_saves_round_trip_like_fuzzpuzz() {
     let dir =
@@ -101,6 +103,7 @@ fn upstream_saves_round_trip_like_fuzzpuzz() {
         "tents.sav",
         "tracks.sav",
         "twiddle.sav",
+        "undead.sav",
         "unruly.sav",
     ] {
         let data = std::fs::read(dir.join(name)).expect("an icon save file");
@@ -119,6 +122,9 @@ fn upstream_saves_round_trip_like_fuzzpuzz() {
         if name == "galaxies.sav" {
             // An old letter, which both read as Normal.
             lf = lf.replace(":5:7x7dh\n", ":5:7x7dn\n");
+        }
+        if name == "undead.sav" {
+            lf = lf.replace(":6:4x4de2\n", ":5:4x4de\n");
         }
         if name == "range.sav" {
             lf = lf.replace("UI      :1:0\n", "");

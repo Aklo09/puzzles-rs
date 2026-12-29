@@ -316,6 +316,12 @@ fn twiddle() {
     check::<puzzles_games::twiddle::Twiddle>();
 }
 
+#[cfg(feature = "undead")]
+#[test]
+fn undead() {
+    check::<puzzles_games::undead::Undead>();
+}
+
 #[cfg(feature = "unruly")]
 #[test]
 fn unruly() {
