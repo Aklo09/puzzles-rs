@@ -266,15 +266,15 @@ pub const GAMES: &[GameInfo] = &[
         "Rotational sliding block puzzle",
         "Rotate the tiles around themselves to arrange them into order.",
     ),
-    #[cfg(feature = "untangle")]
-    GameInfo::of::<untangle::Untangle>(
-        "Planar graph layout puzzle",
-        "Reposition the points so that the lines do not cross.",
-    ),
     #[cfg(feature = "unruly")]
     GameInfo::of::<unruly::Unruly>(
         "Black and white grid puzzle",
         "Fill in the black and white grid to avoid runs of three.",
+    ),
+    #[cfg(feature = "untangle")]
+    GameInfo::of::<untangle::Untangle>(
+        "Planar graph layout puzzle",
+        "Reposition the points so that the lines do not cross.",
     ),
 ];
 

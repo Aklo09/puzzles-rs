@@ -545,10 +545,10 @@ proptest! {
             let from_c = c.force_redraw();
             let from_c = from_c.replacen("rect 0 0 320 320 0\n", "rect 0 0 320 320 1\n", 1);
             prop_assert_eq!(frame.to_string(), from_c);
-            prop_assert_eq!(
-                r.cursor_location().map(|r| (r.x, r.y, r.w, r.h)),
-                c.cursor()
-            );
+            // A corner of (-1, -1) means no cursor to C's mid-end, though a point can
+            // be there.
+            let cursor = r.cursor_location().map(|r| (r.x, r.y, r.w, r.h));
+            prop_assert_eq!(cursor.filter(|&(x, y, ..)| (x, y) != (-1, -1)), c.cursor());
         }
         let mut save = Vec::new();
         r.serialise(&mut save).expect("written to memory");

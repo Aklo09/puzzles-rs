@@ -49,6 +49,7 @@ summarises them all.
 | — | Graphics fixes per game | **Decided** 2026-12-25 | A port may improve C's graphics, as D1 level 2 allows, but only after its drawing matches C. The play test looks for what C draws badly on today's screens, such as lines that stay one pixel wide in a large window. The port proposes each fix with before and after pictures, and the user decides per game (recipe step 8 in §7). Where possible a fix changes nothing at the game's normal tile size, so the draw-trace tests keep running there; canvas snapshots cover the sizes that differ. Moves, clicks and the picture's size stay C's. Only clear problems are fixed this way; larger redesigns wait until every game is ported. Rejected: one graphics pass after all the ports (more even, but games look rough until then and each has to be revisited). Done for Netslide (lines, wires and barriers), Cube (the grid's lines and the solid's edges) Inertia (the grid's lines, stop circles and outlines), Range (the grid's lines and the outlines of errors), Filling (the grid's lines and the cursor's outline), Signpost (the grid's lines and the cursor's corners), Palisade (the cursor's lines) and Map (the borders and the outlines of the cursor and of errors), which get wider with the tile by the formula of C's Net; and for Net itself (wires and box outlines, amended 2026-12-26: above 48 pixels a tile they are wider than C's, at about an eighth of the tile) and Slant (above 48 pixels a tile, wider grid lines and circles, and lines a 13th of the tile wide; at every size, the ends of faded lines are faded too), Bridges (the crosses, a 24th of the tile wide above 48 pixels), Dominosa (above 48 pixels a tile, wider lines between squares and cursor corners), Tents (at every size, no grid lines across the warnings; above 48 pixels a tile, wider grid lines, and outlines of the cursor and of warnings a 32nd of the tile wide), Magnets (at every size, crosses as thick as the signs), Rectangles (from 32 pixels a tile, lines about an eighth of the tile wide; above 48, wider grid lines), Galaxies (at every size, arrows and the cursor's outline as wide as the player's lines; above 48 pixels a tile, wider grid lines and dot outlines), Light Up (above 48 pixels a tile, wider grid lines, and wider outlines of lights and of the cursor), Pattern (above 48 pixels a tile, wider grid lines and cursor outline) and Tracks (at every size, the cursor's outline above the track; above 48 pixels a tile, a wider one) |
 | — | Random seed for a game's UI | **Decided** 2026-12-26 | C's Net asks the front end for a random seed in `new_ui`, for its J key. Here the mid-end passes the seed it was made with to `Game::seed_ui`, which does nothing by default, after each `new_ui` of a new or loaded game. So a mid-end with a known seed always jumbles alike, which tests need, and games still never read the clock. The first jumble of every game in a session uses the same random numbers, which is accepted |
 | — | Dark contrast and line widths | **Decided** 2026-12-28 | In every port, the Dark theme gives text, lines and symbols good contrast with each background they are drawn on, and where a line's width is open to choice, the thicker one is preferred. The contrast ratios in `crates/puzzles-theme/tests/lint.rs` (4.5 for text, 3 for the grid and errors) are the minimum. Classic keeps C's colours, and line widths still follow "Graphics fixes per game" (recipe steps 5 and 8 in §7) |
+| — | Untangle's circle | **Decided** 2026-12-29 | Untangle's points start in a circle made with the system's `sin` and `cos`, as in C. macOS rounds one cosine differently from Linux and Windows, so on some boards of 48 points and more, none of them presets, one point starts a 64th of a square lower there. The port matches C on each system. A test pins both circles. Rejected: the `libm` crate, which gives the circles of Linux and Windows everywhere, but not those of C on macOS |
 
 ---
 
@@ -829,7 +830,8 @@ toolkit change.
    proof that generation is cross-platform deterministic. (Checked:
    generators use only `f32` arithmetic and division, which IEEE 754
    makes identical everywhere. The one exception is Untangle, whose points
-   start in a circle made with `sin` and `cos`; a test pins that circle.)
+   start in a circle made with `sin` and `cos`. On macOS a few large boards
+   get another circle; see "Untangle's circle" in the decision log.)
 3. **Save-file round trip.** `icons/*.sav` (40 files) are loaded, replayed,
    redrawn (null and recording drawing) and re-serialised. The output must
    be byte-identical to C `fuzzpuzz`.
@@ -2275,9 +2277,10 @@ at the top.
     and as numbers, one of them moved or selected with the keyboard, and lines
     that cross; both backgrounds of the flash at 64.
     The circle that the points start in comes from the system's `sin` and `cos`,
-    as in C. A last digit that differs would move a point by a 64th of a square,
-    so a test pins the circles of 4 to 1,000 points, and CI runs it on each
-    system.
+    as in C (decided 2026-12-29). macOS rounds the cosine of 120° the other way
+    than Linux and Windows, which puts one point a 64th of a square lower with 48,
+    54, 81, 84 and some numbers of points from 210. A test pins the circles of 4
+    to 1,000 points for each system.
     Palette: C's eleven colours but the first, which it doesn't draw with, plus
     four (decided 2026-12-29). C shows points as numbers in
     the colours of the circles, where the white one that is moved is hard to see
