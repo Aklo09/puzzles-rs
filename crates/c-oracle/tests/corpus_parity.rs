@@ -222,6 +222,11 @@ fn untangle_corpus_is_cs() {
 }
 
 #[test]
+fn unequal_corpus_is_cs() {
+    check("unequal", CGame::unequal());
+}
+
+#[test]
 fn unruly_corpus_is_cs() {
     check("unruly", CGame::unruly());
 }

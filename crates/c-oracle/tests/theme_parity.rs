@@ -341,6 +341,15 @@ fn ported() -> Vec<Ported> {
                 CGame::untangle(),
             )
         },
+        Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 1],
+            // Unequal's bars have their own colour (also in unequal_parity.rs).
+            ..game(
+                puzzles_games::unequal::Unequal::NAME,
+                puzzles_games::unequal::Unequal::PALETTE,
+                CGame::unequal(),
+            )
+        },
         game(
             puzzles_games::unruly::Unruly::NAME,
             puzzles_games::unruly::Unruly::PALETTE,

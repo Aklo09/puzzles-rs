@@ -41,7 +41,8 @@ mod oracle {
         "blackbox", "bridges", "cube", "dominosa", "fifteen", "filling", "flip", "flood",
         "galaxies", "guess", "inertia", "lightup", "magnets", "map", "mosaic", "net", "netslide",
         "nullgame", "palisade", "pattern", "pegs", "range", "rect", "samegame", "signpost",
-        "sixteen", "slant", "tents", "towers", "tracks", "twiddle", "unruly", "untangle",
+        "sixteen", "slant", "tents", "towers", "tracks", "twiddle", "unequal", "unruly",
+        "untangle",
     ];
 
     /// Undead, as above, but compiled through a file here that includes it (see

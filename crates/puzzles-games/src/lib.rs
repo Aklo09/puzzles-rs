@@ -74,6 +74,8 @@ pub mod tracks;
 pub mod twiddle;
 #[cfg(feature = "undead")]
 pub mod undead;
+#[cfg(feature = "unequal")]
+pub mod unequal;
 #[cfg(feature = "unruly")]
 pub mod unruly;
 #[cfg(feature = "untangle")]
@@ -280,6 +282,11 @@ pub const GAMES: &[GameInfo] = &[
         "Monster-placing puzzle",
         "Place ghosts, vampires and zombies so that the right \
          numbers of them can be seen in mirrors.",
+    ),
+    #[cfg(feature = "unequal")]
+    GameInfo::of::<unequal::Unequal>(
+        "Latin square puzzle",
+        "Complete the latin square in accordance with the > signs.",
     ),
     #[cfg(feature = "unruly")]
     GameInfo::of::<unruly::Unruly>(

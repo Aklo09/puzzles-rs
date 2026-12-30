@@ -335,6 +335,12 @@ outline = "#09090b"
 eye = "#fafafa"
 hair = "#6f7590"
 
+# Unequal: bars stand out more than the outlines of squares.
+[game.unequal]
+highlight = "#2f4672"
+done = "#85858f"
+bar = "#dcdce0"
+
 # Untangle: light points and lines. The outlines of points are darker than the
 # background, so that they part them from the lines.
 [game.untangle]

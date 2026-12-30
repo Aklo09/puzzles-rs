@@ -56,6 +56,7 @@ mod towers_parity;
 mod tracks_parity;
 mod twiddle_parity;
 mod undead_parity;
+mod unequal_parity;
 mod unruly_parity;
 mod untangle_parity;
 
