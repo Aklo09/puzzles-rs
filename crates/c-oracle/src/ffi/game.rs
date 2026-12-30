@@ -57,6 +57,7 @@ unsafe extern "C" {
     static twiddle: GameC;
     static undead: GameC;
     static untangle: GameC;
+    static unequal: GameC;
     static unruly: GameC;
 
     fn oracle_game_colours(g: *const GameC, out: *mut f32, max: c_int) -> c_int;
@@ -398,6 +399,13 @@ impl CGame {
     pub fn untangle() -> Self {
         // SAFETY: a constant struct defined by untangle.c.
         Self(unsafe { &untangle })
+    }
+
+    /// `unequal.c`.
+    #[must_use]
+    pub fn unequal() -> Self {
+        // SAFETY: a constant struct defined by unequal.c.
+        Self(unsafe { &unequal })
     }
 
     /// `unruly.c`.

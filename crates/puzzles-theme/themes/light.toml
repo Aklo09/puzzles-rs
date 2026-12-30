@@ -314,6 +314,12 @@ outline = "#18181b"
 eye = "#ffffff"
 hair = "#27272a"
 
+# Unequal: bars stand out more than the outlines of squares.
+[game.unequal]
+highlight = "#c7d7f5"
+done = "#71717a"
+bar = "#27272a"
+
 # Untangle: points that move are white with a dark outline, but dark as numbers.
 # Those joined to them are orange, as red is for lines that cross.
 [game.untangle]

@@ -250,6 +250,12 @@ fn untangle() {
     insta::assert_snapshot!("untangle", corpus::<puzzles_games::untangle::Untangle>());
 }
 
+#[cfg(feature = "unequal")]
+#[test]
+fn unequal() {
+    insta::assert_snapshot!("unequal", corpus::<puzzles_games::unequal::Unequal>());
+}
+
 #[cfg(feature = "unruly")]
 #[test]
 fn unruly() {

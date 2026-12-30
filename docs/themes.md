@@ -793,6 +793,27 @@ as are those of monsters that are all in the maze. The selected square is filled
 with `highlight`, or its corner for pencil marks. When the puzzle is solved,
 outlines, hair and `text` flash in `flash`.
 
+### Unequal
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `grid` | role `grid` |
+| `clue` | role `clue` |
+| `user` | role `user_entry` |
+| `error` | role `error` |
+| `pencil` | role `pencil` |
+| `highlight` | its own, under `[game.unequal]` |
+| `done` | its own, under `[game.unequal]` |
+| `bar` | its own, under `[game.unequal]` |
+
+Squares are in `background` with an outline in `grid`. The selected one is filled with
+`highlight`, or only its corner for pencil marks, and when the puzzle is solved, all
+squares flash in it. Given numbers and the signs between squares are in `clue`, and the
+bars of Adjacent mode in `bar`. Signs and bars marked as done are in `done`. Those that
+the numbers next to them don't fit are in `error`, and so is the outline of a bar that
+is missing.
+
 ### Untangle
 
 | Colour | Default |

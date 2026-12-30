@@ -681,3 +681,45 @@ fn towers_show_on_every_square() {
         }
     }
 }
+
+/// Unequal's numbers are on plain and on selected squares, and signs and bars on the
+/// background. Those marked as done differ from the others.
+#[test]
+fn unequal_shows_on_every_square() {
+    let themes = ThemeSet::builtin();
+    let entry = |name, spec| PaletteEntry { name, spec };
+    let own = |key| entry(key, ColourSpec::Specific(key));
+    let palette = [
+        entry("background", ColourSpec::Role(Role::Background)),
+        own("highlight"),
+        entry("grid", ColourSpec::Role(Role::Grid)),
+        entry("clue", ColourSpec::Role(Role::Clue)),
+        own("bar"),
+        own("done"),
+        entry("user", ColourSpec::Role(Role::UserEntry)),
+        entry("error", ColourSpec::Role(Role::Error)),
+        entry("pencil", ColourSpec::Role(Role::Pencil)),
+    ];
+    for name in themes.names().into_iter().filter(|n| n != "Classic") {
+        let c = themes.resolve(&name, "unequal", &palette).expect("defined");
+        for (entry, on, least) in [
+            (1, &[0][..], 1.3),
+            (2, &[0], 3.0),
+            (3, &[0, 1], 7.0),
+            (4, &[0], 7.0),
+            (4, &[2, 5], 2.5),
+            (5, &[0], 4.3),
+            (5, &[3], 2.5),
+            (6, &[0, 1], 3.4),
+            (7, &[0, 1], 3.2),
+            (8, &[0, 1], 3.0),
+        ] {
+            for &i in on {
+                let ratio = contrast(c[entry], c[i]);
+                let (entry, on) = (palette[entry].name, palette[i].name);
+                println!("{name}: {entry} on {on}: {ratio:.2}");
+                assert!(ratio >= least, "{name}: {entry} on {on}: {ratio:.2}");
+            }
+        }
+    }
+}

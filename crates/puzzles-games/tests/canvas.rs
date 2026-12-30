@@ -44,6 +44,7 @@
     feature = "twiddle",
     feature = "undead",
     feature = "untangle",
+    feature = "unequal",
     feature = "unruly"
 ))]
 
@@ -2867,6 +2868,109 @@ fn untangle_flash() {
     }
 }
 
+/// The 4 in the last square is given.
+const UNEQUAL: &str = "4:0D,0,0L,0,0,0,0,0,0D,0U,0R,0,0,0,0,4";
+/// 3 and 5 are given.
+const ADJACENT: &str =
+    "5a:0D,0D,0,0R,0L,0U,0RU,0L,0,3,0,0,0,0RD,0LD,0R,0LRD,0LRD,0LRU,0LU,0,0U,5U,0,0";
+
+/// Wrong numbers, signs or bars, one of them marked as done, and pencil marks.
+fn unequal_played(theme: &str, scale: f64, id: &str) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id(id).expect("a valid ID");
+        p.new_game();
+    };
+    let mut scene = Scene::new_in(theme, "Unequal", setup, scale);
+    for (at, button, keys) in [
+        ((0, 0), MouseButton::Left, "1"),
+        ((0, 1), MouseButton::Left, "2"),
+        ((1, 0), MouseButton::Left, "1"),
+        ((2, 0), MouseButton::Left, "3"),
+        ((1, 2), MouseButton::Left, "4"),
+        // Next to the 3 without a bar, and next to the 5 with one.
+        ((3, 0), MouseButton::Left, "2"),
+        ((2, 3), MouseButton::Left, "2"),
+        ((1, 1), MouseButton::Right, "1"),
+        ((1, 1), MouseButton::Right, "2"),
+        ((1, 1), MouseButton::Right, "3"),
+        ((0, 2), MouseButton::Right, "1"),
+        ((0, 2), MouseButton::Right, "2"),
+        ((0, 2), MouseButton::Right, "3"),
+        ((0, 2), MouseButton::Right, "4"),
+        ((3, 1), MouseButton::Right, "2"),
+    ] {
+        unequal_click(&mut scene, at, button);
+        for key in keys.chars() {
+            scene.press(0, 0, Button::key(key));
+        }
+    }
+    scene
+}
+
+/// Clicks on a square.
+fn unequal_click(scene: &mut Scene, (x, y): (i32, i32), button: MouseButton) {
+    let ts = scene.puzzle.tilesize();
+    let middle = |v: i32| ts / 2 + v * (ts + ts / 2) + ts / 2;
+    let button = Button::mouse(button, MouseAction::Press);
+    scene.press(middle(x), middle(y), button);
+}
+
+/// Marks the sign or bar to the right of a square as done.
+fn unequal_mark(scene: &mut Scene, (x, y): (i32, i32)) {
+    let ts = scene.puzzle.tilesize();
+    let left = |v: i32| ts / 2 + v * (ts + ts / 2);
+    let button = Button::mouse(MouseButton::Left, MouseAction::Press);
+    scene.press(left(x) + ts + ts / 4, left(y) + ts / 2, button);
+}
+
+#[test]
+fn unequal() {
+    let mut scene = Scene::id("Unequal", "5de#1");
+    check("unequal-start", &scene.canvas);
+    scene.puzzle.solve().expect("always solvable");
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("unequal-solved", &scene.canvas);
+    check("unequal-icon", &Scene::icon("Unequal", 1.0).canvas);
+}
+
+/// Squares selected for a number and for pencil marks, with signs and with bars.
+#[test]
+fn unequal_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 3.0)] {
+            for (kind, id, done) in [("signs", UNEQUAL, (1, 0)), ("bars", ADJACENT, (3, 0))] {
+                let name = |look: &str| format!("unequal-{size}{kind}-{look}-{theme}");
+                let mut scene = unequal_played(theme, scale, id);
+                unequal_mark(&mut scene, done);
+                unequal_click(&mut scene, (2, 0), MouseButton::Left);
+                check(&name("looks"), &scene.canvas);
+                unequal_click(&mut scene, (1, 1), MouseButton::Right);
+                check(&name("pencil"), &scene.canvas);
+            }
+        }
+    }
+}
+
+/// A frame of the flash.
+#[test]
+fn unequal_flash() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            // Only the first number isn't given.
+            p.game_id("3:0,2,3D,2,3R,1,3R,1,2").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Unequal", setup, 1.0);
+        unequal_click(&mut scene, (0, 0), MouseButton::Left);
+        scene.puzzle.process_key(0, 0, Button::key('1'));
+        assert_eq!(scene.puzzle.status(), GameStatus::Won);
+        // The first of three parts of 0.4 seconds.
+        scene.puzzle.timer(0.05);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("unequal-flash-{theme}"), &scene.canvas);
+    }
+}
+
 #[test]
 fn unruly() {
     let mut scene = Scene::id("Unruly", "8x8dn#1");
@@ -2928,6 +3032,7 @@ fn themes() {
             "Twiddle",
             "Undead",
             "Untangle",
+            "Unequal",
             "Unruly",
         ] {
             let scene = Scene::icon_in(theme, game, 1.0);

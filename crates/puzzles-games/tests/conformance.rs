@@ -334,6 +334,12 @@ fn untangle() {
     check::<puzzles_games::untangle::Untangle>();
 }
 
+#[cfg(feature = "unequal")]
+#[test]
+fn unequal() {
+    check::<puzzles_games::unequal::Unequal>();
+}
+
 #[cfg(feature = "unruly")]
 #[test]
 fn unruly() {
