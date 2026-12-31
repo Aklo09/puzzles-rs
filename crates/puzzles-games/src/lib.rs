@@ -30,6 +30,8 @@ pub mod galaxies;
 pub mod guess;
 #[cfg(feature = "inertia")]
 pub mod inertia;
+#[cfg(feature = "keen")]
+pub mod keen;
 #[cfg(feature = "lightup")]
 pub mod lightup;
 #[cfg(feature = "magnets")]
@@ -184,6 +186,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<inertia::Inertia>(
         "Gem-collecting puzzle",
         "Collect all the gems without running into any of the mines.",
+    ),
+    #[cfg(feature = "keen")]
+    GameInfo::of::<keen::Keen>(
+        "Arithmetic Latin square puzzle",
+        "Complete the latin square in accordance with the arithmetic clues.",
     ),
     #[cfg(feature = "lightup")]
     GameInfo::of::<lightup::LightUp>(

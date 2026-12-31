@@ -139,6 +139,9 @@ wall_light = "#71717a"
 wall_dark = "#3f3f46"
 grid = "#3a3a40"
 
+[game.keen]
+highlight = "#2f4672"
+
 # Light Up: black squares are light, as in the other games with `filled`
 # squares. Lit ones are a dark gold, so that the lights shine on them.
 [game.lightup]

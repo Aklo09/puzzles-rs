@@ -117,6 +117,11 @@ fn inertia_corpus_is_cs() {
 }
 
 #[test]
+fn keen_corpus_is_cs() {
+    check("keen", CGame::keen());
+}
+
+#[test]
 fn lightup_corpus_is_cs() {
     check("lightup", CGame::lightup());
 }

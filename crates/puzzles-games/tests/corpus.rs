@@ -124,6 +124,12 @@ fn inertia() {
     insta::assert_snapshot!("inertia", corpus::<puzzles_games::inertia::Inertia>());
 }
 
+#[cfg(feature = "keen")]
+#[test]
+fn keen() {
+    insta::assert_snapshot!("keen", corpus::<puzzles_games::keen::Keen>());
+}
+
 #[cfg(feature = "lightup")]
 #[test]
 fn lightup() {

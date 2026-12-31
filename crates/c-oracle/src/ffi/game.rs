@@ -35,6 +35,7 @@ unsafe extern "C" {
     static galaxies: GameC;
     static guess: GameC;
     static inertia: GameC;
+    static keen: GameC;
     static lightup: GameC;
     static magnets: GameC;
     static map: GameC;
@@ -245,6 +246,13 @@ impl CGame {
     pub fn inertia() -> Self {
         // SAFETY: a constant struct defined by inertia.c.
         Self(unsafe { &inertia })
+    }
+
+    /// `keen.c`.
+    #[must_use]
+    pub fn keen() -> Self {
+        // SAFETY: a constant struct defined by keen.c.
+        Self(unsafe { &keen })
     }
 
     /// `lightup.c`.

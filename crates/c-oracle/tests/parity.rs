@@ -26,6 +26,7 @@ mod flood_parity;
 mod galaxies_parity;
 mod guess_parity;
 mod inertia_parity;
+mod keen_parity;
 mod latin_parity;
 mod laydomino_parity;
 mod lightup_parity;

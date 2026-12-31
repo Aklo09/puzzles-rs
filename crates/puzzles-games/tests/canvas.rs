@@ -23,6 +23,7 @@
     feature = "galaxies",
     feature = "guess",
     feature = "inertia",
+    feature = "keen",
     feature = "lightup",
     feature = "magnets",
     feature = "map",
@@ -952,6 +953,103 @@ fn inertia_looks() {
         scene.puzzle.timer(0.25);
         scene.puzzle.redraw(&mut scene.canvas);
         check(&format!("inertia-won-{theme}"), &scene.canvas);
+    }
+}
+
+/// All four kinds of clues. The solution starts with 41325 and 25134.
+const KEEN: &str = "5:a_3a_aa_3a5_aa_b__b__,a5a9s1m60m60s3s2m40d2a6";
+
+/// Right and wrong numbers and clues, and pencil marks.
+fn keen_played(theme: &str, scale: f64) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id(KEEN).expect("a valid ID");
+        p.new_game();
+    };
+    let mut scene = Scene::new_in(theme, "Keen", setup, scale);
+    for (at, button, keys) in [
+        ((0, 0), MouseButton::Left, "4"),
+        ((1, 0), MouseButton::Left, "1"),
+        // The second 4 in the row, and a wrong difference.
+        ((3, 0), MouseButton::Left, "4"),
+        ((3, 1), MouseButton::Left, "1"),
+        ((4, 1), MouseButton::Left, "3"),
+        // Next to a clue, and in a square without one.
+        ((0, 1), MouseButton::Right, "2"),
+        ((0, 1), MouseButton::Right, "3"),
+        ((0, 1), MouseButton::Right, "5"),
+        ((1, 2), MouseButton::Right, "2"),
+        ((1, 2), MouseButton::Right, "3"),
+        ((1, 2), MouseButton::Right, "4"),
+        ((1, 2), MouseButton::Right, "5"),
+        ((2, 2), MouseButton::Right, "1"),
+        ((2, 2), MouseButton::Right, "2"),
+        ((2, 2), MouseButton::Right, "4"),
+        ((2, 2), MouseButton::Right, "5"),
+    ] {
+        keen_click(&mut scene, at, button);
+        for key in keys.chars() {
+            scene.press(0, 0, Button::key(key));
+        }
+    }
+    scene
+}
+
+/// Clicks on a square.
+fn keen_click(scene: &mut Scene, (x, y): (i32, i32), button: MouseButton) {
+    let ts = scene.puzzle.tilesize();
+    let middle = |v: i32| ts / 2 + ts * v + ts / 2;
+    let button = Button::mouse(button, MouseAction::Press);
+    scene.press(middle(x), middle(y), button);
+}
+
+#[test]
+fn keen() {
+    let mut scene = Scene::id("Keen", "6dn#1");
+    check("keen-start", &scene.canvas);
+    scene.puzzle.solve().expect("always solvable");
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("keen-solved", &scene.canvas);
+    check("keen-icon", &Scene::icon("Keen", 1.0).canvas);
+    // Without signs.
+    check("keen-products", &Scene::id("Keen", "5dem#1").canvas);
+}
+
+/// Squares selected for a number and for pencil marks.
+#[test]
+fn keen_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 2.0)] {
+            let name = |look: &str| format!("keen-{size}{look}-{theme}");
+            let mut scene = keen_played(theme, scale);
+            keen_click(&mut scene, (3, 0), MouseButton::Left);
+            check(&name("looks"), &scene.canvas);
+            keen_click(&mut scene, (0, 1), MouseButton::Right);
+            check(&name("pencil"), &scene.canvas);
+        }
+    }
+}
+
+/// A frame of the flash.
+#[test]
+fn keen_flash() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            // One block for each row.
+            p.game_id("3:f_6,a6m6n").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Keen", setup, 1.0);
+        for (y, row) in (0..).zip(["123", "231", "312"]) {
+            for (x, key) in (0..).zip(row.chars()) {
+                keen_click(&mut scene, (x, y), MouseButton::Left);
+                scene.puzzle.process_key(0, 0, Button::key(key));
+            }
+        }
+        assert_eq!(scene.puzzle.status(), GameStatus::Won);
+        // The first of three parts of 0.4 seconds.
+        scene.puzzle.timer(0.05);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("keen-flash-{theme}"), &scene.canvas);
     }
 }
 
@@ -3011,6 +3109,7 @@ fn themes() {
             "Galaxies",
             "Guess",
             "Inertia",
+            "Keen",
             "Light Up",
             "Magnets",
             "Map",
