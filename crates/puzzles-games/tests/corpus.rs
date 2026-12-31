@@ -178,6 +178,12 @@ fn pattern() {
     insta::assert_snapshot!("pattern", corpus::<puzzles_games::pattern::Pattern>());
 }
 
+#[cfg(feature = "pearl")]
+#[test]
+fn pearl() {
+    insta::assert_snapshot!("pearl", corpus::<puzzles_games::pearl::Pearl>());
+}
+
 #[cfg(feature = "pegs")]
 #[test]
 fn pegs() {

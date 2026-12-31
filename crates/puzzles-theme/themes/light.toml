@@ -208,6 +208,18 @@ empty_cursor = "#2563eb"
 full_cursor = "#60a5fa"
 cursor_guide = "#2563eb"
 
+# Pearl: the cursor fills a square, behind lines in several colours. White lines would
+# not show in the flash.
+[game.pearl]
+cursor_square = "#bfdbfe"
+flash = "#15803d"
+drag_on = "#2563eb"
+drag_off = "#8b9ce0"
+straight = "#ffffff"
+straight_outline = "#18181b"
+corner = "#18181b"
+corner_outline = "#18181b"
+
 # Pegs: softer blue pegs than Classic's. The cursor lightens a peg and
 # darkens a hole, which `highlight` would hide against the background.
 [game.pegs]

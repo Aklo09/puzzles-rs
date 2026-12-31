@@ -572,6 +572,8 @@ impl Session {
             ConfigKind::Settings | ConfigKind::Seed | ConfigKind::Desc => self.start_new_game(),
             ConfigKind::Prefs => {
                 self.puzzle.force_redraw();
+                // Preferences can also change the puzzle's size (Pearl's appearance).
+                self.layout = None;
                 self.save_prefs();
                 // Preferences can change the UI, which the session keeps.
                 self.changed();
@@ -623,6 +625,7 @@ mod tests {
     use std::time::Duration;
 
     use puzzles_core::button::{MouseAction, MouseButton};
+    use puzzles_core::config::ConfigValue;
 
     use super::*;
 
@@ -718,6 +721,32 @@ mod tests {
         assert_eq!(s.canvas_mut().unwrap().1, version);
         s.layout((800, 600), 2.0);
         assert_eq!(s.canvas_mut().unwrap().1, version + 1);
+    }
+
+    /// Pearl's appearance changes the border.
+    #[test]
+    fn preferences_can_change_the_size() {
+        let pearl = puzzles_games::find("Pearl").expect("built in");
+        let themes = ThemeSet::builtin();
+        let mut s = Session::new(pearl, &themes, "classic", Arc::new(|| {}), None).unwrap();
+        s.resume();
+        wait(&mut s);
+        let layout = |s: &mut Session| {
+            s.layout((400, 300), 1.0);
+            let (canvas, version) = s.canvas_mut().expect("a canvas");
+            ((canvas.width(), canvas.height()), version)
+        };
+        let before = layout(&mut s);
+        let mut items = s.config(ConfigKind::Prefs).expect("preferences").items;
+        for item in &mut items {
+            if let ConfigValue::Choices { selected, .. } = &mut item.value {
+                *selected = 1;
+            }
+        }
+        s.apply_config(ConfigKind::Prefs, &items).expect("valid");
+        let after = layout(&mut s);
+        assert_ne!(after.0, before.0);
+        assert!(after.1 > before.1, "a new canvas");
     }
 
     #[test]

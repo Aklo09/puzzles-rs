@@ -511,6 +511,30 @@ White squares are `empty`, black ones `full`, and those without a colour yet
 the runs in their line don't match, and in `cursor_guide` in the cursor's column
 and row.
 
+### Pearl
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `cursor_square` | its own, under `[game.pearl]` |
+| `line` | role `ink` |
+| `straight` | its own, under `[game.pearl]` |
+| `error` | role `error` |
+| `grid` | role `grid` |
+| `flash` | its own, under `[game.pearl]` |
+| `drag_on` | its own, under `[game.pearl]` |
+| `drag_off` | its own, under `[game.pearl]` |
+| `corner` | its own, under `[game.pearl]` |
+| `corner_outline` | its own, under `[game.pearl]` |
+| `straight_outline` | its own, under `[game.pearl]` |
+| `cross` | role `ink` |
+
+White circles, where the loop goes straight on, are in `straight`, and black ones, where it
+turns, in `corner`, each with its own outline. While you drag, new lines are in `drag_on`,
+and lines that go away in `drag_off`. A `cross` marks that there is no line. Wrong lines are
+in `error`, and so is a ring around a wrong circle. The keyboard cursor fills its square in
+`cursor_square`. When the puzzle is solved, the lines and circles flash in `flash`.
+
 ### Pegs
 
 | Colour | Default |

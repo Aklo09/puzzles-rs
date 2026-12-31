@@ -85,10 +85,11 @@ mod tests {
     fn other_files_are_refused_with_a_reason() {
         let not_a_save = SaveFile::parse(b"hello".to_vec()).unwrap_err();
         assert!(not_a_save.contains("saved game"), "{not_a_save}");
-        let other = FLIP.replace("GAME    :4:Flip", "GAME    :5:Pearl");
+        // C's template game, which is never in the registry.
+        let other = FLIP.replace("GAME    :4:Flip", "GAME    :9:Null Game");
         assert_eq!(
             SaveFile::parse(other.into_bytes()).unwrap_err(),
-            "This is a saved game of Pearl, which isn't here."
+            "This is a saved game of Null Game, which isn't here."
         );
         assert!(SaveFile::parse(Vec::new()).is_err());
     }

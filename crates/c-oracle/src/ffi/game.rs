@@ -45,6 +45,7 @@ unsafe extern "C" {
     static nullgame: GameC;
     static palisade: GameC;
     static pattern: GameC;
+    static pearl: GameC;
     static pegs: GameC;
     static range: GameC;
     static rect: GameC;
@@ -124,6 +125,7 @@ unsafe extern "C" {
         w: *mut c_int,
         h: *mut c_int,
     ) -> bool;
+    fn oracle_session_choose(s: *mut SessionC, item: c_int, selected: c_int, tilesize: c_int);
     fn oracle_session_size(s: *mut SessionC, tilesize: c_int, x: *mut c_int, y: *mut c_int);
 }
 
@@ -318,6 +320,13 @@ impl CGame {
     pub fn pattern() -> Self {
         // SAFETY: a constant struct defined by pattern.c.
         Self(unsafe { &pattern })
+    }
+
+    /// `pearl.c`.
+    #[must_use]
+    pub fn pearl() -> Self {
+        // SAFETY: a constant struct defined by pearl.c.
+        Self(unsafe { &pearl })
     }
 
     /// `pegs.c`.
@@ -726,6 +735,13 @@ impl CSession {
             oracle_session_cursor(self.ptr(), &raw mut x, &raw mut y, &raw mut w, &raw mut h)
         };
         shown.then_some((x, y, w, h))
+    }
+
+    /// Selects a choice of a preference, by their positions, and starts
+    /// drawing afresh at `tilesize`.
+    pub fn choose(&mut self, item: i32, selected: i32, tilesize: i32) {
+        // SAFETY: live session; the caller names a preference with choices.
+        unsafe { oracle_session_choose(self.ptr(), item, selected, tilesize) }
     }
 
     /// `compute_size` for the session's parameters.

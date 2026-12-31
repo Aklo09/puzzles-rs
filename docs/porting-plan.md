@@ -2528,6 +2528,46 @@ at the top.
     descriptions of each gave no empty grid.
   - C reads memory that it never set, or aborts, on Penrose and spectre descriptions with
     less than two characters. They are errors here.
+
+  - Pearl (`pearl`): matches C for presets, parameter strings, the Custom dialog and the
+    preference through both mid-ends, descriptions with their solutions (every preset; some
+    larger sizes; random parameters), mutated descriptions, the solver and hints on
+    generated puzzles, some with a circle changed, and on arbitrary circles, random play
+    scripts in both styles (clicks, drags, all keys, parts of the solution, raw moves and
+    junk), winning by clicks, by one drag and by keys, its corpus, palette parity and
+    upstream's `pearl.sav` through `fuzzpuzz`. A script, not in the repo, compared the
+    solver's log with `pearlsolver -v` on some 11,000 puzzles, and all were equal. Canvas
+    snapshots in Classic, Light and Dark of both styles at 31 and 62 pixels a tile, with
+    lines, mistakes, crosses, a drag and the cursor; the flash only at 31.
+    Palette: C draws lines, black circles, the outlines of circles and crosses in one
+    black, which would swap black and white circles in Dark. Each has its own colour here,
+    also the two outlines (decided 2026-12-31): `corner`, `corner_outline`,
+    `straight_outline` and `cross`. C's highlight colour is left out, as nothing uses it. In
+    Light and Dark the win flashes green, as white hardly shows there. Classic keeps C's
+    colours. A lint test checks the contrast in Light and Dark.
+    Graphics (decided 2026-12-31): from 49 pixels a tile, the grid's lines, crosses and
+    the outlines of circles get wider than C's one pixel.
+    Played in the desktop app on macOS (real window, computer use): a puzzle to the end
+    with mouse and keyboard, crosses, a loop that is too short, undo, a hint, Solve, the
+    Type menu and both styles, in Light, Dark and a user's theme. The Custom dialog was
+    only opened. Windows is still to do.
+
+    Notes, found on the way:
+    - The preference "Puzzle appearance" changes the size of the picture, which no other
+      preference does so far. So the app now lays the puzzle out again after Settings.
+    - C means to take away black circles that a puzzle doesn't need, but tries the white
+      ones a second time instead. This decides which puzzles come out, so the port does the
+      same: a puzzle has all the black circles that its loop allows.
+    - Large puzzles take the generator long: most loops have several solutions even with
+      all circles, and it starts again. One Easy 14 × 12 puzzle took 23 seconds, and
+      another wasn't done after 50. The presets take well under a second on average.
+      The loop generator is as fast as C's.
+    - Solve takes away all lines if the solver can't finish the puzzle, in C as here. That
+      is possible for a game ID with a description, as the solution isn't known then.
+    - A drag around a loop through all squares writes past the end of C's list. Here it
+      works.
+    - A save file can have lines or marks with only one half. C can then make a move that
+      it refuses itself, and aborts. Here that move does nothing.
   - A Penrose or spectre description can be too short for its grid. C and the port then
     make up the rest from the same fixed seed. For hats, both take the first possibility.
   - C's `generate_loop` never returns, or aborts, if the grid has one face or separate

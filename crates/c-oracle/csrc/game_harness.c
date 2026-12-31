@@ -259,6 +259,21 @@ bool oracle_session_cursor(oracle_session *s, int *x, int *y, int *w, int *h)
     return *x != INT_MIN;
 }
 
+/* Selects a choice of a preference, by their positions, and starts drawing
+ * afresh at `tilesize`, as a front end does then. */
+void oracle_session_choose(oracle_session *s, int item, int selected,
+                           int tilesize)
+{
+    config_item *cfg = s->g->get_prefs(s->ui);
+
+    cfg[item].u.choices.selected = selected;
+    s->g->set_prefs(s->ui, cfg);
+    free_cfg(cfg);
+    s->g->free_drawstate(s->dr, s->ds);
+    s->ds = s->g->new_drawstate(s->dr, s->cur);
+    s->g->set_size(s->dr, s->ds, s->params, tilesize);
+}
+
 /* compute_size for the session's parameters and UI. */
 void oracle_session_size(oracle_session *s, int tilesize, int *x, int *y)
 {

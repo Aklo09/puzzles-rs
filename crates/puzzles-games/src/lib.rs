@@ -52,6 +52,8 @@ pub mod nullgame;
 pub mod palisade;
 #[cfg(feature = "pattern")]
 pub mod pattern;
+#[cfg(feature = "pearl")]
+pub mod pearl;
 #[cfg(feature = "pegs")]
 pub mod pegs;
 #[cfg(feature = "range")]
@@ -235,6 +237,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<pattern::Pattern>(
         "Pattern puzzle",
         "Fill in the pattern in the grid, given only the lengths of runs of black squares.",
+    ),
+    #[cfg(feature = "pearl")]
+    GameInfo::of::<pearl::Pearl>(
+        "Loop-drawing puzzle",
+        "Draw a single closed loop, given clues about corner and straight squares.",
     ),
     #[cfg(feature = "pegs")]
     GameInfo::of::<pegs::Pegs>(

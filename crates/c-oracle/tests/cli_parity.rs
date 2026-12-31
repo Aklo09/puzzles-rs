@@ -4,7 +4,7 @@
 //! * `roundtrip` against C's `fuzzpuzz` (load, size to `INT_MAX`,
 //!   redraw, save): the same bytes or the same error, for upstream's
 //!   saves (`blackbox.sav`, `bridges.sav`, `cube.sav`, `dominosa.sav`, `fifteen.sav`, `filling.sav`, `flip.sav`, `flood.sav`,
-//!   `galaxies.sav`, `guess.sav`, `inertia.sav`, `keen.sav`, `lightup.sav`, `magnets.sav`, `map.sav`, `mosaic.sav`, `net.sav`, `netslide.sav`, `palisade.sav`, `pattern.sav`, `pegs.sav`, `range.sav`, `rect.sav`, `samegame.sav`, `signpost.sav`, `singles.sav`, `sixteen.sav`, `slant.sav`, `solo.sav`, `tents.sav`, `towers.sav`, `tracks.sav`, `twiddle.sav`, `undead.sav`, `unequal.sav`, `unruly.sav`, `untangle.sav`), files saved by C after random play, and damaged copies.
+//!   `galaxies.sav`, `guess.sav`, `inertia.sav`, `keen.sav`, `lightup.sav`, `magnets.sav`, `map.sav`, `mosaic.sav`, `net.sav`, `netslide.sav`, `palisade.sav`, `pattern.sav`, `pearl.sav`, `pegs.sav`, `range.sav`, `rect.sav`, `samegame.sav`, `signpost.sav`, `singles.sav`, `sixteen.sav`, `slant.sav`, `solo.sav`, `tents.sav`, `towers.sav`, `tracks.sav`, `twiddle.sav`, `undead.sav`, `unequal.sav`, `unruly.sav`, `untangle.sav`), files saved by C after random play, and damaged copies.
 //! * `generate` against C's mid-end generating from the same seed IDs,
 //!   non-interactively as C's batch mode does.
 
@@ -36,6 +36,7 @@ fn c_fuzzpuzz(data: &[u8]) -> Result<Vec<u8>, String> {
         "Netslide" => CGame::netslide(),
         "Palisade" => CGame::palisade(),
         "Pattern" => CGame::pattern(),
+        "Pearl" => CGame::pearl(),
         "Pegs" => CGame::pegs(),
         "Range" => CGame::range(),
         "Rectangles" => CGame::rect(),
@@ -99,6 +100,7 @@ fn upstream_saves_round_trip_like_fuzzpuzz() {
         "netslide.sav",
         "palisade.sav",
         "pattern.sav",
+        "pearl.sav",
         "pegs.sav",
         "range.sav",
         "rect.sav",

@@ -234,6 +234,18 @@ empty_cursor = "#1d4ed8"
 full_cursor = "#60a5fa"
 cursor_guide = "#60a5fa"
 
+# Pearl: circles stay white and black, as on paper. Lines are light, so white circles
+# have a dark outline.
+[game.pearl]
+cursor_square = "#1e3a8a"
+flash = "#4ade80"
+drag_on = "#60a5fa"
+drag_off = "#7c86b8"
+straight = "#fafafa"
+straight_outline = "#09090b"
+corner = "#09090b"
+corner_outline = "#e4e4e7"
+
 # Pegs: the cursor lightens both pegs and holes. Mirroring would darken
 # them.
 [game.pegs]
