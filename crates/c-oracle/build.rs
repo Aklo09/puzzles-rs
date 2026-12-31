@@ -21,14 +21,20 @@ mod oracle {
         "drawing.c",
         "dsf.c",
         "findloop.c",
+        "grid.c",
+        "hat.c",
         "latin.c",
         "laydomino.c",
+        "loopgen.c",
         "malloc.c",
         "matching.c",
         "midend.c",
         "misc.c",
+        "penrose-legacy.c",
+        "penrose.c",
         "random.c",
         "sort.c",
+        "spectre.c",
         "tdq.c",
         "tree234.c",
     ];
@@ -58,6 +64,7 @@ mod oracle {
             PathBuf::from("csrc/recorder.c"),
             PathBuf::from("csrc/game_harness.c"),
             PathBuf::from("csrc/midend_harness.c"),
+            PathBuf::from("csrc/grid_harness.c"),
             PathBuf::from(UNDEAD),
         ];
         for shim in &shims {

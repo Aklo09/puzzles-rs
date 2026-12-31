@@ -148,7 +148,7 @@ puzzles-rs/
 │  │     ├─ sorted_set.rs      # tree234 → sorted-vec SortedSet + find_rel
 │  │     ├─ solver_log.rs      # SolverLog (C's solver_show_working)
 │  │     │                     # combi → itertools (no wrapper)
-│  │     ├─ grid/              # grid.rs, penrose.rs, hat.rs, spectre.rs, tables
+│  │     ├─ grid.rs, grid/     # types; builder, periodic tilings, Penrose, hat, spectre, tables
 │  │     ├─ loopgen.rs
 │  │     ├─ game.rs            # `Game` trait, Button, MoveResult, ConfigItem, PresetMenu
 │  │     ├─ palette.rs         # Role, Series, ColourSpec, `palette!` macro (no RGB)
@@ -373,7 +373,9 @@ Implementations:
 | rest of `misc.c` | `move_cursor` → `misc::move_cursor` (returns `MoveResult`); `button2label` → `Button::label` (`None` where C calls `fatal`); `draw_rect_outline`/`draw_rect_corners`/`draw_text_outline` → `Drawing` methods; `game_mkhighlight`/`colour_mix` → theme roles and `DeriveOp::Highlight`/`Lowlight`/`Mix` (D7); `c2pos`/`c2diff`/`pos2c` → `misc::border_position`/`border_step`/`border_square` (used only by Netslide); `free_cfg`/`free_keys` → `Drop`; `fgetline`/`make_prefs_path`/`copy_left_justified` → mid-end and front end; `swap_regions`/`compare_integers` → `slice::swap`/`Ord::cmp` |
 | `tree234` | `BTreeSet`/`BTreeMap` where only add/del/find/count are used; `sorted_set::SortedSet` (the `sorted-vec` crate) where positional ops are used: `add234` → `find_or_insert` (keeps an equal element already present, as C does), `index234` → indexing, `delpos234` → `remove_index`, `findrel234`/`findrelpos234` → `sorted_set::find_rel` (exact as long as at most one element compares equal to the key, which holds for every C caller). No tree234 port |
 | `arraysort` (`sort.c`) | `sort::heap_sort_by(&mut [T], cmp)`: C's heapsort ported, because Dominosa's comparators tie and heapsort orders ties its own way; `slice::sort_by` only where a comparator can't tie |
-| `grid` pointers | arena `Grid { faces: Vec<Face>, edges: Vec<Edge>, dots: Vec<Dot> }` with `FaceId(u32)` etc. |
+| `grid` pointers | arena `grid::Grid` with `faces()`, `edges()` and `dots()`, connected by `FaceId(u32)`, `EdgeId` and `DotId`, which index the grid (`grid[id]`); NULL for the outside → `Option<FaceId>`. A grid never changes, so games share one through `Arc` instead of C's reference count, and `incentre(face)` returns its result instead of storing it in the face |
+| `grid_type` and the functions that take one | `grid::Tiling`: `validate_size`, `size` (`grid_compute_size`), `new_desc`, `validate_desc`; `Grid::new(tiling, w, h, desc)` returns an error where C asserts |
+| `generate_loop` | `loopgen::generate_loop(&Grid, &mut RandomState, Option<&mut Bias>) -> Vec<Colour>`; the bias function is a closure instead of a pointer and a `void *ctx` |
 | `findloop` | `LoopFinder` (reusable buffers): `run(n, \|v\| neighbours_of(v))` with a closure returning an iterator instead of the `void *ctx` first/next callback; `has_loop()`, `is_loop_edge(u, v)` (C's "non-edge counts as loop edge" quirk kept), `is_bridge(u, v) -> Option<(usize, usize)>` instead of a bool + two out-parameters |
 | `matching` | `Matcher` (reusable buffers, replacing C's scratch space): `run(nl, nr, \|l\| neighbours_of(l), rng: Option<&mut RandomState>) -> usize` with a closure instead of `int **adjlists` + `adjsizes`; `left_to_right()`/`right_to_left()` return `&[Option<usize>]` instead of `-1`-filled out-arrays; `witness() -> (Vec<bool>, Vec<bool>)`. The randomised search permutes the matcher's own copy of the lists, not the caller's (no caller reuses them); same draws as C |
 | `divvy_rectangle` / `divvy_rectangle_attempt` | `divvy::divvy_rectangle(w, h, k, &mut RandomState) -> Dsf` and `divvy::try_divvy_rectangle(..) -> Option<Dsf>` (`None` where C returns NULL); the result is a `Dsf` built with C's unions, so representatives match C too (Solo numbers jigsaw blocks by them); C's `-1`/`-3`/`-2` markers become `Owner`/`Visit` enums; an empty rectangle gives an empty `Dsf` where C asserts |
@@ -692,7 +694,7 @@ generator would change every puzzle. So:
 |---|---|---|
 | `sha1_smol` (**decided**) | SHA-1 under the PRNG and `obfuscate_bitmap` | digest is unique; the PRNG logic on top (`random_bits`, `random_upto`) is ported; oracle-checked in Phase 0 |
 | `itertools` | `combi.c` (`combinations`), plus general iterator helpers | same lexicographic order as C's `next_combi`; oracle-checked |
-| `BTreeSet`/`BTreeMap` (std) + `sorted-vec` (**decided**) | `tree234.c`. Std collections where only add/del/find/count are used; `sorted-vec` for the 9 files that use positional ops (`index234`, `delpos234`): flip, latin, loopgen, net, netslide, pegs, penrose, spectre, untangle | a sorted set's order is unique for a given comparator; oracle-checked against `tree234.c`; benchmark untangle/loopgen when they are ported |
+| `BTreeSet`/`BTreeMap` (std) + `sorted-vec` (**decided**) | `tree234.c`. Std collections where only add/del/find/count are used; `sorted-vec` for the files that need an element by its position (`index234`, `delpos234`), such as flip, latin, net, netslide and pegs. Loopgen, penrose and spectre use these functions only to go through all elements or to take the first, so they have std collections | a sorted set's order is unique for a given comparator; oracle-checked against `tree234.c`; loopgen takes as long as C with `BTreeSet`, on grids from 400 to 10,000 faces |
 | `hex` | `bin2hex`/`hex2bin` | format is unique |
 | `thiserror` | error enums | — |
 | `bitflags` | `Modifiers`, `GameFlags` | — |
@@ -2504,6 +2506,33 @@ at the top.
     - For some parameters the generator finds no puzzle and never ends, such as `2jk`, a
       jigsaw Killer puzzle of 2 × 2 squares. C wasn't done with that one after 15
       seconds either. The app can cancel it.
+
+- **Phase 5: in progress** (the grid family):
+  - `grid` (`Grid`, `Tiling`): all 19 tilings match C in every face, edge and dot, what
+    connects them and the order of it all, for the ones that repeat at every size up to
+    12 × 12, for the others with random descriptions and changed ones, and for Penrose
+    descriptions of old versions (`G…`). Also equal are the descriptions with the generator
+    state, size limits, messages, incentres and nearest edges. Upstream's unit tests in
+    `hat-test --test` and `spectre-test` are ported. A script made the hat and spectre
+    tables, and a check that isn't in the repo found all 7,000 entries equal to those
+    of the compiled C headers;
+  - `loopgen` (`generate_loop`): matches C for the loops, the generator state and every
+    call of a bias function, on all tilings.
+
+  Notes, found on the way:
+  - Small Penrose, hat and spectre grids can come out empty: only whole tiles count, and
+    of those only the ones around a dot that has tiles on all sides. C aborts on most of
+    these grids, and `Grid::new` returns the empty grid. Loopy has to handle that, because
+    it allows Penrose grids from 3 × 3: there, kites and darts are always empty and rhombs
+    in 3 of 4 cases. It allows hats and spectres only from 6 × 6, where 3,000 random
+    descriptions of each gave no empty grid.
+  - C reads memory that it never set, or aborts, on Penrose and spectre descriptions with
+    less than two characters. They are errors here.
+  - A Penrose or spectre description can be too short for its grid. C and the port then
+    make up the rest from the same fixed seed. For hats, both take the first possibility.
+  - C's `generate_loop` never returns, or aborts, if the grid has one face or separate
+    parts. Apart from 1 × 1 grids, only Cairo grids with one row or column have those. The
+    port makes a loop in one part.
 
 Differential tests (Rust vs C) live in `crates/c-oracle/tests/*_parity.rs`,
 as modules of one test program, `tests/parity.rs`;
