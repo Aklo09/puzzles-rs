@@ -310,6 +310,12 @@ fn slant() {
     check::<puzzles_games::slant::Slant>();
 }
 
+#[cfg(feature = "solo")]
+#[test]
+fn solo() {
+    check::<puzzles_games::solo::Solo>();
+}
+
 #[cfg(feature = "tents")]
 #[test]
 fn tents() {

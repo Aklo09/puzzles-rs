@@ -68,6 +68,8 @@ pub mod singles;
 pub mod sixteen;
 #[cfg(feature = "slant")]
 pub mod slant;
+#[cfg(feature = "solo")]
+pub mod solo;
 #[cfg(feature = "tents")]
 pub mod tents;
 #[cfg(feature = "towers")]
@@ -273,6 +275,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<slant::Slant>(
         "Maze-drawing puzzle",
         "Draw a maze of slanting lines that matches the clues.",
+    ),
+    #[cfg(feature = "solo")]
+    GameInfo::of::<solo::Solo>(
+        "Number placement puzzle",
+        "Fill in the grid so that each row, column and square block contains one of every digit.",
     ),
     #[cfg(feature = "tents")]
     GameInfo::of::<tents::Tents>("Tent-placing puzzle", "Place a tent next to each tree."),

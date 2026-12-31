@@ -719,6 +719,29 @@ squares flash in `flash`.
 | `filled_square` | role `background` |
 | `grounded` | `background` mixed with `ink` (0.3) |
 
+### Solo
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `diagonals` | its own, under `[game.solo]` |
+| `grid` | role `grid` |
+| `clue` | role `clue` |
+| `user` | role `user_entry` |
+| `highlight` | its own, under `[game.solo]` |
+| `error` | role `error` |
+| `pencil` | role `pencil` |
+| `cage` | its own, under `[game.solo]` |
+| `border` | role `ink` |
+| `sum` | its own, under `[game.solo]` |
+
+Squares are in `background`, or in `diagonals` on the diagonals of an X puzzle, with
+lines in `border` around blocks and in `grid` between the squares of a block. The
+selected square is filled with `highlight`, or only its corner for pencil marks, and when
+the puzzle is solved, all squares flash in it. The cages of a Killer puzzle have lines in
+`cage` and their sum in `sum`. Numbers that break a rule are in `error`, and so are the
+sum and lines of a filled cage that doesn't add up.
+
 ### Tents
 
 | Colour | Default |

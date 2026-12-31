@@ -51,6 +51,7 @@ mod signpost_parity;
 mod singles_parity;
 mod sixteen_parity;
 mod slant_parity;
+mod solo_parity;
 mod tents_parity;
 mod theme_parity;
 mod todo_queue_parity;

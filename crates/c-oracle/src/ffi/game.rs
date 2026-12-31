@@ -53,6 +53,7 @@ unsafe extern "C" {
     static singles: GameC;
     static sixteen: GameC;
     static slant: GameC;
+    static solo: GameC;
     static tents: GameC;
     static towers: GameC;
     static tracks: GameC;
@@ -373,6 +374,13 @@ impl CGame {
     pub fn slant() -> Self {
         // SAFETY: a constant struct defined by slant.c.
         Self(unsafe { &slant })
+    }
+
+    /// `solo.c`.
+    #[must_use]
+    pub fn solo() -> Self {
+        // SAFETY: a constant struct defined by solo.c.
+        Self(unsafe { &solo })
     }
 
     /// `tents.c`.

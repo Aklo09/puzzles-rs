@@ -801,3 +801,46 @@ fn singles_shows_on_every_square() {
         }
     }
 }
+
+/// Solo's numbers, marks and cages are on plain, diagonal and selected squares.
+#[test]
+fn solo_shows_on_every_square() {
+    let themes = ThemeSet::builtin();
+    let entry = |name, spec| PaletteEntry { name, spec };
+    let palette = [
+        entry("background", ColourSpec::Role(Role::Background)),
+        entry("diagonals", ColourSpec::Specific("diagonals")),
+        entry("highlight", ColourSpec::Specific("highlight")),
+        entry("grid", ColourSpec::Role(Role::Grid)),
+        entry("clue", ColourSpec::Role(Role::Clue)),
+        entry("user", ColourSpec::Role(Role::UserEntry)),
+        entry("error", ColourSpec::Role(Role::Error)),
+        entry("pencil", ColourSpec::Role(Role::Pencil)),
+        entry("cage", ColourSpec::Specific("cage")),
+        entry("sum", ColourSpec::Specific("sum")),
+        entry("border", ColourSpec::Role(Role::Ink)),
+    ];
+    for name in themes.names().into_iter().filter(|n| n != "Classic") {
+        let c = themes.resolve(&name, "solo", &palette).expect("defined");
+        for (entry, on, least) in [
+            (1, &[0][..], 1.15),
+            // On diagonals, blue on grey, it is the hue that shows.
+            (2, &[0], 1.3),
+            (3, &[0], 3.0),
+            (4, &[0, 1, 2], 7.0),
+            (5, &[0, 1, 2], 3.0),
+            (6, &[0, 1, 2], 3.0),
+            (7, &[0, 1, 2], 3.0),
+            (8, &[0, 1, 2], 3.0),
+            (9, &[0, 1, 2], 4.5),
+            (10, &[0, 1, 3], 3.0),
+        ] {
+            for &i in on {
+                let ratio = contrast(c[entry], c[i]);
+                let (entry, on) = (palette[entry].name, palette[i].name);
+                println!("{name}: {entry} on {on}: {ratio:.2}");
+                assert!(ratio >= least, "{name}: {entry} on {on}: {ratio:.2}");
+            }
+        }
+    }
+}

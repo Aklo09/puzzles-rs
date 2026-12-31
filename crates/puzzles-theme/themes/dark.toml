@@ -289,6 +289,13 @@ text_on_cursor = "#09090b"
 [game.slant]
 cursor = "#1e3a8a"
 
+# Solo: as in Light, with sums lighter than their cages.
+[game.solo]
+diagonals = "#303038"
+highlight = "#2f4672"
+cage = "#ca8a04"
+sum = "#fcd34d"
+
 # Tents: dark grass behind light trees and tents. Warnings are light red with a
 # dark mark, as a red that white shows on would be too dark for the grass.
 [game.tents]
