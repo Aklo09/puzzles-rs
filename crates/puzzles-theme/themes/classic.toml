@@ -154,6 +154,14 @@ lit_mark = [0.0, 0.0, 0.0]
 cursor = [0.45, 0.45, 0.45]
 grid = [0.59999996, 0.59999996, 0.59999996]
 
+[game.loopy]
+flash = [1.0, 1.0, 1.0]
+no_line = [0.80999994, 0.80999994, 0.80999994]
+unknown_line = [0.80999994, 0.80999994, 0.0]
+
+[game.loopy.overrides]
+clue_done = [0.0, 0.0, 0.0]
+
 [game.magnets]
 cursor = [0.9, 0.9, 0.9]
 cursor_error_symbol = [1.0, 0.0, 0.0]

@@ -138,6 +138,13 @@ lit_cursor = "#1d4ed8"
 black_cursor = "#60a5fa"
 flash = "#c4c4cc"
 
+# Loopy: edges that aren't decided are yellow, as in C. White lines would not show in the
+# flash.
+[game.loopy]
+no_line = "#c4c4cc"
+unknown_line = "#e0b000"
+flash = "#15803d"
+
 # Magnets: white signs on red, black and green dominoes, and yellow where equal
 # poles touch, as Classic's red doesn't show on red. The cursor is light blue.
 [game.magnets]

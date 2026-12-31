@@ -136,6 +136,12 @@ fn lightup() {
     insta::assert_snapshot!("lightup", corpus::<puzzles_games::lightup::LightUp>());
 }
 
+#[cfg(feature = "loopy")]
+#[test]
+fn loopy() {
+    insta::assert_snapshot!("loopy", corpus::<puzzles_games::loopy::Loopy>());
+}
+
 #[cfg(feature = "magnets")]
 #[test]
 fn magnets() {

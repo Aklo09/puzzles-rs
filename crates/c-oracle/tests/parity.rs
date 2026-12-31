@@ -32,6 +32,7 @@ mod latin_parity;
 mod laydomino_parity;
 mod lightup_parity;
 mod loopgen_parity;
+mod loopy_parity;
 mod magnets_parity;
 mod map_parity;
 mod matching_parity;

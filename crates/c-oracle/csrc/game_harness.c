@@ -51,13 +51,45 @@ const char *oracle_validate_params(const game *g, const char *params,
     return err;
 }
 
-/* The presets, by fetch_preset: the full encoding of preset i and its
- * name in *name, or NULL past the end. */
+/* Finds entry *i of a menu, where the entries of a submenu come after it, and
+ * frees the menu. *i goes down by the entries that were passed. */
+static char *take_menu_entry(const game *g, struct preset_menu *menu, int *i,
+                             char **name)
+{
+    char *ret = NULL;
+    int j;
+
+    for (j = 0; j < menu->n_entries; j++) {
+        struct preset_menu_entry *entry = &menu->entries[j];
+
+        if ((*i)-- == 0) {
+            *name = dupstr(entry->title);
+            ret = entry->params ? g->encode_params(entry->params, true)
+                                : dupstr("");
+        }
+        if (entry->submenu) {
+            char *inner = take_menu_entry(g, entry->submenu, i, name);
+            if (inner)
+                ret = inner;
+        }
+        if (entry->params)
+            g->free_params(entry->params);
+        sfree(entry->title);
+    }
+    sfree(menu->entries);
+    sfree(menu);
+    return ret;
+}
+
+/* The presets, by fetch_preset or preset_menu: the full encoding of preset i
+ * (empty for a submenu) and its name in *name, or NULL past the end. */
 char *oracle_preset(const game *g, int i, char **name)
 {
     game_params *p;
     char *ret;
 
+    if (g->preset_menu)
+        return take_menu_entry(g, g->preset_menu(), &i, name);
     if (!g->fetch_preset || !g->fetch_preset(i, name, &p))
         return NULL;
     ret = g->encode_params(p, true);
@@ -259,14 +291,17 @@ bool oracle_session_cursor(oracle_session *s, int *x, int *y, int *w, int *h)
     return *x != INT_MIN;
 }
 
-/* Selects a choice of a preference, by their positions, and starts drawing
- * afresh at `tilesize`, as a front end does then. */
+/* Selects a choice of a preference, by their positions, or turns one on or
+ * off, and starts drawing afresh at `tilesize`, as a front end does then. */
 void oracle_session_choose(oracle_session *s, int item, int selected,
                            int tilesize)
 {
     config_item *cfg = s->g->get_prefs(s->ui);
 
-    cfg[item].u.choices.selected = selected;
+    if (cfg[item].type == C_BOOLEAN)
+        cfg[item].u.boolean.bval = selected != 0;
+    else
+        cfg[item].u.choices.selected = selected;
     s->g->set_prefs(s->ui, cfg);
     free_cfg(cfg);
     s->g->free_drawstate(s->dr, s->ds);

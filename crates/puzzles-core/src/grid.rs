@@ -171,6 +171,19 @@ pub struct Grid {
     tile_size: i32,
 }
 
+/// A grid without faces.
+impl Default for Grid {
+    fn default() -> Self {
+        Self {
+            faces: Vec::new(),
+            edges: Vec::new(),
+            dots: Vec::new(),
+            bounds: Bounds::default(),
+            tile_size: 1,
+        }
+    }
+}
+
 /// The ways to cover a rectangle with faces, in C's order.
 #[doc(alias = "grid_type")]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

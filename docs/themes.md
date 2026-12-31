@@ -368,6 +368,25 @@ on a square that can't have a light is `mark`, or `lit_mark` if the square is li
 and the keyboard cursor is `cursor`, `lit_cursor` or `black_cursor`, depending on
 the square.
 
+### Loopy
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `line` | role `ink` |
+| `unknown_line` | its own, under `[game.loopy]` |
+| `flash` | its own, under `[game.loopy]` |
+| `error` | role `error` |
+| `clue_done` | role `done` |
+| `no_line` | its own, under `[game.loopy]` |
+| `clue` | role `clue` |
+| `dot` | role `ink` |
+
+Edges are in `line` if they are in the loop, thinner and in `no_line` if you marked that they
+aren't, and in `unknown_line` before that. A preference hides those in `no_line`. Numbers are
+in `clue`, or in `clue_done` when all edges around them are decided and right. Wrong edges
+and numbers are in `error`. When the puzzle is solved, the loop flashes in `flash`.
+
 ### Magnets
 
 | Colour | Default |
