@@ -723,3 +723,41 @@ fn unequal_shows_on_every_square() {
         }
     }
 }
+
+/// Keen's numbers, pencil marks and clues are on plain and on selected squares. The
+/// lines around blocks differ from those between squares.
+#[test]
+fn keen_shows_on_every_square() {
+    let themes = ThemeSet::builtin();
+    let entry = |name, spec| PaletteEntry { name, spec };
+    let palette = [
+        entry("background", ColourSpec::Role(Role::Background)),
+        entry("highlight", ColourSpec::Specific("highlight")),
+        entry("grid", ColourSpec::Role(Role::Grid)),
+        entry("clue", ColourSpec::Role(Role::Clue)),
+        entry("user", ColourSpec::Role(Role::UserEntry)),
+        entry("error", ColourSpec::Role(Role::Error)),
+        entry("pencil", ColourSpec::Role(Role::Pencil)),
+        entry("border", ColourSpec::Role(Role::Ink)),
+    ];
+    for name in themes.names().into_iter().filter(|n| n != "Classic") {
+        let c = themes.resolve(&name, "keen", &palette).expect("defined");
+        for (entry, on, least) in [
+            (1, &[0][..], 1.3),
+            (2, &[0], 3.0),
+            (3, &[0, 1], 7.0),
+            (4, &[0, 1], 3.4),
+            (5, &[0, 1], 3.2),
+            (6, &[0, 1], 3.0),
+            (7, &[0], 7.0),
+            (7, &[2], 2.5),
+        ] {
+            for &i in on {
+                let ratio = contrast(c[entry], c[i]);
+                let (entry, on) = (palette[entry].name, palette[i].name);
+                println!("{name}: {entry} on {on}: {ratio:.2}");
+                assert!(ratio >= least, "{name}: {entry} on {on}: {ratio:.2}");
+            }
+        }
+    }
+}

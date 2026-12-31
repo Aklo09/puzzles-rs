@@ -149,6 +149,15 @@ fn ported() -> Vec<Ported> {
             )
         },
         Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 1, 1],
+            // Keen's clues and the lines around blocks have their own colours (also in keen_parity.rs).
+            ..game(
+                puzzles_games::keen::Keen::NAME,
+                puzzles_games::keen::Keen::PALETTE,
+                CGame::keen(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 4, 5, 6, 6, 6, 3, 5, 2, 2, 2, 1],
             // Light Up's cursor on lit and black squares, numbers, outline of
             // lights, marks and flash (also in lightup_parity.rs).

@@ -135,6 +135,9 @@ wall_light = [1.0, 1.0, 1.0]
 [game.inertia.overrides]
 background = [0.8333334, 0.8333334, 0.8333334]
 
+[game.keen]
+highlight = [0.70199996, 0.70199996, 0.70199996]
+
 [game.lightup]
 black_cursor = [0.45, 0.45, 0.45]
 clue = [1.0, 1.0, 1.0]

@@ -322,6 +322,25 @@ with `white_dot_cursor` or `black_dot_cursor`.
 `outline` is for the ball, the gems and the arrow that shows a solution;
 `stop` is for the circles that hold the ball.
 
+### Keen
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `grid` | role `grid` |
+| `user` | role `user_entry` |
+| `highlight` | its own, under `[game.keen]` |
+| `error` | role `error` |
+| `pencil` | role `pencil` |
+| `clue` | role `clue` |
+| `border` | role `ink` |
+
+Squares are in `background`, with lines in `border` around blocks and in `grid`
+between the squares of a block. The selected square is filled with `highlight`, or
+only its corner for pencil marks, and when the puzzle is solved, all squares flash in
+it. Numbers that are twice in a row or column are in `error`, and so is the clue of a
+filled block that doesn't fit it.
+
 ### Light Up
 
 | Colour | Default |

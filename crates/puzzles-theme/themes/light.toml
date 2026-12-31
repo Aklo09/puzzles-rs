@@ -121,6 +121,9 @@ wall_light = "#dcdce2"
 wall_dark = "#8a8a94"
 grid = "#d4d4d8"
 
+[game.keen]
+highlight = "#c7d7f5"
+
 # Light Up: white lights in a dark ring on soft yellow. The cursor on black
 # squares and the red of their numbers are light, to show there.
 [game.lightup]

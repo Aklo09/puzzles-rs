@@ -202,6 +202,12 @@ fn inertia() {
     check::<puzzles_games::inertia::Inertia>();
 }
 
+#[cfg(feature = "keen")]
+#[test]
+fn keen() {
+    check::<puzzles_games::keen::Keen>();
+}
+
 #[cfg(feature = "lightup")]
 #[test]
 fn lightup() {
