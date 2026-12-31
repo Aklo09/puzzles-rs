@@ -844,3 +844,51 @@ fn solo_shows_on_every_square() {
         }
     }
 }
+
+/// Pearl's lines in all colours are on plain squares and under the cursor, and circles are
+/// on lines too.
+#[test]
+fn pearl_shows_on_every_square() {
+    let themes = ThemeSet::builtin();
+    let entry = |name, spec| PaletteEntry { name, spec };
+    let palette = [
+        entry("background", ColourSpec::Role(Role::Background)),
+        entry("cursor_square", ColourSpec::Specific("cursor_square")),
+        entry("line", ColourSpec::Role(Role::Ink)),
+        entry("straight", ColourSpec::Specific("straight")),
+        entry("error", ColourSpec::Role(Role::Error)),
+        entry("grid", ColourSpec::Role(Role::Grid)),
+        entry("flash", ColourSpec::Specific("flash")),
+        entry("drag_on", ColourSpec::Specific("drag_on")),
+        entry("drag_off", ColourSpec::Specific("drag_off")),
+        entry("corner", ColourSpec::Specific("corner")),
+        entry("corner_outline", ColourSpec::Specific("corner_outline")),
+        entry("straight_outline", ColourSpec::Specific("straight_outline")),
+        entry("cross", ColourSpec::Role(Role::Ink)),
+    ];
+    for name in themes.names().into_iter().filter(|n| n != "Classic") {
+        let c = themes.resolve(&name, "pearl", &palette).expect("defined");
+        for (entry, on, least) in [
+            (1, &[0][..], 1.25),
+            (2, &[0, 1], 7.0),
+            // Black and white circles, whatever the theme.
+            (3, &[9, 11], 15.0),
+            (4, &[0, 1], 3.0),
+            (5, &[0], 3.0),
+            (6, &[0], 3.0),
+            (7, &[0, 1], 2.8),
+            // What goes away can be paler.
+            (8, &[0], 2.3),
+            // Each circle or its outline shows.
+            (10, &[0, 1], 7.0),
+            (12, &[0, 1], 7.0),
+        ] {
+            for &i in on {
+                let ratio = contrast(c[entry], c[i]);
+                let (entry, on) = (palette[entry].name, palette[i].name);
+                println!("{name}: {entry} on {on}: {ratio:.2}");
+                assert!(ratio >= least, "{name}: {entry} on {on}: {ratio:.2}");
+            }
+        }
+    }
+}

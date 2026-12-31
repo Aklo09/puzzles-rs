@@ -46,9 +46,9 @@ mod oracle {
     const C_GAMES: &[&str] = &[
         "blackbox", "bridges", "cube", "dominosa", "fifteen", "filling", "flip", "flood",
         "galaxies", "guess", "inertia", "keen", "lightup", "magnets", "map", "mosaic", "net",
-        "netslide", "nullgame", "palisade", "pattern", "pegs", "range", "rect", "samegame",
-        "signpost", "singles", "sixteen", "slant", "solo", "tents", "towers", "tracks", "twiddle",
-        "unequal", "unruly", "untangle",
+        "netslide", "nullgame", "palisade", "pattern", "pearl", "pegs", "range", "rect",
+        "samegame", "signpost", "singles", "sixteen", "slant", "solo", "tents", "towers", "tracks",
+        "twiddle", "unequal", "unruly", "untangle",
     ];
 
     /// Undead, as above, but compiled through a file here that includes it (see

@@ -262,6 +262,12 @@ fn pattern() {
     check::<puzzles_games::pattern::Pattern>();
 }
 
+#[cfg(feature = "pearl")]
+#[test]
+fn pearl() {
+    check::<puzzles_games::pearl::Pearl>();
+}
+
 #[cfg(feature = "pegs")]
 #[test]
 fn pegs() {

@@ -32,6 +32,7 @@
     feature = "netslide",
     feature = "palisade",
     feature = "pattern",
+    feature = "pearl",
     feature = "pegs",
     feature = "range",
     feature = "rect",
@@ -1830,6 +1831,175 @@ fn pattern_flash() {
     }
 }
 
+/// A puzzle with several clues of both kinds, next to each other too.
+const PEARL: &str = "7x6dt:cWbBWfWBbWfWkBBbB";
+
+fn pearl_scene(theme: &str, style: &str, id: &str, scale: f64) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        let prefs = format!("appearance={style}\n");
+        p.load_prefs(&mut prefs.as_bytes()).expect("valid");
+        p.game_id(id).expect("a valid ID");
+        p.new_game();
+    };
+    Scene::new_in(theme, "Pearl", setup, scale)
+}
+
+fn pearl_mouse(scene: &mut Scene, style: &str, at: (f64, f64), button: Button) {
+    let tilesize = (scene.puzzle.tilesize() - 1) / 2 * 2 + 1;
+    let border = tilesize / if style == "loopy" { 8 } else { 2 };
+    let pixel = |v: f64| border + (f64::from(tilesize) * (v + 0.5)) as i32;
+    scene.press(pixel(at.0), pixel(at.1), button);
+}
+
+/// Drags with the left button from square to square.
+fn pearl_draw(scene: &mut Scene, style: &str, squares: &[(i32, i32)]) {
+    let mouse = |action| Button::mouse(MouseButton::Left, action);
+    let at = |i: usize| (f64::from(squares[i].0), f64::from(squares[i].1));
+    pearl_mouse(scene, style, at(0), mouse(MouseAction::Press));
+    for i in 1..squares.len() {
+        pearl_mouse(scene, style, at(i), mouse(MouseAction::Drag));
+    }
+    pearl_mouse(
+        scene,
+        style,
+        at(squares.len() - 1),
+        mouse(MouseAction::Release),
+    );
+}
+
+/// Lines, some in a loop that is too short, right and wrong clues, crosses, and a drag with
+/// the keyboard that takes lines away and then draws.
+fn pearl_played(theme: &str, style: &str, scale: f64) -> Scene {
+    let mut scene = pearl_scene(theme, style, PEARL, scale);
+    pearl_draw(
+        &mut scene,
+        style,
+        &[
+            (0, 4),
+            (0, 0),
+            (1, 0),
+            (1, 2),
+            (3, 2),
+            (3, 1),
+            (2, 1),
+            (2, 0),
+            (5, 0),
+        ],
+    );
+    pearl_draw(&mut scene, style, &[(4, 4), (5, 4), (5, 5), (4, 5), (4, 4)]);
+    for (x, y) in [
+        (5.4, 2.0),
+        (6.0, 2.4),
+        (4.4, 2.0),
+        (1.4, 0.0),
+        (2.0, 4.4),
+        (2.4, 5.0),
+    ] {
+        for action in [MouseAction::Press, MouseAction::Release] {
+            pearl_mouse(
+                &mut scene,
+                style,
+                (x, y),
+                Button::mouse(MouseButton::Right, action),
+            );
+        }
+    }
+    for key in [
+        &[CursorKey::Right; 4][..],
+        &[CursorKey::Select],
+        &[CursorKey::Right; 3],
+        &[CursorKey::Down],
+    ]
+    .concat()
+    {
+        scene.press(0, 0, Button::cursor(key));
+    }
+    scene
+}
+
+#[test]
+fn pearl() {
+    let mut scene = Scene::id("Pearl", "8x8dt#1");
+    check("pearl-start", &scene.canvas);
+    scene.puzzle.solve().expect("always solvable");
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("pearl-solved", &scene.canvas);
+    check("pearl-icon", &Scene::icon("Pearl", 1.0).canvas);
+}
+
+#[test]
+fn pearl_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for style in ["traditional", "loopy"] {
+            for (size, scale) in [("", 1.0), ("large-", 2.0)] {
+                let mut scene = pearl_played(theme, style, scale);
+                check(&format!("pearl-{size}{style}-{theme}"), &scene.canvas);
+                // The cursor on clues, on a line and beside crosses.
+                scene.press(0, 0, Button::key('\x1b'));
+                for (name, keys) in [
+                    ("white", [CursorKey::Left; 3]),
+                    ("black", [CursorKey::Down, CursorKey::Left, CursorKey::Left]),
+                ] {
+                    for key in keys {
+                        scene.press(0, 0, Button::cursor(key));
+                    }
+                    if size.is_empty() && style == "traditional" {
+                        check(&format!("pearl-cursor-{name}-{theme}"), &scene.canvas);
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// A frame of the flash.
+#[test]
+fn pearl_flash() {
+    for theme in ["classic", "light", "dark"] {
+        for style in ["traditional", "loopy"] {
+            let mut scene = pearl_scene(theme, style, PEARL, 1.0);
+            pearl_draw(
+                &mut scene,
+                style,
+                &[
+                    (0, 0),
+                    (1, 0),
+                    (1, 2),
+                    (3, 2),
+                    (3, 1),
+                    (2, 1),
+                    (2, 0),
+                    (6, 0),
+                    (6, 2),
+                    (5, 2),
+                    (5, 1),
+                    (4, 1),
+                    (4, 4),
+                    (5, 4),
+                    (5, 3),
+                    (6, 3),
+                    (6, 5),
+                    (3, 5),
+                    (3, 3),
+                    (2, 3),
+                    (2, 5),
+                    (0, 5),
+                    (0, 4),
+                    (1, 4),
+                    (1, 3),
+                    (0, 3),
+                    (0, 0),
+                ],
+            );
+            assert_eq!(scene.puzzle.status(), GameStatus::Won);
+            // In the first third of half a second.
+            scene.puzzle.timer(0.05);
+            scene.puzzle.redraw(&mut scene.canvas);
+            check(&format!("pearl-flash-{style}-{theme}"), &scene.canvas);
+        }
+    }
+}
+
 #[test]
 fn pegs() {
     let mut scene = Scene::id("Pegs", "7x7cross#1");
@@ -3334,6 +3504,7 @@ fn themes() {
             "Netslide",
             "Palisade",
             "Pattern",
+            "Pearl",
             "Pegs",
             "Range",
             "Rectangles",

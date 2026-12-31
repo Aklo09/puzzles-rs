@@ -237,6 +237,15 @@ fn ported() -> Vec<Ported> {
             )
         },
         Ported {
+            c_colours: &[0, 2, 3, 4, 5, 6, 7, 8, 9, 3, 3, 3, 3],
+            // Pearl's black circles, outlines and crosses (also in pearl_parity.rs).
+            ..game(
+                puzzles_games::pearl::Pearl::NAME,
+                puzzles_games::pearl::Pearl::PALETTE,
+                CGame::pearl(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 4, 2, 1],
             // Pegs's holes, with and without the cursor (also in
             // pegs_parity.rs).

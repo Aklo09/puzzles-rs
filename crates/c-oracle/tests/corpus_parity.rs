@@ -162,6 +162,11 @@ fn pattern_corpus_is_cs() {
 }
 
 #[test]
+fn pearl_corpus_is_cs() {
+    check("pearl", CGame::pearl());
+}
+
+#[test]
 fn pegs_corpus_is_cs() {
     check("pegs", CGame::pegs());
 }
