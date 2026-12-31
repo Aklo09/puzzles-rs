@@ -3048,6 +3048,7 @@ version = "0.1.0"
 dependencies = [
  "bitflags 2.13.2",
  "hex",
+ "proptest",
  "sha1_smol",
  "sorted-vec",
  "thiserror 2.0.21",

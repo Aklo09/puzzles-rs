@@ -12,6 +12,7 @@ mod drawing;
 mod dsf;
 mod findloop;
 mod game;
+mod grid;
 mod latin;
 mod laydomino;
 mod matching;
@@ -28,6 +29,7 @@ pub use drawing::{
 pub use dsf::{CDsf, CDsfKind};
 pub use findloop::CFindLoop;
 pub use game::{CGame, CMoveResult, CSession, c_mkhighlight};
+pub use grid::{CGrid, c_grid_new_desc, c_grid_size, c_grid_validate_desc, c_grid_validate_params};
 pub use latin::{
     C_DIFF_AMBIGUOUS, C_DIFF_IMPOSSIBLE, C_DIFF_UNFINISHED, C_MAX_LEVELS, CLatinRules,
     CLatinSolver, CLatinView, CLevels, c_latin_check, c_latin_generate, c_latin_generate_rect,
