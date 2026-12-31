@@ -281,6 +281,16 @@ fn ported() -> Vec<Ported> {
             CGame::signpost(),
         ),
         Ported {
+            c_colours: &[0, 2, 3, 3, 3, 5, 6, 7, 7, 8],
+            // Singles' numbers, circles, and cursor on black squares (also in
+            // singles_parity.rs). C has two more colours that it doesn't use.
+            ..game(
+                puzzles_games::singles::Singles::NAME,
+                puzzles_games::singles::Singles::PALETTE,
+                CGame::singles(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 3, 1, 2, 3, 1],
             // Sixteen's arrow and cursor colours (also in
             // sixteen_parity.rs).

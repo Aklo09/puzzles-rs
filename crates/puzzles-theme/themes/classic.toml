@@ -293,6 +293,15 @@ background = [0.8333334, 0.8333334, 0.8333334]
 cursor = [0.4166667, 0.4166667, 0.4166667]
 grid = [0.6410257, 0.6410257, 0.6410257]
 
+[game.singles]
+black_number = [0.4, 0.4, 0.4]
+cursor_black = [0.2, 0.8, 0.0]
+flash = [0.7333333, 0.7333333, 0.7333333]
+
+[game.singles.overrides]
+cursor = [0.2, 0.8, 0.0]
+grid = [0.7333333, 0.7333333, 0.7333333]
+
 [game.sixteen]
 text_on_cursor = [0.0, 0.0, 0.0]
 

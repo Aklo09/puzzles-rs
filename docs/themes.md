@@ -670,6 +670,27 @@ the square a drag starts from. The `linked` colours are for arrows and
 numbers that need no more links, and the `dim` ones for squares that a drag
 can't end on. `highlight` and `lowlight` aren't used.
 
+### Singles
+
+| Colour | Default |
+|---|---|
+| `background` | role `background` |
+| `flash` | its own, under `[game.singles]` |
+| `black` | role `filled` |
+| `number` | role `clue` |
+| `circle` | role `ink` |
+| `black_number` | its own, under `[game.singles]` |
+| `grid` | role `grid` |
+| `cursor` | role `cursor` |
+| `cursor_black` | its own, under `[game.singles]` |
+| `error` | role `error` |
+
+Squares that the player blackens are in `black`, or in `error` if they touch. Their
+numbers, shown if the player wants them, are in `black_number`, and the cursor there is
+in `cursor_black`. Both must show on `black` and on `error`. Numbers on other squares
+that break a rule are in `error`, with their circles. When the puzzle is solved, white
+squares flash in `flash`.
+
 ### Sixteen
 
 | Colour | Default |

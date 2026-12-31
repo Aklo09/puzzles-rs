@@ -208,6 +208,12 @@ fn signpost() {
     insta::assert_snapshot!("signpost", corpus::<puzzles_games::signpost::Signpost>());
 }
 
+#[cfg(feature = "singles")]
+#[test]
+fn singles() {
+    insta::assert_snapshot!("singles", corpus::<puzzles_games::singles::Singles>());
+}
+
 #[cfg(feature = "sixteen")]
 #[test]
 fn sixteen() {

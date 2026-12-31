@@ -292,6 +292,12 @@ fn signpost() {
     check::<puzzles_games::signpost::Signpost>();
 }
 
+#[cfg(feature = "singles")]
+#[test]
+fn singles() {
+    check::<puzzles_games::singles::Singles>();
+}
+
 #[cfg(feature = "sixteen")]
 #[test]
 fn sixteen() {
