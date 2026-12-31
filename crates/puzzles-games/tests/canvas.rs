@@ -25,6 +25,7 @@
     feature = "inertia",
     feature = "keen",
     feature = "lightup",
+    feature = "loopy",
     feature = "magnets",
     feature = "map",
     feature = "mosaic",
@@ -1183,6 +1184,139 @@ fn magnets_click(scene: &mut Scene, (x, y): (i32, i32), button: MouseButton) {
         middle(y),
         Button::mouse(button, MouseAction::Press),
     );
+}
+
+const LOOPY: &str = "7x7t0de:b32b33c2d33a232222b2f2a3a1203a3b3b";
+
+fn loopy_scene(theme: &str, id: &str, scale: f64, shows_no_lines: bool) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        let prefs = format!("draw-faint-lines={shows_no_lines}\n");
+        p.load_prefs(&mut prefs.as_bytes()).expect("valid");
+        p.game_id(id).expect("a valid ID");
+        p.new_game();
+    };
+    Scene::new_in(theme, "Loopy", setup, scale)
+}
+
+/// Clicks edges of squares, by the column and row of the dot at their left or upper end.
+fn loopy_click(scene: &mut Scene, button: MouseButton, across: &[(i32, i32)], down: &[(i32, i32)]) {
+    let tile = scene.puzzle.tilesize();
+    let press = Button::mouse(button, MouseAction::Press);
+    for &(x, y) in across {
+        scene.press(tile * (x + 1), tile / 2 + tile * y, press);
+    }
+    for &(x, y) in down {
+        scene.press(tile / 2 + tile * x, tile * (y + 1), press);
+    }
+}
+
+/// Right and wrong clues, edges without a line, a dot with three lines, and a loop that is
+/// too short.
+fn loopy_played(theme: &str, scale: f64, shows_no_lines: bool) -> Scene {
+    let mut scene = loopy_scene(theme, LOOPY, scale, shows_no_lines);
+    let (left, right) = (MouseButton::Left, MouseButton::Right);
+    // Around a clue of 3, which is then right, and one with too many lines.
+    loopy_click(&mut scene, left, &[(2, 0), (2, 1)], &[(2, 0)]);
+    loopy_click(&mut scene, right, &[(1, 0)], &[(3, 0), (2, 1)]);
+    loopy_click(&mut scene, left, &[(0, 6), (0, 7)], &[(0, 6), (1, 6)]);
+    loopy_click(
+        &mut scene,
+        left,
+        &[(4, 4), (5, 4), (4, 5)],
+        &[(5, 3), (5, 4)],
+    );
+    loopy_click(
+        &mut scene,
+        right,
+        &[(0, 3), (1, 3), (0, 4)],
+        &[(1, 3), (2, 3)],
+    );
+    scene
+}
+
+#[test]
+fn loopy() {
+    let mut scene = Scene::id("Loopy", "7x7t0de#1");
+    check("loopy-start", &scene.canvas);
+    scene.puzzle.solve().expect("always solvable");
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("loopy-solved", &scene.canvas);
+    check("loopy-icon", &Scene::icon("Loopy", 1.0).canvas);
+}
+
+#[test]
+fn loopy_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 2.0)] {
+            let scene = loopy_played(theme, scale, true);
+            check(&format!("loopy-{size}{theme}"), &scene.canvas);
+        }
+        let scene = loopy_played(theme, 1.0, false);
+        check(&format!("loopy-hidden-{theme}"), &scene.canvas);
+    }
+}
+
+/// A frame of the flash.
+#[test]
+fn loopy_flash() {
+    for theme in ["classic", "light", "dark"] {
+        // Every edge of the loop, as the solver finds it.
+        let mut scene = loopy_scene(theme, LOOPY, 1.0, true);
+        scene.puzzle.solve().expect("always solvable");
+        let text = scene.puzzle.text_format().expect("squares");
+        let mut scene = loopy_scene(theme, LOOPY, 1.0, true);
+        for (row, line) in (0..).zip(text.lines()) {
+            for (column, c) in (0..).zip(line.chars()) {
+                match c {
+                    '-' => {
+                        let edge = (column / 2, row / 2);
+                        loopy_click(&mut scene, MouseButton::Left, &[edge], &[]);
+                    }
+                    '|' => {
+                        let edge = (column / 2, row / 2);
+                        loopy_click(&mut scene, MouseButton::Left, &[], &[edge]);
+                    }
+                    _ => {}
+                }
+            }
+        }
+        assert_eq!(scene.puzzle.status(), GameStatus::Won);
+        // In the first third of half a second.
+        scene.puzzle.timer(0.05);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("loopy-flash-{theme}"), &scene.canvas);
+    }
+}
+
+/// Every kind of grid.
+#[test]
+fn loopy_grids() {
+    for (grid, id) in [
+        ("triangular", "5x4t1de"),
+        ("honeycomb", "4x3t2de"),
+        ("snub-square", "4x3t3de"),
+        ("cairo", "4x4t4de"),
+        ("great-hexagonal", "4x3t5de"),
+        ("octagonal", "4x3t6de"),
+        ("kites", "3x3t7de"),
+        ("floret", "3x2t8de"),
+        ("dodecagonal", "3x2t9de"),
+        ("great-dodecagonal", "3x2t10de"),
+        ("penrose-kites", "7x6t11de"),
+        ("penrose-rhombs", "7x6t12de"),
+        ("great-great-dodecagonal", "3x2t13de"),
+        ("kagome", "4x3t14de"),
+        ("compass-dodecagonal", "3x3t15de"),
+        ("hats", "7x6t16de"),
+        ("spectres", "7x6t17de"),
+    ] {
+        for theme in ["light", "dark"] {
+            let mut scene = loopy_scene(theme, &format!("{id}#1"), 1.0, true);
+            scene.puzzle.solve().expect("always solvable");
+            scene.puzzle.redraw(&mut scene.canvas);
+            check(&format!("loopy-{grid}-{theme}"), &scene.canvas);
+        }
+    }
 }
 
 #[test]

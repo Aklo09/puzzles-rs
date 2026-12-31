@@ -2522,12 +2522,17 @@ at the top.
   Notes, found on the way:
   - Small Penrose, hat and spectre grids can come out empty: only whole tiles count, and
     of those only the ones around a dot that has tiles on all sides. C aborts on most of
-    these grids, and `Grid::new` returns the empty grid. Loopy has to handle that, because
-    it allows Penrose grids from 3 × 3: there, kites and darts are always empty and rhombs
-    in 3 of 4 cases. It allows hats and spectres only from 6 × 6, where 3,000 random
-    descriptions of each gave no empty grid.
+    these grids, and `Grid::new` returns the empty grid. Of Penrose grids with 3 × 3, which
+    Loopy allows, kites and darts are always empty and rhombs in 3 of 4 cases. Hats and
+    spectres start at 6 × 6 there, where 3,000 random descriptions of each gave no empty
+    grid.
   - C reads memory that it never set, or aborts, on Penrose and spectre descriptions with
     less than two characters. They are errors here.
+  - A Penrose or spectre description can be too short for its grid. C and the port then
+    make up the rest from the same fixed seed. For hats, both take the first possibility.
+  - C's `generate_loop` never returns, or aborts, if the grid has one face or separate
+    parts. Apart from 1 × 1 grids, only Cairo grids with one row or column have those. The
+    port makes a loop in one part.
 
   - Pearl (`pearl`): matches C for presets, parameter strings, the Custom dialog and the
     preference through both mid-ends, descriptions with their solutions (every preset; some
@@ -2568,11 +2573,39 @@ at the top.
       works.
     - A save file can have lines or marks with only one half. C can then make a move that
       it refuses itself, and aborts. Here that move does nothing.
-  - A Penrose or spectre description can be too short for its grid. C and the port then
-    make up the rest from the same fixed seed. For hats, both take the first possibility.
-  - C's `generate_loop` never returns, or aborts, if the grid has one face or separate
-    parts. Apart from 1 × 1 grids, only Cairo grids with one row or column have those. The
-    port makes a loop in one part.
+
+  - Loopy (`loopy`): matches C for presets with their submenu, parameter strings, the Custom
+    dialog and the preferences through both mid-ends, descriptions (every preset; every kind
+    of grid at every difficulty; random parameters), mutated descriptions, Solve on
+    generated puzzles, some with a clue changed, and on arbitrary clues, random play scripts
+    with all preferences (clicks with mouse and stylus, keys, parts of the solution, raw
+    moves and junk), winning on every kind of grid, its corpus, palette parity and
+    upstream's `loopy.sav` through `fuzzpuzz`. A script, not in the repo, compared the
+    difficulty and the solution with `loopysolver` on 6,000 puzzles, and all were equal.
+    Draw traces are equal at every tile size. Canvas snapshots in Classic, Light and Dark of
+    squares at 32 and 64 pixels a tile, with lines, mistakes and marked edges; the flash and
+    hidden edges only at 32; the other 17 grids solved, in Light and Dark.
+    Palette: C draws lines, clues, dots and clues that are done in one black. Each has its
+    own colour here (decided 2026-12-31): `line`, `clue`, `dot` and `clue_done`. In Light
+    and Dark, done clues are green, edges without a line are clearer than C's, and the win
+    flashes green. Classic keeps C's colours. A lint test checks the contrast in Light and
+    Dark.
+    Graphics: everything gets larger with the tiles already in C, so nothing changed.
+    Played in the desktop app on macOS (real window, computer use): a puzzle of squares to
+    the end with the mouse, marks, mistakes, undo, a hat puzzle with auto-follow, Solve, the
+    submenu, the settings, and the Custom dialog with a size that is refused, in Light and a
+    user's theme. Windows is still to do.
+
+    Notes, found on the way:
+    - Penrose grids can come out without any tile, and C aborts then. The generator tries
+      another one here. Kites and darts with 3 columns had no tile in 20,000 tries at each
+      height below 16, so these sizes are refused for new puzzles.
+    - On Penrose grids with very few tiles there may be no Normal or Hard puzzle. The
+      generator then never ends, in C as here. The app can cancel it.
+    - On some puzzles without a solution, C aborts in Solve. The port draws the lines that it
+      found until then.
+    - If auto-follow goes all around a loop, the move lists its edges twice. C means to
+      avoid that, but doesn't. The port does the same, as moves are in save files.
 
 Differential tests (Rust vs C) live in `crates/c-oracle/tests/*_parity.rs`,
 as modules of one test program, `tests/parity.rs`;

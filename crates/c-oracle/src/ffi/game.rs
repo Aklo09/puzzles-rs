@@ -37,6 +37,7 @@ unsafe extern "C" {
     static inertia: GameC;
     static keen: GameC;
     static lightup: GameC;
+    static loopy: GameC;
     static magnets: GameC;
     static map: GameC;
     static mosaic: GameC;
@@ -264,6 +265,13 @@ impl CGame {
     pub fn lightup() -> Self {
         // SAFETY: a constant struct defined by lightup.c.
         Self(unsafe { &lightup })
+    }
+
+    /// `loopy.c`.
+    #[must_use]
+    pub fn loopy() -> Self {
+        // SAFETY: a constant struct defined by loopy.c.
+        Self(unsafe { &loopy })
     }
 
     /// `magnets.c`.
@@ -494,7 +502,8 @@ impl CGame {
         err.map_or(Ok(()), Err)
     }
 
-    /// The presets from `fetch_preset`: name and full parameter
+    /// The presets from `fetch_preset` or `preset_menu`, with submenus as
+    /// entries of their own without parameters: name and full parameter
     /// encoding.
     ///
     /// # Panics
@@ -737,10 +746,10 @@ impl CSession {
         shown.then_some((x, y, w, h))
     }
 
-    /// Selects a choice of a preference, by their positions, and starts
-    /// drawing afresh at `tilesize`.
+    /// Selects a choice of a preference, by their positions, or 0 or 1 for
+    /// one that is on or off, and starts drawing afresh at `tilesize`.
     pub fn choose(&mut self, item: i32, selected: i32, tilesize: i32) {
-        // SAFETY: live session; the caller names a preference with choices.
+        // SAFETY: live session; the caller names a preference that has the choice.
         unsafe { oracle_session_choose(self.ptr(), item, selected, tilesize) }
     }
 

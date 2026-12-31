@@ -34,6 +34,8 @@ pub mod inertia;
 pub mod keen;
 #[cfg(feature = "lightup")]
 pub mod lightup;
+#[cfg(feature = "loopy")]
+pub mod loopy;
 #[cfg(feature = "magnets")]
 pub mod magnets;
 #[cfg(feature = "map")]
@@ -202,6 +204,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<lightup::LightUp>(
         "Light-bulb placing puzzle",
         "Place bulbs to light up all the squares.",
+    ),
+    #[cfg(feature = "loopy")]
+    GameInfo::of::<loopy::Loopy>(
+        "Loop-drawing puzzle",
+        "Draw a single closed loop, given clues about number of adjacent edges.",
     ),
     #[cfg(feature = "magnets")]
     GameInfo::of::<magnets::Magnets>(

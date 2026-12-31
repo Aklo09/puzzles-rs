@@ -156,6 +156,13 @@ lit_cursor = "#93c5fd"
 black_cursor = "#1d4ed8"
 flash = "#3f3f46"
 
+# Loopy: edges that aren't decided are yellow, as in C. A white flash would look like the
+# lines do anyway.
+[game.loopy]
+no_line = "#4a4a53"
+unknown_line = "#8a7a1f"
+flash = "#4ade80"
+
 # Magnets: as in Light, but the negative ends are blue, as black wouldn't show on
 # the background.
 [game.magnets]

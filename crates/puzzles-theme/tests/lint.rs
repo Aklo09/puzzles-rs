@@ -892,3 +892,43 @@ fn pearl_shows_on_every_square() {
         }
     }
 }
+
+/// Loopy's edges in all colours and its clues are on the background.
+#[test]
+fn loopy_shows_on_the_background() {
+    let themes = ThemeSet::builtin();
+    let entry = |name, spec| PaletteEntry { name, spec };
+    let palette = [
+        entry("background", ColourSpec::Role(Role::Background)),
+        entry("line", ColourSpec::Role(Role::Ink)),
+        entry("unknown_line", ColourSpec::Specific("unknown_line")),
+        entry("flash", ColourSpec::Specific("flash")),
+        entry("error", ColourSpec::Role(Role::Error)),
+        entry("clue_done", ColourSpec::Role(Role::Done)),
+        entry("no_line", ColourSpec::Specific("no_line")),
+        entry("clue", ColourSpec::Role(Role::Clue)),
+        entry("dot", ColourSpec::Role(Role::Ink)),
+    ];
+    for name in themes.names().into_iter().filter(|n| n != "Classic") {
+        let c = themes.resolve(&name, "loopy", &palette).expect("defined");
+        for (entry, on, least) in [
+            (1, 0, 7.0),
+            (2, 0, 1.8),
+            (3, 0, 4.5),
+            (4, 0, 4.0),
+            (5, 0, 2.9),
+            // Faint, but there.
+            (6, 0, 1.5),
+            (7, 0, 7.0),
+            (8, 0, 7.0),
+            // What isn't decided, what is, and what is marked to have no line.
+            (1, 2, 3.0),
+            (6, 2, 1.1),
+        ] {
+            let ratio = contrast(c[entry], c[on]);
+            let (entry, on) = (palette[entry].name, palette[on].name);
+            println!("{name}: {entry} on {on}: {ratio:.2}");
+            assert!(ratio >= least, "{name}: {entry} on {on}: {ratio:.2}");
+        }
+    }
+}

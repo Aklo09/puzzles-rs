@@ -214,6 +214,12 @@ fn lightup() {
     check::<puzzles_games::lightup::LightUp>();
 }
 
+#[cfg(feature = "loopy")]
+#[test]
+fn loopy() {
+    check::<puzzles_games::loopy::Loopy>();
+}
+
 #[cfg(feature = "magnets")]
 #[test]
 fn magnets() {

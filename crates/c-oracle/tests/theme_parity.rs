@@ -168,6 +168,15 @@ fn ported() -> Vec<Ported> {
             )
         },
         Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 1, 1],
+            // Loopy's clues and dots (also in loopy_parity.rs).
+            ..game(
+                puzzles_games::loopy::Loopy::NAME,
+                puzzles_games::loopy::Loopy::PALETTE,
+                CGame::loopy(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0, 4, 3, 4, 10],
             // Magnets' symbols, also at the cursor (also in magnets_parity.rs).
             ..game(

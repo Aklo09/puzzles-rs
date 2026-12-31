@@ -12,7 +12,9 @@ const SEEDS: u32 = 10;
 
 fn c_corpus(game: CGame) -> String {
     let mut out = String::new();
-    for (_, encoded) in game.presets() {
+    // Entries without parameters are submenus.
+    let presets = game.presets().into_iter().map(|(_, encoded)| encoded);
+    for encoded in presets.filter(|encoded| !encoded.is_empty()) {
         for seed in 0..SEEDS {
             let (desc, aux) = game.new_desc(&encoded, seed.to_string().as_bytes(), false);
             let mut session = CSession::new(game, &encoded, &desc, 48);
@@ -124,6 +126,11 @@ fn keen_corpus_is_cs() {
 #[test]
 fn lightup_corpus_is_cs() {
     check("lightup", CGame::lightup());
+}
+
+#[test]
+fn loopy_corpus_is_cs() {
+    check("loopy", CGame::loopy());
 }
 
 #[test]
