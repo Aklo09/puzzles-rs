@@ -62,6 +62,8 @@ pub mod rect;
 pub mod samegame;
 #[cfg(feature = "signpost")]
 pub mod signpost;
+#[cfg(feature = "singles")]
+pub mod singles;
 #[cfg(feature = "sixteen")]
 pub mod sixteen;
 #[cfg(feature = "slant")]
@@ -256,6 +258,11 @@ pub const GAMES: &[GameInfo] = &[
     GameInfo::of::<signpost::Signpost>(
         "Square-connecting puzzle",
         "Connect the squares into a path following the arrows.",
+    ),
+    #[cfg(feature = "singles")]
+    GameInfo::of::<singles::Singles>(
+        "Number-removing puzzle",
+        "Black out the right set of duplicate numbers.",
     ),
     #[cfg(feature = "sixteen")]
     GameInfo::of::<sixteen::Sixteen>(

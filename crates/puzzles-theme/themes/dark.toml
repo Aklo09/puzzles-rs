@@ -275,6 +275,12 @@ drag_origin = "#4ade80"
 [game.signpost.overrides]
 linked_given = "#6485b0"
 
+# Singles: as in Light, but black squares are light here.
+[game.singles]
+flash = "#3f3f46"
+black_number = "#3f3f46"
+cursor_black = "#1e3a8a"
+
 # Sixteen: dark on the light cursor colour.
 [game.sixteen]
 text_on_cursor = "#09090b"

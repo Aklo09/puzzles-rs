@@ -252,6 +252,12 @@ drag_origin = "#16a34a"
 [game.signpost.overrides]
 linked_given = "#9bb8f8"
 
+# Singles: numbers and the cursor on black squares, which can also be red.
+[game.singles]
+flash = "#d4d4d8"
+black_number = "#d4d4d8"
+cursor_black = "#bfdbfe"
+
 # Sixteen: the number on the tile under the cursor, which is filled with
 # `cursor`.
 [game.sixteen]

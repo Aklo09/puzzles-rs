@@ -187,6 +187,11 @@ fn signpost_corpus_is_cs() {
 }
 
 #[test]
+fn singles_corpus_is_cs() {
+    check("singles", CGame::singles());
+}
+
+#[test]
 fn sixteen_corpus_is_cs() {
     check("sixteen", CGame::sixteen());
 }

@@ -48,6 +48,7 @@ mod range_parity;
 mod rect_parity;
 mod samegame_parity;
 mod signpost_parity;
+mod singles_parity;
 mod sixteen_parity;
 mod slant_parity;
 mod tents_parity;

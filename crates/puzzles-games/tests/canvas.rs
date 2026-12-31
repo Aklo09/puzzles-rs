@@ -37,6 +37,7 @@
     feature = "rect",
     feature = "samegame",
     feature = "signpost",
+    feature = "singles",
     feature = "sixteen",
     feature = "slant",
     feature = "tents",
@@ -2259,6 +2260,103 @@ fn signpost_looks() {
     }
 }
 
+/// Every kind of mark, right and wrong: black squares that touch and one that doesn't,
+/// circled numbers that are equal, and a corner that is cut off.
+fn singles_marked(theme: &str, scale: f64) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id("6x5:123456234561341212452134561245")
+            .expect("a valid ID");
+        p.new_game();
+    };
+    let mut scene = Scene::new_in(theme, "Singles", setup, scale);
+    for (y, row) in ["o   # ", " #   #", " ##   ", "    o ", "o  #  "]
+        .iter()
+        .enumerate()
+    {
+        for (x, c) in row.chars().enumerate() {
+            let button = match c {
+                '#' => MouseButton::Left,
+                'o' => MouseButton::Right,
+                _ => continue,
+            };
+            singles_click(&mut scene, (x as i32, y as i32), button);
+        }
+    }
+    // Two circled 2s in a row.
+    singles_click(&mut scene, (3, 2), MouseButton::Right);
+    singles_click(&mut scene, (5, 2), MouseButton::Right);
+    scene
+}
+
+/// Clicks on a square, or outside the grid.
+fn singles_click(scene: &mut Scene, (x, y): (i32, i32), button: MouseButton) {
+    let ts = scene.puzzle.tilesize();
+    let middle = |v: i32| ts / 2 + ts * v + ts / 2;
+    let button = Button::mouse(button, MouseAction::Press);
+    scene.press(middle(x), middle(y), button);
+}
+
+#[test]
+fn singles() {
+    let mut scene = Scene::id("Singles", "8x8dk#1");
+    check("singles-start", &scene.canvas);
+    scene.puzzle.solve().expect("always solvable");
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("singles-solved", &scene.canvas);
+    check("singles-icon", &Scene::icon("Singles", 1.0).canvas);
+    // Two digits.
+    check("singles-wide", &Scene::id("Singles", "12x4de#1").canvas);
+}
+
+/// All marks, without and with the numbers on black squares, and the cursor on every
+/// kind of square.
+#[test]
+fn singles_looks() {
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 3.0)] {
+            let mut scene = singles_marked(theme, scale);
+            check(&format!("singles-{size}marks-{theme}"), &scene.canvas);
+            let outside = (-1, 0);
+            singles_click(&mut scene, outside, MouseButton::Left);
+            check(&format!("singles-{size}numbers-{theme}"), &scene.canvas);
+            for (key, on) in [
+                (CursorKey::Down, "white"),
+                (CursorKey::Right, "wrong-black"),
+                (CursorKey::Up, "white-2"),
+                (CursorKey::Left, "circle"),
+                (CursorKey::Left, "wrong-white"),
+                (CursorKey::Left, "black"),
+            ] {
+                scene.press(0, 0, Button::cursor(key));
+                if on != "white-2" {
+                    check(&format!("singles-{size}cursor-{on}-{theme}"), &scene.canvas);
+                }
+            }
+        }
+    }
+}
+
+/// A frame of the flash.
+#[test]
+fn singles_flash() {
+    for theme in ["classic", "light", "dark"] {
+        let setup = |p: &mut dyn Puzzle| {
+            p.game_id("3x2:113231").expect("a valid ID");
+            p.new_game();
+        };
+        let mut scene = Scene::new_in(theme, "Singles", setup, 1.0);
+        singles_click(&mut scene, (2, 0), MouseButton::Right);
+        let first = scene.puzzle.tilesize();
+        let click = Button::mouse(MouseButton::Left, MouseAction::Press);
+        scene.puzzle.process_key(first, first, click);
+        assert_eq!(scene.puzzle.status(), GameStatus::Won);
+        // The second of five parts of 0.7 seconds.
+        scene.puzzle.timer(0.2);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("singles-flash-{theme}"), &scene.canvas);
+    }
+}
+
 #[test]
 fn sixteen() {
     let mut scene = Scene::id("Sixteen", "4x4#1");
@@ -3123,6 +3221,7 @@ fn themes() {
             "Rectangles",
             "Same Game",
             "Signpost",
+            "Singles",
             "Sixteen",
             "Slant",
             "Tents",

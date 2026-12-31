@@ -761,3 +761,43 @@ fn keen_shows_on_every_square() {
         }
     }
 }
+
+/// Singles' numbers and cursor are on white, black and wrong black squares.
+#[test]
+fn singles_shows_on_every_square() {
+    let themes = ThemeSet::builtin();
+    let entry = |name, spec| PaletteEntry { name, spec };
+    let palette = [
+        entry("background", ColourSpec::Role(Role::Background)),
+        entry("flash", ColourSpec::Specific("flash")),
+        entry("black", ColourSpec::Role(Role::Filled)),
+        entry("error", ColourSpec::Role(Role::Error)),
+        entry("number", ColourSpec::Role(Role::Clue)),
+        entry("black_number", ColourSpec::Specific("black_number")),
+        entry("grid", ColourSpec::Role(Role::Grid)),
+        entry("cursor", ColourSpec::Role(Role::Cursor)),
+        entry("cursor_black", ColourSpec::Specific("cursor_black")),
+        entry("circle", ColourSpec::Role(Role::Ink)),
+    ];
+    for name in themes.names().into_iter().filter(|n| n != "Classic") {
+        let c = themes.resolve(&name, "singles", &palette).expect("defined");
+        for (entry, on, least) in [
+            (1, &[0][..], 1.3),
+            (2, &[0], 7.0),
+            (3, &[0], 4.0),
+            (4, &[0, 1], 7.0),
+            (5, &[2, 3], 3.0),
+            (6, &[0], 3.0),
+            (7, &[0], 4.0),
+            (8, &[2, 3], 3.0),
+            (9, &[0, 1], 7.0),
+        ] {
+            for &i in on {
+                let ratio = contrast(c[entry], c[i]);
+                let (entry, on) = (palette[entry].name, palette[i].name);
+                println!("{name}: {entry} on {on}: {ratio:.2}");
+                assert!(ratio >= least, "{name}: {entry} on {on}: {ratio:.2}");
+            }
+        }
+    }
+}
