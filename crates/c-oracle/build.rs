@@ -41,7 +41,7 @@ mod oracle {
         "blackbox", "bridges", "cube", "dominosa", "fifteen", "filling", "flip", "flood",
         "galaxies", "guess", "inertia", "keen", "lightup", "magnets", "map", "mosaic", "net",
         "netslide", "nullgame", "palisade", "pattern", "pegs", "range", "rect", "samegame",
-        "signpost", "singles", "sixteen", "slant", "tents", "towers", "tracks", "twiddle",
+        "signpost", "singles", "sixteen", "slant", "solo", "tents", "towers", "tracks", "twiddle",
         "unequal", "unruly", "untangle",
     ];
 

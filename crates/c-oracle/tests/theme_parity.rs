@@ -306,6 +306,15 @@ fn ported() -> Vec<Ported> {
             CGame::slant(),
         ),
         Ported {
+            c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 2, 8],
+            // Solo's lines around blocks and sums of cages (also in solo_parity.rs).
+            ..game(
+                puzzles_games::solo::Solo::NAME,
+                puzzles_games::solo::Solo::PALETTE,
+                CGame::solo(),
+            )
+        },
+        Ported {
             c_colours: &[0, 1, 2, 3, 4, 5, 6, 7, 8, 1, 6, 1, 1, 1],
             // Tents' numbers, cursor and outline of warnings (also in
             // tents_parity.rs).

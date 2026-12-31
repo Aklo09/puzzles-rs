@@ -268,6 +268,14 @@ text_on_cursor = "#ffffff"
 [game.slant]
 cursor = "#bfdbfe"
 
+# Solo: cages in amber, as Classic's olive is hard to tell from grey. Their sums are
+# small, so they are darker. Diagonals are grey, as the selected square is blue.
+[game.solo]
+diagonals = "#dedee6"
+highlight = "#c7d7f5"
+cage = "#a16207"
+sum = "#854d0e"
+
 # Tents: soft grass, with darker trees and tents than Classic's to show on it.
 [game.tents]
 grid = "#71717a"

@@ -40,6 +40,7 @@
     feature = "singles",
     feature = "sixteen",
     feature = "slant",
+    feature = "solo",
     feature = "tents",
     feature = "towers",
     feature = "tracks",
@@ -2520,6 +2521,123 @@ fn slant_leaves_nothing_behind() {
     }
 }
 
+/// Numbers and pencil marks of all kinds. `keys` are typed into the squares, `!` at the
+/// start for pencil marks.
+fn solo_played(theme: &str, scale: f64, id: &str, keys: &[((i32, i32), &str)]) -> Scene {
+    let setup = |p: &mut dyn Puzzle| {
+        p.game_id(id).expect("a valid ID");
+        p.new_game();
+    };
+    let mut scene = Scene::new_in(theme, "Solo", setup, scale);
+    for &(at, keys) in keys {
+        let (button, keys) = match keys.strip_prefix('!') {
+            Some(keys) => (MouseButton::Right, keys),
+            None => (MouseButton::Left, keys),
+        };
+        for key in keys.chars() {
+            solo_click(&mut scene, at, button);
+            scene.press(0, 0, Button::key(key));
+        }
+    }
+    scene
+}
+
+/// Clicks on a square.
+fn solo_click(scene: &mut Scene, (x, y): (i32, i32), button: MouseButton) {
+    let ts = scene.puzzle.tilesize();
+    let middle = |v: i32| ts / 2 + ts * v + ts / 2;
+    let button = Button::mouse(button, MouseAction::Press);
+    scene.press(middle(x), middle(y), button);
+}
+
+#[test]
+fn solo() {
+    let mut scene = Scene::id("Solo", "3x3db#1");
+    check("solo-start", &scene.canvas);
+    scene.puzzle.solve().expect("always solvable");
+    scene.puzzle.redraw(&mut scene.canvas);
+    check("solo-solved", &scene.canvas);
+    check("solo-icon", &Scene::icon("Solo", 1.0).canvas);
+    check("solo-jigsaw", &Scene::id("Solo", "9jdb#1").canvas);
+    check("solo-jigsaw-killer", &Scene::id("Solo", "7jk#1").canvas);
+    // With letters.
+    check("solo-4x4", &Scene::id("Solo", "4x4x#1").canvas);
+}
+
+/// An X puzzle with wrong and right numbers, and a square selected for a number and for
+/// pencil marks.
+#[test]
+fn solo_looks() {
+    const ID: &str = "2x3x:b2b1h4f3h3b5b";
+    let keys = [
+        // The second 1 in the row, and the second 4 on a diagonal.
+        ((0, 0), "1"),
+        ((3, 0), "4"),
+        ((1, 1), "1"),
+        ((3, 3), "4"),
+        ((4, 3), "1"),
+        ((0, 1), "!123456"),
+        ((3, 1), "!56"),
+        ((2, 1), "!346"),
+        ((4, 4), "!12345"),
+    ];
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 2.0)] {
+            let name = |look: &str| format!("solo-{size}{look}-{theme}");
+            let mut scene = solo_played(theme, scale, ID, &keys);
+            solo_click(&mut scene, (3, 1), MouseButton::Left);
+            check(&name("looks"), &scene.canvas);
+            solo_click(&mut scene, (4, 4), MouseButton::Right);
+            check(&name("pencil"), &scene.canvas);
+        }
+    }
+}
+
+/// Cages with right and wrong sums, and the pencil marks in them.
+#[test]
+fn solo_killer_looks() {
+    let keys = [
+        ((0, 0), "1"),
+        ((1, 0), "2"),
+        ((0, 1), "3"),
+        ((3, 0), "9"),
+        ((4, 0), "8"),
+        ((5, 0), "7"),
+        ((2, 3), "!123456789"),
+        ((3, 3), "!123456789"),
+        ((4, 3), "!12"),
+        ((5, 3), "!2468"),
+        ((6, 4), "!56789"),
+        ((7, 4), "!123"),
+        ((8, 4), "!1234567"),
+        ((2, 4), "!12345"),
+        ((3, 4), "!1234567"),
+        ((4, 4), "5"),
+    ];
+    for theme in ["classic", "light", "dark"] {
+        for (size, scale) in [("", 1.0), ("large-", 2.0)] {
+            let mut scene = solo_played(theme, scale, "3x3k#1", &keys);
+            solo_click(&mut scene, (2, 0), MouseButton::Left);
+            check(&format!("solo-{size}killer-{theme}"), &scene.canvas);
+        }
+    }
+}
+
+/// A frame of the flash.
+#[test]
+fn solo_flash() {
+    for theme in ["classic", "light", "dark"] {
+        let keys = [((3, 3), "2")];
+        let id = "2x2x:1_2_3_4_4_3_2_1_2_1_4_3_3_4_1a";
+        let mut scene = solo_played(theme, 1.0, id, &keys);
+        assert_eq!(scene.puzzle.status(), GameStatus::Won);
+        // The first of three parts of 0.4 seconds.
+        scene.puzzle.timer(0.05);
+        scene.puzzle.redraw(&mut scene.canvas);
+        check(&format!("solo-flash-{theme}"), &scene.canvas);
+    }
+}
+
 /// Trees with room around them for every kind of mistake.
 const TENTS: &str = "6x5:abgbgbc,1,0,1,2,0,1,1,0,1,2,1";
 
@@ -3224,6 +3342,7 @@ fn themes() {
             "Singles",
             "Sixteen",
             "Slant",
+            "Solo",
             "Tents",
             "Towers",
             "Train Tracks",
