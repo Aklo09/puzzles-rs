@@ -881,7 +881,9 @@ toolkit change.
      (`cargo xtask ci --build-only`: clippy and `cargo test --no-run`
      with the same flags) to fill the dependency cache, which only
      `main` saves and pull requests restore; CI builds keep line tables
-     only, not full debug info.
+     only, not full debug info. Before saving, `main` renews the dates of
+     the packages' build folders, because the cache action deletes those
+     older than a week when it restores them.
 
    Tests are built with light optimisation (`[profile.test]` in the root
    `Cargo.toml`), in CI and locally.

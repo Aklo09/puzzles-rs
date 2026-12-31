@@ -82,3 +82,12 @@ jobs:
       # On main: build what the checks build, for the cache.
       - if: github.event_name == 'push'
         run: cargo xtask ci --build-only
+
+      # Keep the cache from expiring. After a restore, rust-cache deletes the
+      # packages whose folder is older than a week, and dependencies keep the
+      # date of their first build, however often main saves them again
+      # (Swatinem/rust-cache#408). Pull requests then compile them all. Only the
+      # folders get a new date, as Cargo compares the dates of the files inside.
+      - if: github.event_name == 'push'
+        shell: bash
+        run: find target/*/build -mindepth 1 -maxdepth 1 -exec touch {} +
