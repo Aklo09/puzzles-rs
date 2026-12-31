@@ -430,26 +430,10 @@ fn steps(p: Params, desc: &str, ts: i32) -> impl Strategy<Value = Vec<Vec<Step>>
         let text = changes.into_iter().map(|(edge, c)| format!("{edge}{c}"));
         vec![Step::Execute(text.collect())]
     });
+    // No numbers beyond C's `int`: its `atoi` reads them differently on Windows.
     let odd = prop::sample::select(vec![
-        "",
-        "S",
-        "SS",
-        "y",
-        "Sn",
-        "0",
-        "0z",
-        "0y0n",
-        "0y;1y",
-        "-1y",
-        "-0y",
-        "+0y",
-        " 0y",
-        "0 y",
-        "00001n",
-        "S0y1n",
-        "4294967296y",
-        "99999y",
-        "0Y",
+        "", "S", "SS", "y", "Sn", "0", "0z", "0y0n", "0y;1y", "-1y", "-0y", "+0y", " 0y", "0 y",
+        "00001n", "S0y1n", "99999y", "0Y",
     ])
     .prop_map(|text| vec![Step::Execute(text.to_owned())]);
     let solve = Just(if is_safe {
